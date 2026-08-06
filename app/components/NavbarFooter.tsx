@@ -12,7 +12,7 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
     <>
       <header className="bg-[var(--color-maroon)] text-[var(--color-yellow-light)] shadow-md sticky top-0 z-50">
         <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
-          <a href="/" className="text-xl font-bold tracking-wide">Maa Baglamukhi Siddhi</a>
+          <a href="/" className="text-lg md:text-xl font-bold tracking-wide">Maa Baglamukhi Siddhi</a>
           <div className="hidden md:flex gap-6 text-sm font-medium">
             <a href="/" className="hover:text-[var(--color-gold-light)]">{t.navHome}</a>
             <a href="/about" className="hover:text-[var(--color-gold-light)]">{t.navAbout}</a>
@@ -23,16 +23,16 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3">
             <button onClick={toggleLang} className="bg-white/10 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-semibold hover:bg-white/20 transition">{lang === "en" ? "हिं" : "EN"}</button>
             <a href="/contact" className="hidden sm:inline-block bg-[var(--color-gold)] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[var(--color-gold-light)] transition">{t.bookNow}</a>
-            <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-2xl px-2">☰</button>
+            <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden w-9 h-9 flex items-center justify-center rounded-md bg-white/10 border border-white/30 text-xl">{menuOpen ? "✕" : "☰"}</button>
           </div>
         </nav>
         {menuOpen && (
-          <div className="md:hidden bg-[var(--color-maroon-dark)] px-4 py-3 flex flex-col gap-3 text-sm font-medium">
-            <a href="/" onClick={() => setMenuOpen(false)} className="hover:text-[var(--color-gold-light)]">{t.navHome}</a>
-            <a href="/about" onClick={() => setMenuOpen(false)} className="hover:text-[var(--color-gold-light)]">{t.navAbout}</a>
-            <a href="/pujas" onClick={() => setMenuOpen(false)} className="hover:text-[var(--color-gold-light)]">{t.navPujas}</a>
-            <a href="/gallery" onClick={() => setMenuOpen(false)} className="hover:text-[var(--color-gold-light)]">{t.navGallery}</a>
-            <a href="/contact" onClick={() => setMenuOpen(false)} className="hover:text-[var(--color-gold-light)]">{t.navContact}</a>
+          <div className="md:hidden bg-[var(--color-maroon-dark)] border-t border-white/10 px-4 py-2">
+            <a href="/" onClick={() => setMenuOpen(false)} className="block px-2 py-3 border-b border-white/10 text-sm font-medium hover:text-[var(--color-gold-light)]">{t.navHome}</a>
+            <a href="/about" onClick={() => setMenuOpen(false)} className="block px-2 py-3 border-b border-white/10 text-sm font-medium hover:text-[var(--color-gold-light)]">{t.navAbout}</a>
+            <a href="/pujas" onClick={() => setMenuOpen(false)} className="block px-2 py-3 border-b border-white/10 text-sm font-medium hover:text-[var(--color-gold-light)]">{t.navPujas}</a>
+            <a href="/gallery" onClick={() => setMenuOpen(false)} className="block px-2 py-3 border-b border-white/10 text-sm font-medium hover:text-[var(--color-gold-light)]">{t.navGallery}</a>
+            <a href="/contact" onClick={() => setMenuOpen(false)} className="block px-2 py-3 text-sm font-medium hover:text-[var(--color-gold-light)]">{t.navContact}</a>
           </div>
         )}
       </header>
