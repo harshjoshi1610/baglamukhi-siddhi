@@ -2,7 +2,7 @@
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
 import { ReactNode, useState } from "react";
-
+import { Instagram, Facebook, Sparkles } from "lucide-react";
 export default function NavbarFooter({ children }: { children: ReactNode }) {
   const { lang, toggleLang } = useLanguage();
   const t = translations[lang];
@@ -58,9 +58,15 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
             <p className="text-sm opacity-90">Phone: +91 8109875171</p>
             <p className="text-sm opacity-90 mb-3">Chapiheda Road, Nalkheda, Agar Malwa, MP — 465445</p>
             <div className="flex flex-wrap gap-2">
-              <a href="https://www.instagram.com/baglarchn" target="_blank" className="bg-white/10 hover:bg-white/20 transition px-3 py-2 rounded-full text-xs font-medium">Instagram</a>
-              <a href="https://www.facebook.com/share/19Gvq3CiVv/?mibextid=wwXIfr" target="_blank" className="bg-white/10 hover:bg-white/20 transition px-3 py-2 rounded-full text-xs font-medium">Facebook</a>
-              <a href="https://varta.astrosage.com/astrologer/Ashu8769" target="_blank" className="bg-white/10 hover:bg-white/20 transition px-3 py-2 rounded-full text-xs font-medium">Astrology Consult</a>
+              <a href="https://www.instagram.com/baglarchn" target="_blank" className="bg-white/10 hover:bg-white/20 transition w-9 h-9 flex items-center justify-center rounded-full" aria-label="Instagram">
+                <Instagram size={16} />
+              </a>
+              <a href="https://www.facebook.com/share/19Gvq3CiVv/?mibextid=wwXIfr" target="_blank" className="bg-white/10 hover:bg-white/20 transition w-9 h-9 flex items-center justify-center rounded-full" aria-label="Facebook">
+                <Facebook size={16} />
+              </a>
+              <a href="https://varta.astrosage.com/astrologer/Ashu8769" target="_blank" className="bg-white/10 hover:bg-white/20 transition w-9 h-9 flex items-center justify-center rounded-full" aria-label="Astrology Consult">
+                <Sparkles size={16} />
+              </a>
             </div>
           </div>
         </div>
