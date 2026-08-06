@@ -1,10 +1,27 @@
 "use client";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
+import { useState } from "react";
 
 export default function Contact() {
   const { lang } = useLanguage();
   const t = translations[lang];
+
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [puja, setPuja] = useState("");
+  const [desc, setDesc] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name || !phone) {
+      alert(t.fillRequiredFields);
+      return;
+    }
+    const message = `Namaste, mera naam ${name} hai. Mujhe ${puja || "puja"} ke liye booking karni hai. Mera phone number ${phone} hai. ${desc}`;
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/918109875171?text=${encodedMessage}`, "_blank");
+  };
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-16">
@@ -18,22 +35,22 @@ export default function Contact() {
 
       <div className="bg-white rounded-lg shadow-sm border border-[var(--color-gold)]/20 p-8 mb-8">
         <h2 className="text-xl font-bold text-[var(--color-maroon)] mb-6">{t.formTitle}</h2>
-        <form className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1">{t.formName}</label>
-            <input type="text" className="w-full border border-gray-300 rounded-md px-4 py-2" placeholder={t.formNamePlaceholder} />
+            <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="w-full border border-gray-300 rounded-md px-4 py-2" placeholder={t.formNamePlaceholder} />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">{t.formPhone}</label>
-            <input type="tel" className="w-full border border-gray-300 rounded-md px-4 py-2" placeholder={t.formPhonePlaceholder} />
+            <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full border border-gray-300 rounded-md px-4 py-2" placeholder={t.formPhonePlaceholder} />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">{t.formPuja}</label>
-            <input type="text" className="w-full border border-gray-300 rounded-md px-4 py-2" placeholder={t.formPujaPlaceholder} />
+            <input type="text" value={puja} onChange={(e) => setPuja(e.target.value)} className="w-full border border-gray-300 rounded-md px-4 py-2" placeholder={t.formPujaPlaceholder} />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">{t.formDesc}</label>
-            <textarea className="w-full border border-gray-300 rounded-md px-4 py-2" rows={4} placeholder={t.formDescPlaceholder}></textarea>
+            <textarea value={desc} onChange={(e) => setDesc(e.target.value)} className="w-full border border-gray-300 rounded-md px-4 py-2" rows={4} placeholder={t.formDescPlaceholder}></textarea>
           </div>
           <button type="submit" className="bg-[var(--color-maroon)] text-white px-8 py-3 rounded-full font-semibold hover:bg-[var(--color-maroon-dark)] transition">{t.sendRequest}</button>
         </form>

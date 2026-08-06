@@ -78,6 +78,7 @@ export const translations = {
     catHawan: "Hawan Photo",
     catDevotees: "Devotees Photo",
     comingSoon: "More authentic photos coming soon.",
+    fillRequiredFields: "Please fill your name and phone number.",
   },
   hi: {
     navHome: "होम",
@@ -158,5 +159,6 @@ export const translations = {
     catHawan: "हवन की तस्वीर",
     catDevotees: "भक्तों की तस्वीर",
     comingSoon: "और प्रामाणिक तस्वीरें जल्द आ रही हैं।",
+    fillRequiredFields: "कृपया अपना नाम और फ़ोन नंबर भरें।",
   },
 };
