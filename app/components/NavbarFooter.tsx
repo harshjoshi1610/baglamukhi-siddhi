@@ -1,11 +1,12 @@
 "use client";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 
 export default function NavbarFooter({ children }: { children: ReactNode }) {
   const { lang, toggleLang } = useLanguage();
   const t = translations[lang];
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <>
@@ -21,9 +22,19 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
           </div>
           <div className="flex items-center gap-3">
             <button onClick={toggleLang} className="bg-white/10 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-semibold hover:bg-white/20 transition">{lang === "en" ? "हिं" : "EN"}</button>
-            <a href="/contact" className="bg-[var(--color-gold)] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[var(--color-gold-light)] transition">{t.bookNow}</a>
+            <a href="/contact" className="hidden sm:inline-block bg-[var(--color-gold)] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[var(--color-gold-light)] transition">{t.bookNow}</a>
+            <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-2xl px-2">☰</button>
           </div>
         </nav>
+        {menuOpen && (
+          <div className="md:hidden bg-[var(--color-maroon-dark)] px-4 py-3 flex flex-col gap-3 text-sm font-medium">
+            <a href="/" onClick={() => setMenuOpen(false)} className="hover:text-[var(--color-gold-light)]">{t.navHome}</a>
+            <a href="/about" onClick={() => setMenuOpen(false)} className="hover:text-[var(--color-gold-light)]">{t.navAbout}</a>
+            <a href="/pujas" onClick={() => setMenuOpen(false)} className="hover:text-[var(--color-gold-light)]">{t.navPujas}</a>
+            <a href="/gallery" onClick={() => setMenuOpen(false)} className="hover:text-[var(--color-gold-light)]">{t.navGallery}</a>
+            <a href="/contact" onClick={() => setMenuOpen(false)} className="hover:text-[var(--color-gold-light)]">{t.navContact}</a>
+          </div>
+        )}
       </header>
 
       <main>{children}</main>
