@@ -56,7 +56,12 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
           <div>
             <h3 className="text-lg font-bold mb-2">{t.footerContact}</h3>
             <p className="text-sm opacity-90">Phone: +91 8109875171</p>
-            <p className="text-sm opacity-90">Chapiheda Road, Nalkheda, Agar Malwa, MP — 465445</p>
+            <p className="text-sm opacity-90 mb-3">Chapiheda Road, Nalkheda, Agar Malwa, MP — 465445</p>
+            <div className="flex flex-wrap gap-2">
+              <a href="https://www.instagram.com/baglarchn" target="_blank" className="bg-white/10 hover:bg-white/20 transition px-3 py-2 rounded-full text-xs font-medium">Instagram</a>
+              <a href="https://www.facebook.com/share/19Gvq3CiVv/?mibextid=wwXIfr" target="_blank" className="bg-white/10 hover:bg-white/20 transition px-3 py-2 rounded-full text-xs font-medium">Facebook</a>
+              <a href="https://varta.astrosage.com/astrologer/Ashu8769" target="_blank" className="bg-white/10 hover:bg-white/20 transition px-3 py-2 rounded-full text-xs font-medium">Astrology Consult</a>
+            </div>
           </div>
         </div>
         <div className="text-center text-xs py-4 border-t border-white/20 opacity-70">2026 Baglamukhi Siddhi. All rights reserved.</div>
