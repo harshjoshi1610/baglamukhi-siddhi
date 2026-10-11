@@ -9,12 +9,37 @@
   --color-gold: #b8860b;
   --color-gold-light: #d4a017;
   --color-text: #3a2418;
+  --font-ui: Arial, Helvetica, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+html {
+  font-family: var(--font-ui);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
+  margin: 0;
   background-color: var(--color-yellow-light);
   color: var(--color-text);
-  font-family: 'Georgia', 'Noto Sans Devanagari', serif;
+  font-family: var(--font-ui);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+a {
+  text-underline-offset: 0.18em;
 }
 
 .temple-gradient {
