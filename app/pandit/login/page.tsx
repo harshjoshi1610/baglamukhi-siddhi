@@ -48,9 +48,15 @@ export default function PanditLoginPage() {
 
       router.replace("/pandit/dashboard");
       router.refresh();
-    } catch {
-      setError("Could not connect to Supabase. Check the project configuration.");
-    } finally {
+    }catch (err) {
+  console.error("Pandit login error:", err);
+
+  setError(
+    err instanceof Error
+      ? `Login error: ${err.message}`
+      : "An unexpected login error occurred."
+  );
+}  finally {
       setLoading(false);
     }
   }
