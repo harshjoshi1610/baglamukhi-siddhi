@@ -67,7 +67,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
   const [error, setError] = useState("");
 
-  const [darshanTitle, setDarshanTitle] = useState("Aaj ke Darshan");
+  const [darshanTitle, setDarshanTitle] = useState("Daily Darshan");
 
   const [darshanCaption, setDarshanCaption] = useState("");
 
@@ -87,7 +87,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
     const { data, error: loadError } = await createClient().from("daily_darshan").select("id,title,caption,image_url,storage_path,darshan_date,created_at").order("darshan_date", { ascending: false }).order("created_at", { ascending: false });
 
-    if (loadError) setDarshanError(`Darshan load nahi hue: ${loadError.message}`);
+    if (loadError) setDarshanError(`Unable to load daily darshan: ${loadError.message}`);
 
     else setDarshanPosts(data ?? []);
 
@@ -107,7 +107,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
       .order("created_at", { ascending: false });
 
-    if (queryError) setError(`Posts load nahi hue: ${queryError.message}`);
+    if (queryError) setError(`Unable to load gallery posts: ${queryError.message}`);
 
     else setPosts((data ?? []) as GalleryPost[]);
 
@@ -155,7 +155,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
       event.target.value = "";
 
-      setError("Sirf JPG, PNG ya WebP image upload karein.");
+      setError("Please upload an image in JPG, PNG, or WebP format.");
 
       return;
 
@@ -167,7 +167,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
       event.target.value = "";
 
-      setError("Image 5 MB se chhoti honi chahiye.");
+      setError("The image must be smaller than 5 MB.");
 
       return;
 
@@ -187,13 +187,13 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
     setError("");
 
-    if (!file) { setError("Pehle image select karein."); return; }
+    if (!file) { setError("Please select an image first."); return; }
 
-    if (!title.trim()) { setError("Photo ka title likhein."); return; }
+    if (!title.trim()) { setError("Please enter a title for the photo."); return; }
 
     if (title.trim().length > 120 || description.trim().length > 2000) {
 
-      setError("Title max 120 aur description max 2000 characters ka ho sakta hai.");
+      setError("The title can contain up to 120 characters and the description up to 2,000 characters.");
 
       return;
 
@@ -211,7 +211,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
       setPublishing(false);
 
-      setError("Admin session verify nahi hua. Dobara login karein.");
+      setError("Unable to verify the administrator session. Please sign in again.");
 
       await supabase.auth.signOut();
 
@@ -241,7 +241,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
       setPublishing(false);
 
-      setError(`Image upload fail hua: ${uploadError.message}. Storage policies check karein.`);
+      setError(`Image upload failed: ${uploadError.message}. Please check the storage policies.`);
 
       return;
 
@@ -273,7 +273,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
       setPublishing(false);
 
-      setError(`Post save nahi hua: ${insertError.message}. Database RLS policy check karein.`);
+      setError(`Unable to save the post: ${insertError.message}. Please check the database RLS policy.`);
 
       return;
 
@@ -291,7 +291,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
     if (fileInput) fileInput.value = "";
 
-    setMessage("Photo successfully public Gallery mein publish ho gayi.");
+    setMessage("The photo has been published to the public gallery successfully.");
 
     await loadPosts();
 
@@ -303,7 +303,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
   async function handleDelete(post: GalleryPost) {
 
-    if (!window.confirm(`"${post.title}" ko gallery se delete karna hai?`)) return;
+    if (!window.confirm(`Are you sure you want to delete "${post.title}" from the gallery?`)) return;
 
     setError("");
 
@@ -313,13 +313,13 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
     const { error: rowError } = await supabase.from("gallery_posts").delete().eq("id", post.id);
 
-    if (rowError) { setError(`Post delete nahi hua: ${rowError.message}`); return; }
+    if (rowError) { setError(`Unable to delete the post: ${rowError.message}`); return; }
 
     const { error: storageError } = await supabase.storage.from("gallery").remove([post.storage_path]);
 
-    if (storageError) setError(`Post delete ho gaya, lekin image storage se remove nahi hui: ${storageError.message}`);
+    if (storageError) setError(`The post was deleted, but the image could not be removed from storage: ${storageError.message}`);
 
-    else setMessage("Gallery post delete ho gayi.");
+    else setMessage("The gallery post was deleted successfully.");
 
     await loadPosts();
 
@@ -331,11 +331,11 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
     event.preventDefault(); setDarshanError(""); setDarshanMessage("");
 
-    if (!darshanFile) { setDarshanError("Aaj ke darshan ki photo select karein."); return; }
+    if (!darshanFile) { setDarshanError("Please select a photo for Daily Darshan."); return; }
 
-    if (!ACCEPTED_TYPES.includes(darshanFile.type) || darshanFile.size > MAX_IMAGE_BYTES) { setDarshanError("JPG, PNG ya WebP photo 5 MB se chhoti honi chahiye."); return; }
+    if (!ACCEPTED_TYPES.includes(darshanFile.type) || darshanFile.size > MAX_IMAGE_BYTES) { setDarshanError("Please select a JPG, PNG, or WebP image smaller than 5 MB."); return; }
 
-    if (!darshanTitle.trim() || darshanTitle.trim().length > 120 || darshanCaption.trim().length > 2000) { setDarshanError("Title max 120 aur caption max 2000 characters ka ho sakta hai."); return; }
+    if (!darshanTitle.trim() || darshanTitle.trim().length > 120 || darshanCaption.trim().length > 2000) { setDarshanError("The title can contain up to 120 characters and the caption up to 2,000 characters."); return; }
 
     setDarshanBusy(true);
 
@@ -343,7 +343,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
     const { data: { user } } = await supabase.auth.getUser();
 
-    if (!user || user.email?.toLowerCase() !== adminEmail.toLowerCase()) { setDarshanBusy(false); setDarshanError("Admin session verify nahi hua. Dobara login karein."); return; }
+    if (!user || user.email?.toLowerCase() !== adminEmail.toLowerCase()) { setDarshanBusy(false); setDarshanError("Unable to verify the administrator session. Please sign in again."); return; }
 
     const safeName = darshanFile.name.replace(/[^a-zA-Z0-9.\_-]/g, "-");
 
@@ -351,7 +351,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
     const { error: uploadError } = await supabase.storage.from("gallery").upload(storagePath, darshanFile, { contentType: darshanFile.type, upsert: false, cacheControl: "3600" });
 
-    if (uploadError) { setDarshanBusy(false); setDarshanError(`Photo upload fail hua: ${uploadError.message}`); return; }
+    if (uploadError) { setDarshanBusy(false); setDarshanError(`Photo upload failed: ${uploadError.message}`); return; }
 
     const imageUrl = supabase.storage.from("gallery").getPublicUrl(storagePath).data.publicUrl;
 
@@ -363,13 +363,13 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
     const { error: insertError } = await supabase.from("daily_darshan").insert({ title: darshanTitle.trim(), caption: darshanCaption.trim(), image_url: imageUrl, storage_path: storagePath, darshan_date: today });
 
-    if (insertError) { await supabase.storage.from("gallery").remove([storagePath]); setDarshanBusy(false); setDarshanError(`Darshan save nahi hua: ${insertError.message}. SQL setup check karein.`); return; }
+    if (insertError) { await supabase.storage.from("gallery").remove([storagePath]); setDarshanBusy(false); setDarshanError(`Unable to save the Daily Darshan update: ${insertError.message}. Please check the SQL setup.`); return; }
 
-    setDarshanTitle("Aaj ke Darshan"); setDarshanCaption(""); setDarshanFile(null);
+    setDarshanTitle("Daily Darshan"); setDarshanCaption(""); setDarshanFile(null);
 
     const input = document.getElementById("darshan-image") as HTMLInputElement | null; if (input) input.value = "";
 
-    setDarshanMessage("Aaj ke darshan homepage par publish ho gaye."); await loadDarshan(); setDarshanBusy(false);
+    setDarshanMessage("The Daily Darshan update has been published on the homepage."); await loadDarshan(); setDarshanBusy(false);
 
   }
 
@@ -377,19 +377,19 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
   async function handleDeleteDarshan(post: (typeof darshanPosts)[number]) {
 
-    if (!window.confirm("Is darshan update ko delete karna hai?")) return;
+    if (!window.confirm("Are you sure you want to delete this Daily Darshan update?")) return;
 
     const supabase = createClient();
 
     const { error: rowError } = await supabase.from("daily_darshan").delete().eq("id", post.id);
 
-    if (rowError) { setDarshanError(`Delete fail hua: ${rowError.message}`); return; }
+    if (rowError) { setDarshanError(`Deletion failed: ${rowError.message}`); return; }
 
     const { error: storageError } = await supabase.storage.from("gallery").remove([post.storage_path]);
 
-    if (storageError) setDarshanError(`Darshan delete ho gaya, lekin image storage se remove nahi hui: ${storageError.message}`);
+    if (storageError) setDarshanError(`The Daily Darshan update was deleted, but the image could not be removed from storage: ${storageError.message}`);
 
-    else setDarshanMessage("Darshan update delete ho gaya.");
+    else setDarshanMessage("The Daily Darshan update was deleted successfully.");
 
     await loadDarshan();
 
@@ -468,13 +468,13 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
           <>
             <section className="rounded-2xl border border-[var(--color-gold)]/30 bg-white p-5 shadow-sm sm:p-7">
               <h2 className="text-xl font-bold text-[var(--color-maroon)]">Publish a gallery photo</h2>
-              <p className="mt-1 mb-5 text-sm text-gray-600">Publish karte hi photo public website par dikhne lagegi. JPG, PNG ya WebP; maximum 5 MB.</p>
+              <p className="mt-1 mb-5 text-sm text-gray-600">The photo will appear on the public website as soon as it is published. Accepted formats: JPG, PNG, or WebP; maximum size: 5 MB.</p>
               <form onSubmit={handlePublish} className="space-y-4">
                 <label className="block text-sm font-semibold">Photo title *
                   <input required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-[var(--color-gold)]" placeholder="Example: Maa Baglamukhi Hawan" />
                 </label>
                 <label className="block text-sm font-semibold">Description
-                  <textarea maxLength={2000} rows={4} value={description} onChange={(e) => setDescription(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-[var(--color-gold)]" placeholder="Is puja ya event ke baare mein likhein..." />
+                  <textarea maxLength={2000} rows={4} value={description} onChange={(e) => setDescription(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-[var(--color-gold)]" placeholder="Describe the puja or event..." />
                   <span className="mt-1 block text-right text-xs font-normal text-gray-500">{description.length}/2000</span>
                 </label>
                 <label className="block text-sm font-semibold">Photo *
@@ -489,7 +489,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
             <section className="mt-8">
               <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-bold text-[var(--color-maroon)]">Published posts</h2><span className="text-sm text-gray-600">{posts.length} total</span></div>
-              {loading ? <p className="text-sm text-gray-600">Loading posts...</p> : posts.length === 0 ? <p className="rounded-xl border border-dashed border-[var(--color-gold)]/50 bg-white p-6 text-sm text-gray-600">Abhi koi photo publish nahi hui hai.</p> : (
+              {loading ? <p className="text-sm text-gray-600">Loading posts...</p> : posts.length === 0 ? <p className="rounded-xl border border-dashed border-[var(--color-gold)]/50 bg-white p-6 text-sm text-gray-600">No photos have been published yet.</p> : (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {posts.map((post) => <article key={post.id} className="overflow-hidden rounded-xl border border-[var(--color-gold)]/30 bg-white shadow-sm">
                     <img src={post.image_url} alt={post.title} className="h-52 w-full object-cover" />
@@ -503,19 +503,19 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
         {activeSection === "darshan" && (
           <section className="rounded-2xl border border-[var(--color-gold)]/30 bg-white p-5 shadow-sm sm:p-7">
-            <h2 className="text-xl font-bold text-[var(--color-maroon)]">Aaj Ke Darshan update karein</h2>
-            <p className="mb-5 mt-1 text-sm text-gray-600">Yahan publish ki gayi photo aur caption homepage par dikhenge. Roz naya update add kar sakte hain; purane updates history mein rahenge.</p>
+            <h2 className="text-xl font-bold text-[var(--color-maroon)]">Update Daily Darshan</h2>
+            <p className="mb-5 mt-1 text-sm text-gray-600">The published photo and caption will appear on the homepage. You can publish a new update each day; previous updates will remain in the history.</p>
             <form onSubmit={handlePublishDarshan} className="space-y-4">
               <label className="block text-sm font-semibold">Title *<input required maxLength={120} value={darshanTitle} onChange={e => setDarshanTitle(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5" /></label>
-              <label className="block text-sm font-semibold">Caption / sandesh<textarea rows={3} maxLength={2000} value={darshanCaption} onChange={e => setDarshanCaption(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5" placeholder="Aaj ke darshan ke saath bhakton ke liye sandesh..." /></label>
+              <label className="block text-sm font-semibold">Caption / Message<textarea rows={3} maxLength={2000} value={darshanCaption} onChange={e => setDarshanCaption(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5" placeholder="Add a message for devotees alongside today’s darshan..." /></label>
               <label className="block text-sm font-semibold">Darshan photo *<input id="darshan-image" required type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setDarshanFile(e.target.files?.[0] ?? null)} className="mt-1 block w-full rounded-lg border border-gray-300 p-2 text-sm" /></label>
               {darshanError && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{darshanError}</p>}
               {darshanMessage && <p role="status" className="rounded-lg bg-green-50 p-3 text-sm text-green-800">{darshanMessage}</p>}
-              <button disabled={darshanBusy} className="rounded-lg bg-[var(--color-maroon)] px-5 py-3 font-semibold text-white disabled:opacity-60">{darshanBusy ? "Publishing..." : "Publish Aaj Ke Darshan"}</button>
+              <button disabled={darshanBusy} className="rounded-lg bg-[var(--color-maroon)] px-5 py-3 font-semibold text-white disabled:opacity-60">{darshanBusy ? "Publishing..." : "Publish Daily Darshan"}</button>
             </form>
             <div className="mt-8">
               <h3 className="mb-3 font-bold text-[var(--color-maroon)]">Darshan updates ({darshanPosts.length})</h3>
-              {darshanPosts.length === 0 ? <p className="text-sm text-gray-500">Abhi koi darshan update nahi hai.</p> : <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{darshanPosts.map(post => <article key={post.id} className="overflow-hidden rounded-xl border border-gray-200"><img src={post.image_url} alt={post.title} className="h-44 w-full object-cover" /><div className="p-3"><p className="font-semibold text-[var(--color-maroon)]">{post.title}</p><p className="mt-1 whitespace-pre-wrap text-sm text-gray-600">{post.caption}</p><p className="mt-2 text-xs text-gray-500">{post.darshan_date}</p><button onClick={() => void handleDeleteDarshan(post)} className="mt-3 rounded-md border border-red-200 px-3 py-1.5 text-sm font-semibold text-red-700">Delete update</button></div></article>)}</div>}
+              {darshanPosts.length === 0 ? <p className="text-sm text-gray-500">No Daily Darshan updates have been published yet.</p> : <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{darshanPosts.map(post => <article key={post.id} className="overflow-hidden rounded-xl border border-gray-200"><img src={post.image_url} alt={post.title} className="h-44 w-full object-cover" /><div className="p-3"><p className="font-semibold text-[var(--color-maroon)]">{post.title}</p><p className="mt-1 whitespace-pre-wrap text-sm text-gray-600">{post.caption}</p><p className="mt-2 text-xs text-gray-500">{post.darshan_date}</p><button onClick={() => void handleDeleteDarshan(post)} className="mt-3 rounded-md border border-red-200 px-3 py-1.5 text-sm font-semibold text-red-700">Delete update</button></div></article>)}</div>}
             </div>
           </section>
         )}
@@ -538,7 +538,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
             {inquiriesLoading ? (
               <p className="py-6 text-sm text-gray-600">Loading inquiries...</p>
             ) : inquiries.length === 0 ? (
-              <p className="rounded-lg border border-dashed p-6 text-sm text-gray-600">Abhi koi inquiry nahi aayi hai.</p>
+              <p className="rounded-lg border border-dashed p-6 text-sm text-gray-600">No inquiries have been received yet.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[750px] border-collapse text-left text-sm">

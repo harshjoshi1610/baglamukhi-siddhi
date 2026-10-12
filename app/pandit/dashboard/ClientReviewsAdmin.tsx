@@ -100,7 +100,7 @@ export default function ClientReviewsAdmin({ adminEmail }: { adminEmail: string 
     setMessage("");
 
     if (!pujaName.trim() || !reviewText.trim() || !reviewDate) {
-      setError("Puja ka naam, review aur date zaroor bharein.");
+      setError("Please provide the puja name, review, and date.");
       return;
     }
     if (clientName.trim().length > 100 || pujaName.trim().length > 150 || reviewText.trim().length > 3000) {
@@ -219,7 +219,7 @@ export default function ClientReviewsAdmin({ adminEmail }: { adminEmail: string 
         </label>
         <label className="block text-sm font-semibold">
           Client review / feedback *
-          <textarea required rows={4} maxLength={3000} value={reviewText} onChange={(e) => setReviewText(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5" placeholder="Client ka actual feedback likhein..." />
+          <textarea required rows={4} maxLength={3000} value={reviewText} onChange={(e) => setReviewText(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5" placeholder="Enter the client’s feedback..." />
           <span className="mt-1 block text-right text-xs font-normal text-gray-500">{reviewText.length}/3000</span>
         </label>
         <label className="block text-sm font-semibold">
