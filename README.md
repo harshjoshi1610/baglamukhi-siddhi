@@ -31,4 +31,4 @@ The booking form saves the inquiry for Pandit Ji's dashboard, then opens WhatsAp
 Use a Hostinger plan that explicitly supports the Next.js/Node.js runtime required by this app. Add environment variables through the hosting control panel, run the provider's documented build/deploy steps, and set Supabase Auth's production site URL. A static-only hosting plan is not sufficient for this server-rendered/auth-protected app.
 
 ## Daily Darshan
-Daily Darshan photos are published by Pandit Ji from the dashboard (Update Daily Darshan photo). Bookings open WhatsApp with a ready message using a normal chat link; no WhatsApp API or Meta account is needed.
+Daily Darshan photos are published by Pandit Ji from the dashboard (Update Daily Darshan photo). Bookings open WhatsApp with a ready message using a normal chat link; no WhatsApp API or Meta account is needed
