@@ -9,8 +9,6 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_BODY_BYTES = 10_000;
-const STATUSES = ["new", "contacted", "booked", "closed"] as const;
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NO_STORE = { "Cache-Control": "no-store" };
 
 function json(body: unknown, status = 200) {
@@ -55,38 +53,6 @@ export async function GET() {
   } catch (error) {
     console.error("Inquiry fetch error:", error instanceof Error ? error.message : "unknown");
     return json({ error: "Could not load inquiries" }, 500);
-  }
-}
-
-// PATCH: update an inquiry's follow-up status (admin only).
-export async function PATCH(request: NextRequest) {
-  try {
-    if (!isSameOrigin(request)) return json({ error: "Forbidden" }, 403);
-    if (!(await getAdminUser())) return json({ error: "Unauthorized" }, 401);
-
-    const body = await request.json().catch(() => null);
-    const id = typeof body?.id === "string" ? body.id : "";
-    const status = typeof body?.status === "string" ? body.status : "";
-    if (!UUID.test(id) || !(STATUSES as readonly string[]).includes(status)) {
-      return json({ error: "Invalid request" }, 400);
-    }
-
-    const rest = serviceRest();
-    if (!rest) return json({ error: "Server configuration incomplete" }, 500);
-
-    const response = await fetch(`${rest.url}/havan_bookings?id=eq.${id}`, {
-      method: "PATCH",
-      headers: { ...rest.headers, Prefer: "return=minimal" },
-      body: JSON.stringify({ status }),
-      cache: "no-store",
-    });
-    if (!response.ok) {
-      console.error("Inquiry status update failed:", response.status);
-      return json({ error: "Could not update status. Run the latest supabase/schema.sql to add the status column." }, 500);
-    }
-    return json({ success: true });
-  } catch {
-    return json({ error: "Could not update status" }, 500);
   }
 }
 

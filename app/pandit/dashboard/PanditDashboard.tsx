@@ -4,12 +4,12 @@ import ClientReviewsAdmin from "./ClientReviewsAdmin";
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { Phone } from "lucide-react";
+import WhatsAppIcon from "../../components/WhatsAppIcon";
 import { createClient } from "../../../lib/supabase/client";
 import { phoneToWhatsAppDigits } from "../../../lib/phone";
 import { formatIndianDate, todayInIndia } from "../../../lib/dates";
 import { findMode } from "../../../lib/pujas";
-
-type InquiryStatus = "new" | "contacted" | "booked" | "closed";
 
 type Inquiry = {
   id: string;
@@ -18,7 +18,6 @@ type Inquiry = {
   puja_type: string;
   description: string | null;
   created_at: string;
-  status?: InquiryStatus | null;
   preferred_date?: string | null;
   puja_mode?: string | null;
   city?: string | null;
@@ -47,13 +46,6 @@ type Section = "gallery" | "darshan" | "reviews" | "inquiries";
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
-
-const STATUS_LABELS: Record<InquiryStatus, string> = {
-  new: "🆕 New",
-  contacted: "📞 Contacted",
-  booked: "✅ Booked",
-  closed: "✖ Closed",
-};
 
 /** Returns an error message, or "" if the image is acceptable. */
 function checkImage(file: File): string {
@@ -109,7 +101,6 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [inquiriesLoading, setInquiriesLoading] = useState(true);
   const [inquiriesError, setInquiriesError] = useState("");
-  const [statusSaving, setStatusSaving] = useState<string | null>(null);
 
   const [posts, setPosts] = useState<GalleryPost[]>([]);
   const [title, setTitle] = useState("");
@@ -341,36 +332,12 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
     await reloadDarshan();
   }
 
-  async function handleStatusChange(inquiry: Inquiry, status: InquiryStatus) {
-    setStatusSaving(inquiry.id);
-    setInquiriesError("");
-    try {
-      const response = await fetch("/api/havan-bookings", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: inquiry.id, status }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        setInquiriesError(result.error || "Status update nahi hua.");
-        return;
-      }
-      setInquiries((prev) => prev.map((item) => (item.id === inquiry.id ? { ...item, status } : item)));
-    } catch {
-      setInquiriesError("Status update nahi hua. Internet connection check karein.");
-    } finally {
-      setStatusSaving(null);
-    }
-  }
-
   async function handleSignOut() {
     await createClient().auth.signOut();
     router.replace("/pandit/login");
     router.refresh();
   }
 
-  const statusSupported = inquiries.some((item) => item.status !== undefined);
-  const newCount = inquiries.filter((item) => (item.status ?? "new") === "new").length;
 
   // Mark repeat inquiries from the same phone number.
   const phoneCounts = inquiries.reduce<Record<string, number>>((acc, item) => {
@@ -401,7 +368,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
               <h2 className="mt-3 text-lg font-bold text-[var(--color-maroon)]">Inquiry Table</h2>
               <p className="mt-2 text-sm text-gray-600">Booking requests from the website. Call or WhatsApp devotees directly.</p>
               <p className="mt-4 text-sm font-semibold text-[var(--color-gold)]">
-                {inquiriesLoading ? "Loading…" : `${inquiries.length} inquiries${newCount ? ` · ${newCount} new` : ""}`} · Open →
+                {inquiriesLoading ? "Loading…" : `${inquiries.length} inquiries`} · Open →
               </p>
             </button>
             <button type="button" onClick={() => setActiveSection("gallery")} className="rounded-2xl border border-[var(--color-gold)]/30 bg-white p-6 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -535,7 +502,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
               <div>
                 <h2 className="text-xl font-bold text-[var(--color-maroon)]">Website Inquiries</h2>
                 <p className="mt-1 text-sm text-gray-600">
-                  Total: {inquiries.length}{statusSupported ? ` · New: ${newCount}` : ""}
+                  Total: {inquiries.length}
                 </p>
               </div>
               <button type="button" onClick={() => void reloadInquiries()} disabled={inquiriesLoading} className="rounded-lg border border-[var(--color-maroon)] px-4 py-2 text-sm font-semibold text-[var(--color-maroon)] disabled:opacity-50">
@@ -543,11 +510,6 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
               </button>
             </div>
 
-            {!statusSupported && inquiries.length > 0 && (
-              <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
-                Status tracking (New / Contacted / Booked) will appear after running the latest <code>supabase/schema.sql</code>.
-              </p>
-            )}
             {inquiriesError && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{inquiriesError}</p>}
 
             {inquiriesLoading ? (
@@ -556,36 +518,38 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
               <p className="rounded-lg border border-dashed p-6 text-sm text-gray-600">Abhi koi inquiry nahi aayi hai.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[1000px] border-collapse text-left text-sm">
+                <table className="w-full min-w-[720px] table-fixed border-collapse text-left text-sm">
                   <thead>
                     <tr className="bg-[var(--color-cream)] text-[var(--color-maroon)]">
-                      <th className="border p-3">#</th>
+                      <th className="w-10 border p-3">#</th>
                       <th className="border p-3">Name</th>
-                      <th className="border p-3">Phone / Contact</th>
+                      <th className="w-48 border p-3">Phone / Contact</th>
                       <th className="border p-3">Puja</th>
                       <th className="border p-3">Preferred date / Mode / City</th>
                       <th className="border p-3">Description</th>
-                      <th className="border p-3">Date</th>
-                      {statusSupported && <th className="border p-3">Status</th>}
+                      <th className="w-28 border p-3">Date</th>
                     </tr>
                   </thead>
                   <tbody>
                     {inquiries.map((inquiry, index) => {
                       const digits = phoneToWhatsAppDigits(inquiry.phone);
-                      const status = inquiry.status ?? "new";
                       const isRepeat = (phoneCounts[digits] ?? 0) > 1;
                       return (
-                        <tr key={inquiry.id} className={`align-top hover:bg-gray-50 ${statusSupported && status === "new" ? "bg-amber-50" : ""}`}>
+                        <tr key={inquiry.id} className="align-top hover:bg-gray-50">
                           <td className="border p-3">{index + 1}</td>
                           <td className="border p-3 font-medium">
                             {inquiry.name}
                             {isRepeat && <span className="ml-2 rounded bg-gray-200 px-1.5 py-0.5 text-xs font-normal text-gray-700">repeat</span>}
                           </td>
-                          <td className="border p-3 whitespace-nowrap">
-                            <div>{inquiry.phone}</div>
-                            <div className="mt-2 flex gap-2">
-                              <a href={`tel:+${digits}`} className="rounded-md bg-[var(--color-maroon)] px-2.5 py-1 text-xs font-semibold text-white">📞 Call</a>
-                              <a href={`https://wa.me/${digits}`} target="_blank" rel="noopener noreferrer" className="rounded-md bg-green-700 px-2.5 py-1 text-xs font-semibold text-white">WhatsApp</a>
+                          <td className="border p-3">
+                            <div className="break-all">{inquiry.phone}</div>
+                            <div className="mt-2 flex flex-wrap gap-2">
+                              <a href={`tel:+${digits}`} className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-maroon)] px-2.5 py-1 text-xs font-semibold text-white">
+                                <Phone size={14} color="#ffffff" aria-hidden="true" /> Call
+                              </a>
+                              <a href={`https://wa.me/${digits}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-md bg-green-700 px-2.5 py-1 text-xs font-semibold text-white">
+                                <WhatsAppIcon size={14} /> WhatsApp
+                              </a>
                             </div>
                           </td>
                           <td className="border p-3">{inquiry.puja_type}</td>
@@ -605,22 +569,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
                             )}
                           </td>
                           <td className="border p-3 whitespace-pre-wrap break-words">{inquiry.description || "—"}</td>
-                          <td className="border p-3 whitespace-nowrap">{new Date(inquiry.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })}</td>
-                          {statusSupported && (
-                            <td className="border p-3">
-                              <select
-                                aria-label={`Status for ${inquiry.name}`}
-                                value={status}
-                                disabled={statusSaving === inquiry.id}
-                                onChange={(e) => void handleStatusChange(inquiry, e.target.value as InquiryStatus)}
-                                className="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm"
-                              >
-                                {(Object.keys(STATUS_LABELS) as InquiryStatus[]).map((key) => (
-                                  <option key={key} value={key}>{STATUS_LABELS[key]}</option>
-                                ))}
-                              </select>
-                            </td>
-                          )}
+                          <td className="border p-3">{new Date(inquiry.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })}</td>
                         </tr>
                       );
                     })}
