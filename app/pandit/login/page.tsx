@@ -92,7 +92,7 @@ export default function PanditLoginPage() {
   }
 
   return (
-    <div className="min-h-[70vh] temple-gradient px-4 py-14 flex items-center justify-center">
+    <div className="flex min-h-dvh items-center justify-center bg-haldi-soft px-4 py-10">
       <Suspense fallback={null}>
         <NotAdminNotice onNotice={setError} />
       </Suspense>

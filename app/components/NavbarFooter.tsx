@@ -1,12 +1,14 @@
 "use client";
 
-import { useLanguage } from "../context/LanguageContext";
-import { translations } from "../data/translations";
 import { ReactNode, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { PHONE_DISPLAY, PHONE_TEL } from "../../lib/site";
+import { Menu, Phone, X, MapPin } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../data/translations";
+import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "../../lib/site";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function NavbarFooter({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -14,127 +16,163 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
   const t = translations[lang];
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Admin and password pages have their own simple layout.
   if (pathname.startsWith("/pandit") || pathname.startsWith("/auth")) return <>{children}</>;
 
   const links = [
     { href: "/", label: t.navHome },
-    { href: "/about", label: t.navAbout },
     { href: "/pujas", label: t.navPujas },
+    { href: "/about", label: t.navAbout },
     { href: "/gallery", label: t.navGallery },
     { href: "/reviews", label: t.navReviews },
     { href: "/contact", label: t.navContact },
   ];
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const onContact = pathname.startsWith("/contact");
+
+  const langButton = (
+    <button
+      type="button"
+      onClick={toggleLang}
+      lang={lang === "en" ? "hi" : "en"}
+      aria-label={lang === "en" ? "हिंदी में देखें" : "View in English"}
+      className="min-h-11 rounded-full border-2 border-haldi px-4 text-base font-semibold text-page transition-colors hover:bg-haldi hover:text-ink"
+    >
+      {lang === "en" ? "हिंदी" : "English"}
+    </button>
+  );
 
   return (
     <>
-      <header className="bg-[var(--color-maroon)] text-[var(--color-yellow-light)] shadow-md sticky top-0 z-50">
-        <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
-          <Link href="/" className="ml-2 flex items-center gap-2 text-lg md:text-xl font-bold tracking-wide" aria-label="Maa Baglamukhi Siddhi home">
-            <Image src="/baglamukhi-logo.svg" alt="" width={42} height={42} priority className="h-9 w-9 md:h-10 md:w-10 rounded-full border border-[var(--color-gold-light)] object-contain" />
-            <span>Maa Baglamukhi Siddhi</span>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-page focus:px-4 focus:py-2 focus:text-ink">
+        Skip to content
+      </a>
+
+      <header className="sticky top-0 z-50 bg-kumkum text-page shadow-[0_2px_0_var(--color-haldi-deep)]">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5" aria-label="Main">
+          <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="Maa Baglamukhi Siddhi, home">
+            <Image src="/baglamukhi-logo.svg" alt="" width={46} height={46} priority className="h-11 w-11 shrink-0 rounded-full border-2 border-haldi bg-page object-contain" />
+            <span className="truncate font-display text-xl leading-tight sm:text-2xl">Maa Baglamukhi Siddhi</span>
           </Link>
 
-          <div className="hidden md:flex gap-6 text-base font-medium">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className="hover:text-[var(--color-gold-light)]">
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={toggleLang}
-              lang={lang === "en" ? "hi" : "en"}
-              aria-label={lang === "en" ? "हिंदी में देखें" : "View in English"}
-              className="bg-white/15 border border-white/40 text-white px-3 py-2 rounded-full text-sm font-semibold hover:bg-white/25 transition"
-            >
-              {lang === "en" ? "हिंदी" : "English"}
-            </button>
-
-            <Link
-              href="/contact"
-              className="hidden sm:inline-block bg-[var(--color-gold)] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[var(--color-gold-light)] transition"
-            >
-              {t.bookNow}
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden w-11 h-11 flex items-center justify-center rounded-md bg-white/10 border border-white/30 text-2xl"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-            >
-              {menuOpen ? "✕" : "☰"}
-            </button>
-          </div>
-        </nav>
-
-        {menuOpen && (
-          <div id="mobile-menu" className="md:hidden bg-[var(--color-maroon-dark)] border-t border-white/10 px-4 py-2">
-            {links.map((link, index) => (
+          <div className="hidden items-center gap-1 lg:flex">
+            {links.slice(0, 5).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className={`block px-2 py-3 text-base font-medium hover:text-[var(--color-gold-light)] ${index < links.length - 1 ? "border-b border-white/10" : ""}`}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`rounded-full px-3 py-2 text-base font-semibold transition-colors hover:bg-kumkum-deep ${isActive(link.href) ? "bg-kumkum-deep text-haldi" : ""}`}
               >
                 {link.label}
               </Link>
             ))}
           </div>
-        )}
-      </header>
 
-      <main>{children}</main>
-
-      <footer className="bg-[var(--color-maroon-dark)] text-[var(--color-yellow-light)] mt-16">
-        <div className="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <h3 className="text-lg font-bold mb-2">Maa Baglamukhi Siddhi</h3>
-            <p className="text-sm opacity-90">{t.footerDesc}</p>
+          <div className="flex shrink-0 items-center gap-2">
+            {langButton}
+            <Link
+              href="/contact"
+              className="hidden min-h-11 items-center rounded-full bg-haldi px-5 text-base font-bold text-ink transition-colors hover:bg-page sm:inline-flex"
+            >
+              {t.bookNow}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-page/40 lg:hidden"
+              aria-label={menuOpen ? t.menuClose : t.menuOpen}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
+              {menuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+            </button>
           </div>
+        </nav>
 
-          <div>
-            <h3 className="text-lg font-bold mb-2">{t.footerQuickLinks}</h3>
-            <ul className="text-sm space-y-1 opacity-90">
-              {links.slice(1).map((link) => (
+        {menuOpen && (
+          <div id="mobile-menu" className="border-t border-page/20 bg-kumkum-deep lg:hidden">
+            <ul className="mx-auto max-w-6xl px-4 py-2">
+              {links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-[var(--color-gold-light)]">{link.label}</Link>
+                  <Link
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={`block border-b border-page/10 px-2 py-3.5 text-lg font-semibold last:border-0 ${isActive(link.href) ? "text-haldi" : ""}`}
+                  >
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
+        )}
+      </header>
+
+      <main id="main" className="pb-24 lg:pb-0">{children}</main>
+
+      <footer className="bg-kumkum-deep pb-24 text-page lg:pb-0">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1.2fr]">
+          <div>
+            <p className="font-display text-2xl text-haldi">Maa Baglamukhi Siddhi</p>
+            <p className="mt-3 max-w-sm text-base text-page/85">{t.footerDesc}</p>
+          </div>
+
+          <nav aria-label={t.footerQuickLinks}>
+            <p className="font-display text-xl text-haldi">{t.footerQuickLinks}</p>
+            <ul className="mt-3 space-y-2 text-base">
+              {links.slice(1).map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-haldi hover:underline">{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div>
-            <h3 className="text-lg font-bold mb-2">{t.footerContact}</h3>
-            <p className="text-sm opacity-90">
-              {t.footerPhone}: <a href={`tel:${PHONE_TEL}`} className="underline">{PHONE_DISPLAY}</a>
+            <p className="font-display text-xl text-haldi">{t.footerContact}</p>
+            <a href={`tel:${PHONE_TEL}`} className="mt-3 flex items-center gap-2 text-lg font-semibold hover:text-haldi">
+              <Phone size={20} aria-hidden="true" /> {PHONE_DISPLAY}
+            </a>
+            <p className="mt-3 flex gap-2 text-base text-page/85">
+              <MapPin size={20} className="mt-1 shrink-0" aria-hidden="true" />
+              <span>{t.templeAddress}</span>
             </p>
-            <p className="text-sm opacity-90 mb-3">{t.templeAddress}</p>
-
-            <div className="flex flex-wrap gap-2">
-              <a href="https://www.instagram.com/baglarchn" target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center rounded-full overflow-hidden" aria-label="Instagram" style={{ background: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" /></svg>
+            <div className="mt-5 flex gap-3">
+              <a href="https://www.instagram.com/baglarchn" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-page/30 hover:border-haldi">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
               </a>
-              <a href="https://www.facebook.com/share/19Gvq3CiVv/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center rounded-full bg-[#1877F2]" aria-label="Facebook">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" /></svg>
+              <a href="https://www.facebook.com/share/19Gvq3CiVv/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-page/30 hover:border-haldi">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" /></svg>
               </a>
-              <a href="https://varta.astrosage.com/astrologer/Ashu8769" target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center rounded-full bg-[#F47B20]" aria-label="Astrology Consult">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2l2.5 7H22l-6 4.5L18 21l-6-4.5L6 21l2-7.5L2 9h7.5L12 2z" /></svg>
+              <a href="https://varta.astrosage.com/astrologer/Ashu8769" target="_blank" rel="noopener noreferrer" aria-label="Astrology consultation on AstroSage" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-page/30 hover:border-haldi">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.5 7H22l-6 4.5L18 21l-6-4.5L6 21l2-7.5L2 9h7.5L12 2z" /></svg>
               </a>
             </div>
           </div>
         </div>
-
-        <div className="flex flex-col items-center justify-center gap-3 border-t border-white/20 px-4 py-4 text-center sm:flex-row sm:justify-between">
-          <p className="text-xs opacity-70">© {new Date().getFullYear()} {t.footerRights}</p>
-          <Link href="/pandit/login" className="rounded-full border border-white/25 px-3 py-1.5 text-xs font-medium text-[var(--color-yellow-light)] opacity-80 transition hover:border-[var(--color-gold-light)] hover:text-[var(--color-gold-light)] hover:opacity-100">Pandit Login</Link>
+        <div className="border-t border-page/15 px-4 py-5 text-center text-sm text-page/70">
+          © {new Date().getFullYear()} {t.footerRights}
         </div>
       </footer>
+
+      {/* Always-visible actions on phones: the two things most people come for. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-haldi-deep bg-page/95 px-3 py-2.5 backdrop-blur lg:hidden">
+        <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
+          <a href={`tel:${PHONE_TEL}`} className="flex min-h-13 items-center justify-center gap-2 rounded-full bg-kumkum text-lg font-bold text-page">
+            <Phone size={22} aria-hidden="true" /> {t.barCall}
+          </a>
+          {onContact ? (
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-13 items-center justify-center gap-2 rounded-full bg-leaf text-lg font-bold text-page">
+              <WhatsAppIcon size={22} /> {t.barWhatsApp}
+            </a>
+          ) : (
+            <Link href="/contact" className="flex min-h-13 items-center justify-center rounded-full bg-haldi text-lg font-bold text-ink">
+              {t.barBook}
+            </Link>
+          )}
+        </div>
+      </div>
     </>
   );
 }

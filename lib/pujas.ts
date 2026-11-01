@@ -145,3 +145,16 @@ export function findPuja(id: string | null | undefined): Puja | undefined {
   if (!id) return undefined;
   return PUJAS.find((p) => p.id === id);
 }
+
+// How the devotee wants the puja done (optional on the booking form).
+export const PUJA_MODES = [
+  { id: "temple", en: "In person at the temple (Nalkheda)", hi: "मंदिर में स्वयं उपस्थित होकर (नलखेड़ा)" },
+  { id: "online", en: "Online (live video sankalp)", hi: "ऑनलाइन (लाइव वीडियो संकल्प)" },
+  { id: "unsure", en: "Not sure yet", hi: "अभी तय नहीं" },
+] as const;
+
+export type PujaModeId = (typeof PUJA_MODES)[number]["id"];
+
+export function findMode(id: string | null | undefined) {
+  return PUJA_MODES.find((m) => m.id === id);
+}

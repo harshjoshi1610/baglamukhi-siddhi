@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../../../lib/supabase/client";
 import { phoneToWhatsAppDigits } from "../../../lib/phone";
+import { formatIndianDate, todayInIndia } from "../../../lib/dates";
+import { findMode } from "../../../lib/pujas";
 
 type InquiryStatus = "new" | "contacted" | "booked" | "closed";
 
@@ -17,6 +19,9 @@ type Inquiry = {
   description: string | null;
   created_at: string;
   status?: InquiryStatus | null;
+  preferred_date?: string | null;
+  puja_mode?: string | null;
+  city?: string | null;
 };
 
 type GalleryPost = {
@@ -62,11 +67,6 @@ function safeFileName(name: string): string {
   return name.replace(/[^a-zA-Z0-9._-]/g, "-").slice(-80);
 }
 
-function todayInIndia(): string {
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
-  const p = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return `${p.year}-${p.month}-${p.day}`;
-}
 
 async function fetchPosts() {
   const { data, error } = await createClient()
@@ -375,7 +375,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
   }, {});
 
   return (
-    <main className="min-h-[70vh] bg-[var(--color-yellow-light)] px-4 py-10">
+    <main className="min-h-dvh bg-[var(--color-yellow-light)] px-4 py-10">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -551,13 +551,14 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
               <p className="rounded-lg border border-dashed p-6 text-sm text-gray-600">Abhi koi inquiry nahi aayi hai.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+                <table className="w-full min-w-[1000px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="bg-[var(--color-cream)] text-[var(--color-maroon)]">
                       <th className="border p-3">#</th>
                       <th className="border p-3">Name</th>
                       <th className="border p-3">Phone / Contact</th>
                       <th className="border p-3">Puja</th>
+                      <th className="border p-3">Preferred date / Mode / City</th>
                       <th className="border p-3">Description</th>
                       <th className="border p-3">Date</th>
                       {statusSupported && <th className="border p-3">Status</th>}
@@ -583,6 +584,21 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
                             </div>
                           </td>
                           <td className="border p-3">{inquiry.puja_type}</td>
+                          <td className="border p-3">
+                            {inquiry.preferred_date || inquiry.puja_mode || inquiry.city ? (
+                              <div className="space-y-1">
+                                {inquiry.preferred_date && (
+                                  <div className={`font-semibold ${inquiry.preferred_date < todayInIndia() ? "text-gray-500 line-through" : "text-[var(--color-maroon)]"}`}>
+                                    📅 {formatIndianDate(inquiry.preferred_date)}
+                                  </div>
+                                )}
+                                {inquiry.puja_mode && <div>{findMode(inquiry.puja_mode)?.en ?? inquiry.puja_mode}</div>}
+                                {inquiry.city && <div>📍 {inquiry.city}</div>}
+                              </div>
+                            ) : (
+                              <span className="text-gray-500">—</span>
+                            )}
+                          </td>
                           <td className="border p-3 whitespace-pre-wrap break-words">{inquiry.description || "—"}</td>
                           <td className="border p-3 whitespace-nowrap">{new Date(inquiry.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })}</td>
                           {statusSupported && (

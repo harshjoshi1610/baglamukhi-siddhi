@@ -75,15 +75,29 @@ create table if not exists public.havan_bookings (
   phone text not null check (char_length(phone) between 10 and 20),
   puja_type text not null check (char_length(puja_type) between 1 and 200),
   description text check (description is null or char_length(description) <= 2000),
+  preferred_date date,
+  puja_mode text,
+  city text,
   status text not null default 'new',
   created_at timestamptz not null default now()
 );
 alter table public.havan_bookings add column if not exists status text not null default 'new';
+alter table public.havan_bookings add column if not exists preferred_date date;
+alter table public.havan_bookings add column if not exists puja_mode text;
+alter table public.havan_bookings add column if not exists city text;
 do $$
 begin
   if not exists (select 1 from pg_constraint where conname = 'havan_bookings_status_check') then
     alter table public.havan_bookings
       add constraint havan_bookings_status_check check (status in ('new', 'contacted', 'booked', 'closed'));
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'havan_bookings_mode_check') then
+    alter table public.havan_bookings
+      add constraint havan_bookings_mode_check check (puja_mode is null or puja_mode in ('temple', 'online', 'unsure'));
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'havan_bookings_city_check') then
+    alter table public.havan_bookings
+      add constraint havan_bookings_city_check check (city is null or char_length(city) <= 100);
   end if;
 end $$;
 create index if not exists havan_bookings_created_idx on public.havan_bookings (created_at desc);

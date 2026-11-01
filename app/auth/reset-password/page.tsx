@@ -66,13 +66,13 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-amber-50 px-4 py-10">
-      <section className="w-full max-w-md rounded-2xl border border-amber-200 bg-white p-8 shadow-lg">
+    <main className="flex min-h-dvh items-center justify-center bg-haldi-soft px-4 py-10">
+      <section className="w-full max-w-md rounded-2xl border border-[var(--color-gold)]/40 bg-white p-8 shadow-xl">
         <div className="mb-5 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-900 text-2xl text-white">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-kumkum text-2xl text-white">
             ॐ
           </div>
-          <h1 className="text-2xl font-bold text-red-900">
+          <h1 className="text-2xl text-kumkum">
             Set New Password
           </h1>
           <p className="mt-2 text-sm text-gray-600">
@@ -93,7 +93,7 @@ export default function ResetPasswordPage() {
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="w-full rounded-lg border border-gray-300 px-3 py-3 outline-none focus:border-red-800"
+              className="w-full rounded-lg border border-gray-300 px-3 py-3 outline-none focus:border-kumkum"
               placeholder="At least 12 characters"
             />
           </div>
@@ -110,7 +110,7 @@ export default function ResetPasswordPage() {
               required
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
-              className="w-full rounded-lg border border-gray-300 px-3 py-3 outline-none focus:border-red-800"
+              className="w-full rounded-lg border border-gray-300 px-3 py-3 outline-none focus:border-kumkum"
               placeholder="Enter the password again"
             />
           </div>
@@ -130,7 +130,7 @@ export default function ResetPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-red-900 px-4 py-3 font-semibold text-white hover:bg-red-800 disabled:opacity-60"
+            className="w-full rounded-lg bg-kumkum px-4 py-3 font-semibold text-white hover:bg-kumkum-deep disabled:opacity-60"
           >
             {loading ? "Updating..." : "Update password"}
           </button>

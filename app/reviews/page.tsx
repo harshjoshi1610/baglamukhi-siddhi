@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Quote } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../data/translations";
 import { createClient } from "../../lib/supabase/client";
 
 type ClientReview = {
@@ -16,7 +18,7 @@ type ClientReview = {
 
 export default function ReviewsPage() {
   const { lang } = useLanguage();
-  const isHindi = lang === "hi";
+  const t = translations[lang];
 
   const [reviews, setReviews] = useState<ClientReview[]>([]);
   const [loading, setLoading] = useState(true);
@@ -24,128 +26,66 @@ export default function ReviewsPage() {
 
   useEffect(() => {
     let active = true;
-
     async function loadReviews() {
-      let supabase;
       try {
-        supabase = createClient();
+        const { data, error } = await createClient()
+          .from("client_reviews")
+          .select("id,client_name,puja_name,review_text,image_url,review_date,created_at")
+          .order("review_date", { ascending: false })
+          .order("created_at", { ascending: false });
+        if (!active) return;
+        if (error) setFailed(true);
+        else setReviews(data ?? []);
       } catch {
-        setFailed(true);
-        setLoading(false);
-        return;
+        if (active) setFailed(true);
       }
-
-      const { data, error } = await supabase
-        .from("client_reviews")
-        .select(
-          "id,client_name,puja_name,review_text,image_url,review_date,created_at"
-        )
-        .order("review_date", { ascending: false })
-        .order("created_at", { ascending: false });
-
-      if (!active) return;
-      if (error) setFailed(true);
-      else setReviews(data ?? []);
-      setLoading(false);
+      if (active) setLoading(false);
     }
-
     void loadReviews();
-    return () => {
-      active = false;
-    };
+    return () => { active = false; };
   }, []);
 
   return (
-    <main className="min-h-[70vh] bg-[var(--color-yellow-light)] px-4 py-14">
-      <div className="mx-auto max-w-6xl">
-        <header className="mx-auto mb-10 max-w-2xl text-center">
-          <h1 className="text-3xl font-bold text-[var(--color-maroon)] md:text-4xl">
-            {isHindi ? "भक्तों के अनुभव" : "Client Reviews"}
-          </h1>
+    <div>
+      <header className="bg-haldi">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-14">
+          <h1 className="text-4xl text-kumkum-deep sm:text-5xl">{t.reviewsTitle}</h1>
+          <p className="mt-3 max-w-2xl text-lg text-ink sm:text-xl">{t.reviewsSubtitle}</p>
+        </div>
+      </header>
 
-          <p className="mt-3 text-sm leading-6 text-gray-700">
-            {isHindi
-              ? "माँ बगलामुखी की पूजा और अनुष्ठान के बाद भक्तों द्वारा साझा किए गए अनुभव।"
-              : "Experiences shared by devotees after their puja and rituals."}
-          </p>
-        </header>
-
-        {loading && (
-          <p className="py-10 text-center text-gray-600">
-            {isHindi ? "अनुभव लोड हो रहे हैं..." : "Loading reviews..."}
-          </p>
-        )}
+      <div className="mx-auto max-w-6xl px-4 py-12">
+        {loading && <p className="py-10 text-center text-lg text-ink-soft">{t.reviewsLoading}</p>}
 
         {!loading && failed && (
-          <p role="alert" className="py-10 text-center text-red-700">
-            {isHindi
-              ? "अनुभव लोड नहीं हो सके। कृपया थोड़ी देर बाद फिर कोशिश करें।"
-              : "Reviews could not be loaded. Please try again later."}
-          </p>
+          <p role="alert" className="mx-auto max-w-xl rounded-2xl bg-haldi-soft p-6 text-center text-lg">{t.reviewsError}</p>
         )}
 
         {!loading && !failed && reviews.length === 0 && (
-          <div className="rounded-xl border border-[var(--color-gold)]/30 bg-white p-8 text-center">
-            <p className="text-gray-700">
-              {isHindi
-                ? "अभी कोई अनुभव उपलब्ध नहीं है।"
-                : "No reviews have been published yet."}
-            </p>
-          </div>
+          <p className="mx-auto max-w-xl rounded-2xl border-2 border-dashed border-haldi-deep/60 bg-haldi-soft/60 p-10 text-center text-lg">{t.reviewsEmpty}</p>
         )}
 
         {!loading && !failed && reviews.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
             {reviews.map((review) => (
-              <article
-                key={review.id}
-                className="overflow-hidden rounded-xl border border-[var(--color-gold)]/30 bg-white shadow-sm"
-              >
+              <article key={review.id} className="mb-6 break-inside-avoid overflow-hidden rounded-2xl border-2 border-haldi-deep/40 bg-white">
                 {review.image_url && (
-                  <a
-                    href={review.image_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={
-                      isHindi
-                        ? "अनुभव की तस्वीर बड़े आकार में देखें"
-                        : "View review image full size"
-                    }
-                  >
+                  <a href={review.image_url} target="_blank" rel="noopener noreferrer" aria-label={t.reviewsImageView}>
                     <img
                       src={review.image_url}
-                      alt={
-                        isHindi
-                          ? `${review.puja_name} से संबंधित अनुभव`
-                          : `Review for ${review.puja_name}`
-                      }
+                      alt={lang === "hi" ? `${review.puja_name} से संबंधित अनुभव` : `Review for ${review.puja_name}`}
                       loading="lazy"
-                      className="max-h-80 w-full object-contain"
+                      className="max-h-96 w-full bg-haldi-soft object-contain"
                     />
                   </a>
                 )}
-
-                <div className="p-5">
-                  <h2 className="text-lg font-bold text-[var(--color-maroon)]">
-                    {review.puja_name}
-                  </h2>
-
-                  <p className="mt-1 text-xs text-gray-500">
-                    {review.client_name} ·{" "}
-                    {new Date(
-                      `${review.review_date}T12:00:00`
-                    ).toLocaleDateString(
-                      isHindi ? "hi-IN" : "en-IN",
-                      {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      }
-                    )}
-                  </p>
-
-                  <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-gray-700">
-                    {review.review_text}
+                <div className="p-6">
+                  <Quote size={28} className="text-haldi-deep" aria-hidden="true" />
+                  <p className="mt-2 whitespace-pre-wrap break-words text-lg leading-relaxed">{review.review_text}</p>
+                  <p className="mt-4 font-display text-xl text-kumkum">{review.client_name}</p>
+                  <p className="text-base text-ink-soft">
+                    {review.puja_name},{" "}
+                    {new Date(`${review.review_date}T12:00:00`).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" })}
                   </p>
                 </div>
               </article>
@@ -153,6 +93,6 @@ export default function ReviewsPage() {
           </div>
         )}
       </div>
-    </main>
+    </div>
   );
 }

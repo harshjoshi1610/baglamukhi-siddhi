@@ -2,6 +2,7 @@
 
 import { ChangeEvent, FormEvent, useCallback, useEffect, useState } from "react";
 import { createClient } from "../../../lib/supabase/client";
+import { todayInIndia } from "../../../lib/dates";
 
 type Review = {
   id: string;
@@ -18,12 +19,6 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const BUCKET = "gallery";
 
-/** Today's date in India (toISOString would give yesterday before 5:30 AM IST). */
-function todayInIndia(): string {
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
-  const p = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return `${p.year}-${p.month}-${p.day}`;
-}
 
 async function fetchReviews() {
   const { data, error } = await createClient()

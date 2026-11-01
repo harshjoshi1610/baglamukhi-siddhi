@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
-import { PUJAS, OTHER_PUJA_ID, findPuja } from "../../lib/pujas";
+import { PUJAS, OTHER_PUJA_ID, PUJA_MODES, findPuja, findMode, type PujaModeId } from "../../lib/pujas";
 import { normalizeIndianMobile } from "../../lib/phone";
-import { whatsappLink } from "../../lib/site";
+import { MAX_BOOKING_DAYS_AHEAD, isIsoDate, todayInIndia } from "../../lib/dates";
 
-type Field = "name" | "phone" | "puja" | "other";
+function isValidPreferredDate(value: string): boolean {
+  return isIsoDate(value) && value >= todayInIndia() && value <= todayInIndia(MAX_BOOKING_DAYS_AHEAD);
+}
+import { whatsappLink } from "../../lib/site";
+import WhatsAppIcon from "../components/WhatsAppIcon";
+
+type Field = "name" | "phone" | "puja" | "other" | "date";
 type Errors = Partial<Record<Field, string>>;
 
 const FIELD_IDS: Record<Field, string> = {
@@ -16,13 +22,31 @@ const FIELD_IDS: Record<Field, string> = {
   phone: "booking-phone",
   puja: "booking-puja",
   other: "booking-other-puja",
+  date: "booking-date",
 };
 
 const inputBase =
-  "w-full rounded-lg border-2 bg-white px-4 py-3 text-lg outline-none focus:border-[var(--color-gold)] focus:ring-2 focus:ring-[var(--color-gold)]/30";
+  "w-full rounded-xl border-2 bg-white px-4 py-3.5 text-lg text-ink outline-none transition-colors placeholder:text-ink-soft/60 focus:border-kumkum";
 
 function inputClass(hasError: boolean) {
-  return `${inputBase} ${hasError ? "border-red-600" : "border-gray-400"}`;
+  return `${inputBase} ${hasError ? "border-red-700 bg-red-50" : "border-ink-soft/50"}`;
+}
+
+function ErrorText({ id, children }: { id: string; children?: string }) {
+  if (!children) return null;
+  return <p id={id} className="mt-2 text-base font-semibold text-red-800">{children}</p>;
+}
+
+function Choice({ name, value, checked, onChange, children }: { name: string; value: string; checked: boolean; onChange: () => void; children: ReactNode }) {
+  return (
+    <label className="choice block cursor-pointer">
+      <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="sr-only" />
+      <span className="flex min-h-14 items-center gap-3 rounded-xl border-2 border-ink-soft/40 bg-white/70 px-4 py-3 text-lg">
+        <span className="dot" aria-hidden="true" />
+        {children}
+      </span>
+    </label>
+  );
 }
 
 export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: string }) {
@@ -33,11 +57,14 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
   const [phone, setPhone] = useState("");
   const [pujaId, setPujaId] = useState(findPuja(initialPujaId) ? initialPujaId : "");
   const [otherPuja, setOtherPuja] = useState("");
+  const [whenMode, setWhenMode] = useState<"suggest" | "date">("suggest");
+  const [preferredDate, setPreferredDate] = useState("");
+  const [mode, setMode] = useState<PujaModeId | "">("");
+  const [city, setCity] = useState("");
   const [desc, setDesc] = useState("");
   const [website, setWebsite] = useState(""); // honeypot: real people never see or fill this
   const [errors, setErrors] = useState<Errors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-
 
   // WhatsApp usually opens as a separate app and this page stays open, or the
   // person comes back with the Back button. Make the button usable again.
@@ -52,6 +79,7 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
     phone: t.errPhone,
     puja: t.errPuja,
     other: t.errOther,
+    date: t.errDate,
   };
 
   function validate(): Field[] {
@@ -60,17 +88,31 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
     if (!normalizeIndianMobile(phone)) invalid.push("phone");
     if (!findPuja(pujaId)) invalid.push("puja");
     if (pujaId === OTHER_PUJA_ID && !otherPuja.trim()) invalid.push("other");
+    if (whenMode === "date" && !isValidPreferredDate(preferredDate)) invalid.push("date");
     return invalid;
   }
 
   function showErrors(fields: Field[]) {
     setErrors(Object.fromEntries(fields.map((f) => [f, errorText[f]])) as Errors);
     // Move the cursor to the first field that needs fixing.
-    window.setTimeout(() => document.getElementById(FIELD_IDS[fields[0]])?.focus(), 0);
+    window.setTimeout(() => {
+      const el = document.getElementById(FIELD_IDS[fields[0]]);
+      el?.focus();
+      el?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }, 0);
   }
 
   function clearError(field: Field) {
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
+  }
+
+  function formatDate(value: string) {
+    return new Date(`${value}T12:00:00`).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -87,7 +129,9 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
     const puja = findPuja(pujaId)!;
     const cleanName = name.trim();
     const cleanPhone = normalizeIndianMobile(phone)!;
+    const cleanCity = city.trim();
     const cleanDesc = desc.trim();
+    const dateValue = whenMode === "date" ? preferredDate : "";
     const pujaLabel = puja.id === OTHER_PUJA_ID ? otherPuja.trim() : puja[lang].name;
 
     const lines = [
@@ -97,7 +141,11 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
       `${t.waName}: ${cleanName}`,
       `${t.waPuja}: ${pujaLabel}`,
       `${t.waPhone}: ${cleanPhone}`,
+      `${t.waDate}: ${dateValue ? formatDate(dateValue) : t.waMuhurat}`,
     ];
+    const chosenMode = findMode(mode);
+    if (chosenMode) lines.push(`${t.waMode}: ${chosenMode[lang]}`);
+    if (cleanCity) lines.push(`${t.waCity}: ${cleanCity}`);
     if (cleanDesc) lines.push(`${t.waDetails}: ${cleanDesc}`);
     const message = lines.join("\n");
 
@@ -117,6 +165,9 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
           phone: cleanPhone,
           pujaId: puja.id,
           otherPuja: puja.id === OTHER_PUJA_ID ? otherPuja.trim() : "",
+          preferredDate: dateValue,
+          mode,
+          city: cleanCity,
           description: cleanDesc,
           website,
         }),
@@ -144,23 +195,27 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
     window.setTimeout(() => setIsSubmitting(false), 4000);
   }
 
-  const mainPujas = PUJAS.filter((p) => p.group === "main");
-  const purposePujas = PUJAS.filter((p) => p.group === "purpose");
-  const otherPujas = PUJAS.filter((p) => p.group === "other");
+  const groups = [
+    { label: t.formPujaGroupMain, items: PUJAS.filter((p) => p.group === "main") },
+    { label: t.formPujaGroupPurpose, items: PUJAS.filter((p) => p.group === "purpose") },
+    { label: t.formPujaGroupOther, items: PUJAS.filter((p) => p.group === "other") },
+  ];
   const hasErrors = Object.values(errors).some(Boolean);
+  const stepBadge = "mr-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-kumkum font-display text-xl text-haldi align-middle";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+    <form onSubmit={handleSubmit} noValidate className="space-y-7">
       {hasErrors && (
-        <p role="alert" className="rounded-lg border-2 border-red-600 bg-red-50 p-4 text-base font-semibold text-red-800">
+        <p role="alert" className="rounded-xl border-2 border-red-700 bg-red-50 p-4 text-lg font-semibold text-red-800">
           {t.errFix}
         </p>
       )}
 
-      {/* Step 1: Name */}
+      {/* 1. Name */}
       <div>
-        <label htmlFor="booking-name" className="mb-2 block text-lg font-semibold">
-          1. {t.formName} <span aria-hidden="true" className="text-red-700">*</span>
+        <label htmlFor="booking-name" className="mb-2 block text-xl font-semibold">
+          <span className={stepBadge} aria-hidden="true">1</span>
+          {t.formName}
         </label>
         <input
           id="booking-name"
@@ -175,13 +230,14 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
           className={inputClass(!!errors.name)}
           placeholder={t.formNamePlaceholder}
         />
-        {errors.name && <p id="booking-name-error" className="mt-2 text-base font-medium text-red-700">{errors.name}</p>}
+        <ErrorText id="booking-name-error">{errors.name}</ErrorText>
       </div>
 
-      {/* Step 2: Phone */}
+      {/* 2. Phone */}
       <div>
-        <label htmlFor="booking-phone" className="mb-2 block text-lg font-semibold">
-          2. {t.formPhone} <span aria-hidden="true" className="text-red-700">*</span>
+        <label htmlFor="booking-phone" className="mb-2 block text-xl font-semibold">
+          <span className={stepBadge} aria-hidden="true">2</span>
+          {t.formPhone}
         </label>
         <input
           id="booking-phone"
@@ -198,16 +254,17 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
           placeholder={t.formPhonePlaceholder}
         />
         {errors.phone ? (
-          <p id="booking-phone-error" className="mt-2 text-base font-medium text-red-700">{errors.phone}</p>
+          <ErrorText id="booking-phone-error">{errors.phone}</ErrorText>
         ) : (
-          <p id="booking-phone-hint" className="mt-2 text-sm text-gray-700">{t.formPhoneHint}</p>
+          <p id="booking-phone-hint" className="mt-2 text-base text-ink-soft">{t.formPhoneHint}</p>
         )}
       </div>
 
-      {/* Step 3: Puja */}
+      {/* 3. Puja */}
       <div>
-        <label htmlFor="booking-puja" className="mb-2 block text-lg font-semibold">
-          3. {t.formPuja} <span aria-hidden="true" className="text-red-700">*</span>
+        <label htmlFor="booking-puja" className="mb-2 block text-xl font-semibold">
+          <span className={stepBadge} aria-hidden="true">3</span>
+          {t.formPuja}
         </label>
         <select
           id="booking-puja"
@@ -216,27 +273,21 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
           onChange={(e) => { setPujaId(e.target.value); setOtherPuja(""); clearError("puja"); clearError("other"); }}
           aria-invalid={!!errors.puja}
           aria-describedby={errors.puja ? "booking-puja-error" : undefined}
-          className={inputClass(!!errors.puja)}
+          className={`${inputClass(!!errors.puja)} select-arrow`}
         >
           <option value="" disabled>{t.formPujaPlaceholder}</option>
-          <optgroup label={t.formPujaGroupMain}>
-            {mainPujas.map((p) => <option key={p.id} value={p.id}>{p[lang].name}</option>)}
-          </optgroup>
-          <optgroup label={t.formPujaGroupPurpose}>
-            {purposePujas.map((p) => <option key={p.id} value={p.id}>{p[lang].name}</option>)}
-          </optgroup>
-          <optgroup label={t.formPujaGroupOther}>
-            {otherPujas.map((p) => <option key={p.id} value={p.id}>{p[lang].name}</option>)}
-          </optgroup>
+          {groups.map((group) => (
+            <optgroup key={group.label} label={group.label}>
+              {group.items.map((p) => <option key={p.id} value={p.id}>{p[lang].name}</option>)}
+            </optgroup>
+          ))}
         </select>
-        {errors.puja && <p id="booking-puja-error" className="mt-2 text-base font-medium text-red-700">{errors.puja}</p>}
+        <ErrorText id="booking-puja-error">{errors.puja}</ErrorText>
       </div>
 
       {pujaId === OTHER_PUJA_ID && (
         <div>
-          <label htmlFor="booking-other-puja" className="mb-2 block text-lg font-semibold">
-            {t.formOtherLabel} <span aria-hidden="true" className="text-red-700">*</span>
-          </label>
+          <label htmlFor="booking-other-puja" className="mb-2 block text-xl font-semibold">{t.formOtherLabel}</label>
           <input
             id="booking-other-puja"
             type="text"
@@ -249,52 +300,101 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
             className={inputClass(!!errors.other)}
             placeholder={t.formOtherPlaceholder}
           />
-          {errors.other && <p id="booking-other-error" className="mt-2 text-base font-medium text-red-700">{errors.other}</p>}
+          <ErrorText id="booking-other-error">{errors.other}</ErrorText>
         </div>
       )}
 
       {/* Optional details */}
-      <div>
-        <label htmlFor="booking-description" className="mb-2 block text-lg font-semibold">
-          {t.formDesc}
-        </label>
-        <textarea
-          id="booking-description"
-          rows={3}
-          maxLength={2000}
-          value={desc}
-          onChange={(e) => setDesc(e.target.value)}
-          className={inputClass(false)}
-          placeholder={t.formDescPlaceholder}
-        />
-      </div>
+      <fieldset className="space-y-6 rounded-2xl border-2 border-dashed border-haldi-deep/60 bg-haldi-soft/60 p-5 sm:p-6">
+        <legend className="px-2 font-display text-2xl text-kumkum">{t.formOptionalTitle}</legend>
+        <p className="-mt-2 text-base text-ink-soft">{t.formOptionalHint}</p>
+
+        <div role="radiogroup" aria-labelledby="booking-when-label">
+          <p id="booking-when-label" className="mb-3 text-lg font-semibold">{t.formWhen}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Choice name="when" value="suggest" checked={whenMode === "suggest"} onChange={() => { setWhenMode("suggest"); clearError("date"); }}>
+              {t.formWhenSuggest}
+            </Choice>
+            <Choice name="when" value="date" checked={whenMode === "date"} onChange={() => setWhenMode("date")}>
+              {t.formWhenDate}
+            </Choice>
+          </div>
+          {whenMode === "date" && (
+            <div className="mt-4">
+              <label htmlFor="booking-date" className="mb-2 block text-lg font-semibold">{t.formDateLabel}</label>
+              <input
+                id="booking-date"
+                type="date"
+                value={preferredDate}
+                // Set the earliest date only in the browser, so the page's
+                // pre-built HTML never carries a stale date.
+                onFocus={(e) => { e.currentTarget.min = todayInIndia(); }}
+                onChange={(e) => { setPreferredDate(e.target.value); clearError("date"); }}
+                aria-invalid={!!errors.date}
+                aria-describedby={errors.date ? "booking-date-error" : undefined}
+                className={`${inputClass(!!errors.date)} sm:max-w-xs`}
+              />
+              <ErrorText id="booking-date-error">{errors.date}</ErrorText>
+            </div>
+          )}
+        </div>
+
+        <div role="radiogroup" aria-labelledby="booking-mode-label">
+          <p id="booking-mode-label" className="mb-3 text-lg font-semibold">{t.formMode}</p>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {PUJA_MODES.map((option) => (
+              <Choice key={option.id} name="mode" value={option.id} checked={mode === option.id} onChange={() => setMode(option.id)}>
+                {option[lang]}
+              </Choice>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="booking-city" className="mb-2 block text-lg font-semibold">{t.formCity}</label>
+          <input
+            id="booking-city"
+            type="text"
+            autoComplete="address-level2"
+            maxLength={80}
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className={`${inputClass(false)} sm:max-w-sm`}
+            placeholder={t.formCityPlaceholder}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="booking-description" className="mb-2 block text-lg font-semibold">{t.formDesc}</label>
+          <textarea
+            id="booking-description"
+            rows={3}
+            maxLength={2000}
+            value={desc}
+            onChange={(e) => setDesc(e.target.value)}
+            className={inputClass(false)}
+            placeholder={t.formDescPlaceholder}
+          />
+        </div>
+      </fieldset>
 
       {/* Honeypot field: hidden from people and screen readers; bots fill it. */}
       <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
         <label htmlFor="booking-website">Website</label>
-        <input
-          id="booking-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
-        />
+        <input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
 
       <div>
-        <p className="mb-3 rounded-lg bg-green-50 p-4 text-base font-medium text-green-900">
+        <p className="mb-4 flex items-start gap-3 rounded-xl bg-leaf/10 p-4 text-lg font-medium text-leaf-deep">
+          <WhatsAppIcon size={26} className="mt-0.5 shrink-0" />
           {t.formWhatsAppNote}
         </p>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="flex w-full items-center justify-center gap-3 rounded-full bg-green-700 px-8 py-4 text-xl font-bold text-white shadow transition hover:bg-green-800 disabled:cursor-wait disabled:opacity-70"
+          className="flex min-h-16 w-full items-center justify-center gap-3 rounded-full bg-leaf px-8 text-2xl font-bold text-page shadow-[0_4px_0_var(--color-leaf-deep)] transition-transform hover:bg-leaf-deep active:translate-y-1 active:shadow-none disabled:cursor-wait disabled:opacity-70"
         >
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.24-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33Z" />
-          </svg>
+          <WhatsAppIcon size={30} />
           {isSubmitting ? t.sending : t.sendRequest}
         </button>
       </div>

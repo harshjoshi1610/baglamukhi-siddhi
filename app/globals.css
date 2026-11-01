@@ -1,47 +1,149 @@
 @import "tailwindcss";
 
+/*
+  Design: "Pitambara" — Maa Baglamukhi is worshipped in yellow (pitambar).
+  Haldi yellow + kumkum red, warm brown text, green only for WhatsApp.
+  Built for every age: 18px body text, big tap targets, strong contrast.
+*/
+
+@theme {
+  --color-haldi: #f2b807;        /* turmeric yellow: hero, highlights */
+  --color-haldi-soft: #fff1c2;   /* soft yellow panels */
+  --color-haldi-deep: #c98a00;   /* borders on yellow */
+  --color-page: #fffaeb;         /* page background */
+  --color-kumkum: #a3122a;       /* primary: headings, main buttons */
+  --color-kumkum-deep: #760b1c;  /* hover / footer */
+  --color-ink: #2a1810;          /* body text */
+  --color-ink-soft: #5b3f30;     /* secondary text (7:1 on page) */
+  --color-leaf: #12703a;         /* WhatsApp actions */
+  --color-leaf-deep: #0c5a2d;
+
+  --font-display: "Tiro Devanagari Hindi", Georgia, serif;
+  --font-body: "Mukta", "Noto Sans Devanagari", Arial, sans-serif;
+}
+
 :root {
-  --color-cream: #fdf6e3;
-  --color-yellow-light: #fff8e1;
-  --color-yellow-warm: #fef3c7;
-  --color-maroon: #7a1f2b;
-  --color-maroon-dark: #5c1620;
-  --color-gold: #b8860b;
-  --color-gold-light: #d4a017;
-  --color-text: #3a2418;
-  --font-ui: Arial, Helvetica, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  /* Older names still used by the admin pages, mapped to the new palette. */
+  --color-cream: var(--color-haldi-soft);
+  --color-yellow-light: var(--color-page);
+  --color-yellow-warm: var(--color-haldi-soft);
+  --color-maroon: var(--color-kumkum);
+  --color-maroon-dark: var(--color-kumkum-deep);
+  --color-gold: #8a5f00;
+  --color-gold-light: var(--color-haldi);
+  --color-text: var(--color-ink);
 }
 
-html {
-  font-family: var(--font-ui);
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Element defaults live in the base layer so utility classes can override them. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.2;
+    text-wrap: balance;
+    color: var(--color-kumkum);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-kumkum);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
 }
 
-body {
-  margin: 0;
-  background-color: var(--color-yellow-light);
-  color: var(--color-text);
-  font-family: var(--font-ui);
-  line-height: 1.6;
+/* Temple arch frame for Maa's photo: rounded top like a shrine doorway,
+   with a double border in haldi and kumkum. */
+.mandir-arch {
+  border-radius: 999px 999px 18px 18px;
+  border: 6px solid var(--color-haldi-deep);
+  box-shadow:
+    0 0 0 6px var(--color-page),
+    0 0 0 9px var(--color-kumkum);
+  overflow: hidden;
+  background: var(--color-kumkum-deep);
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-button, input, textarea, select {
-  font: inherit;
-}
-
-a {
-  text-underline-offset: 0.18em;
+/* Thin ornamental divider (repeated diamond), used once per section heading. */
+.toran {
+  height: 10px;
+  background:
+    linear-gradient(135deg, var(--color-haldi-deep) 25%, transparent 25%) -5px 0 / 10px 10px,
+    linear-gradient(225deg, var(--color-haldi-deep) 25%, transparent 25%) -5px 0 / 10px 10px;
+  opacity: 0.55;
 }
 
 .temple-gradient {
-  background: linear-gradient(135deg, var(--color-yellow-light) 0%, var(--color-cream) 100%);
+  background: var(--color-haldi-soft);
+}
+
+/* Radio "tiles" in the booking form */
+.choice input:checked + span {
+  border-color: var(--color-kumkum);
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--color-kumkum);
+}
+.choice input:focus-visible + span {
+  outline: 3px solid var(--color-kumkum);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.choice .dot {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 2px solid var(--color-ink-soft);
+  background: #fff;
+}
+.choice input:checked + span .dot {
+  border-color: var(--color-kumkum);
+  background: var(--color-kumkum);
+  box-shadow: inset 0 0 0 4px #fff;
+}
+
+/* Big, clear arrow on the puja dropdown */
+.select-arrow {
+  appearance: none;
+  padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23a3122a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.5rem;
 }
