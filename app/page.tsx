@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useLanguage } from "./context/LanguageContext";
 import { translations } from "./data/translations";
 import DailyDarshan from "./components/DailyDarshan";
+import FaqSection from "./components/FaqSection";
 
 export default function Home() {
   const { lang } = useLanguage();
@@ -88,6 +88,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* FAQ Section */}
+      <FaqSection />
 
       {/* Booking Call to Action */}
       <section className="bg-[var(--color-maroon)] px-4 py-12 text-center">

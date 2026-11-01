@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /pandit/dashboard
+Disallow: /pandit/login
+
+Sitemap: https://baglamukhi-siddhi.vercel.app/sitemap.xml
+
