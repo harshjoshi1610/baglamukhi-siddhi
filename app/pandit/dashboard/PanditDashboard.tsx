@@ -89,8 +89,13 @@ async function fetchInquiries() {
   try {
     const response = await fetch("/api/havan-bookings", { cache: "no-store" });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) return { inquiries: [] as Inquiry[], error: result.error || "Unable to load inquiries." };
-    return { inquiries: (Array.isArray(result.inquiries) ? result.inquiries : []) as Inquiry[], error: "" };
+    if (response.status === 401) {
+      return { inquiries: [] as Inquiry[], error: "Your login has expired. Please log out and log in again." };
+    }
+    if (!response.ok || !Array.isArray(result.inquiries)) {
+      return { inquiries: [] as Inquiry[], error: `Inquiries could not be loaded (error ${response.status}). Check that app/api/havan-bookings/route.ts is the booking API file and SUPABASE_SERVICE_ROLE_KEY is set.` };
+    }
+    return { inquiries: result.inquiries as Inquiry[], error: "" };
   } catch {
     return { inquiries: [] as Inquiry[], error: "Unable to load inquiries. Check your internet connection." };
   }

@@ -24,12 +24,11 @@ Follow `SETUP-ADMIN.md` in order. You must configure a Supabase project, create 
 
 ## Booking
 
-The contact form prepares a WhatsApp message to the configured temple contact number. It does not store bookings in a database or send a message until the devotee confirms it in WhatsApp.
+The booking form saves the inquiry for Pandit Ji's dashboard, then opens WhatsApp with the message ready (a normal chat link, no WhatsApp API). The devotee presses Send in WhatsApp.
 
 ## Deployment
 
 Use a Hostinger plan that explicitly supports the Next.js/Node.js runtime required by this app. Add environment variables through the hosting control panel, run the provider's documented build/deploy steps, and set Supabase Auth's production site URL. A static-only hosting plan is not sufficient for this server-rendered/auth-protected app.
 
-
-## WhatsApp Daily Darshan
-See `WHATSAPP-DAILY-DARSHAN-SETUP.md` for the Meta WhatsApp Cloud API webhook setup. The endpoint is included but requires your own Meta credentials and deployed HTTPS callback before it can receive real messages.
+## Daily Darshan
+Daily Darshan photos are published by Pandit Ji from the dashboard (Update Daily Darshan photo). Bookings open WhatsApp with a ready message using a normal chat link; no WhatsApp API or Meta account is needed.
