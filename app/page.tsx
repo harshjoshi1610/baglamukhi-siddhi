@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useLanguage } from "./context/LanguageContext";
 import { translations } from "./data/translations";
 import DailyDarshan from "./components/DailyDarshan";
+import Link from "next/link";
 
 export default function Home() {
   const { lang } = useLanguage();
@@ -42,12 +42,12 @@ export default function Home() {
             {t.heroDesc}
           </p>
 
-          <a
-            href="/contact"
+          <Link
+            href="/contact?puja=hawan"
             className="inline-block rounded-full bg-[var(--color-gold)] px-8 py-3 font-semibold text-white shadow-lg transition hover:bg-[var(--color-gold-light)]"
           >
             {t.heroCta}
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -76,14 +76,14 @@ export default function Home() {
               <h3 className="mb-2 text-xl font-bold text-[var(--color-maroon)]">
                 {t.service1Title}
               </h3>
-              <p className="text-sm opacity-80">{t.service1Desc}</p>
+              <p className="text-base text-gray-800">{t.service1Desc}</p>
             </div>
 
             <div className="rounded-lg border border-[var(--color-gold)]/20 bg-white p-6 shadow-sm">
               <h3 className="mb-2 text-xl font-bold text-[var(--color-maroon)]">
                 {t.service2Title}
               </h3>
-              <p className="text-sm opacity-80">{t.service2Desc}</p>
+              <p className="text-base text-gray-800">{t.service2Desc}</p>
             </div>
           </div>
         </div>
@@ -95,12 +95,12 @@ export default function Home() {
           {t.ctaTitle}
         </h2>
 
-        <a
+        <Link
           href="/contact"
           className="inline-block rounded-full bg-[var(--color-gold)] px-8 py-3 font-semibold text-white transition hover:bg-[var(--color-gold-light)]"
         >
           {t.bookNow}
-        </a>
+        </Link>
       </section>
     </div>
   );

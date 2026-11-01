@@ -1,60 +1,62 @@
-# Admin + Supabase setup (complete once before live testing)
+# Admin + Supabase setup
 
-This is the only manual setup that cannot be completed inside a ZIP: it requires access to your own Supabase project and the admin email/password. Do not send credentials or API keys to anyone.
+This setup needs access to your own Supabase project and hosting account. Never send credentials or API keys to anyone.
 
-## A. Configure local environment
+## A. Environment variables
 
-1. In this folder (same folder as `package.json`), copy `.env.example` to `.env.local`.
-2. In Supabase Dashboard → Project Settings → API, copy the **Project URL** and **publishable key** (or legacy anon key) into the matching variables.
-3. Set `PANDIT_ADMIN_EMAIL` and `NEXT_PUBLIC_PANDIT_ADMIN_EMAIL` to the exact email you will use for the one pandit account. Do not put a service-role/secret key in any `NEXT_PUBLIC_` variable.
-4. Save `.env.local`, stop the dev server with Ctrl+C, and restart `npm run dev`.
-
-Example names only; use your own values:
+Set these in `.env.local` (local) and in your hosting settings (Vercel → Project → Settings → Environment Variables):
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
 PANDIT_ADMIN_EMAIL=your-admin-email@example.com
-NEXT_PUBLIC_PANDIT_ADMIN_EMAIL=your-admin-email@example.com
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 ```
+
+- `PANDIT_ADMIN_EMAIL` and `SUPABASE_SERVICE_ROLE_KEY` are **server-only**. Never put them in a `NEXT_PUBLIC_` variable.
+- `NEXT_PUBLIC_PANDIT_ADMIN_EMAIL` is **no longer used**. Delete it from your hosting settings so the admin email is not published in the website code.
+- After changing variables on Vercel, redeploy.
 
 ## B. Create the single admin
 
-1. Supabase Dashboard → Authentication → Users → Add user.
-2. Create the user with the exact admin email above and a strong unique password; verify/confirm it as required.
-3. Do not create other users. Disable public sign-ups in Authentication settings after the admin account exists.
-4. In Supabase Auth URL settings, add `http://localhost:3000` as a local URL. Add your production domain after deployment.
+1. Supabase Dashboard → Authentication → Users → Add user, with the exact admin email and a strong unique password (12+ characters).
+2. Authentication → Sign In / Providers: turn **off** "Allow new users to sign up".
+3. Authentication → Policies / Password security: minimum length 12, enable **leaked password protection**.
+4. Recommended: enable MFA (authenticator app) for the admin account.
+5. Authentication → URL Configuration: add your production domain and `http://localhost:3000`.
 
-## C. Configure database and storage
+## C. Database and storage (run `supabase/schema.sql`)
 
-1. Open `supabase/schema.sql` in VS Code.
-2. Use Ctrl+H (Replace All) to replace every `pandit@example.com` with the exact admin email. Check that no `pandit@example.com` remains in the file.
-3. Supabase Dashboard → SQL Editor → New query. Paste the entire edited SQL file and run it. Review for errors; do not continue if any policy/table/bucket command fails.
-4. The script creates `gallery_posts`, `daily_darshan`, public read policies, admin-only write policies, and a public `gallery` Storage bucket. Only JPG/PNG/WebP up to 5 MB are accepted by the app and bucket configuration.
+1. Open `supabase/schema.sql` and replace `pandit@example.com` (it appears **once**, inside `is_pandit_admin`) with the exact admin email.
+2. Supabase Dashboard → SQL Editor → New query → paste the whole file → Run. It is safe to run again; existing data is kept.
+3. The script creates or updates:
+   - `gallery_posts`, `daily_darshan`, `client_reviews`: anyone can read, only the admin can write.
+   - `havan_bookings` (devotees' names and phone numbers): **no public access at all**. Only the website server reads and writes it using the service role key. Adds a `status` column (new / contacted / booked / closed).
+   - The `gallery` storage bucket: images open by public URL; only the admin can list, upload or delete.
+4. Check: run the two `select` lines at the bottom of the file. All four tables must show `relrowsecurity = true`, and `havan_bookings` must have no policies.
 
 ## D. Test end-to-end
 
-1. From this project folder run `npm install`, then `npm run dev`.
-2. Open `/pandit/login` and sign in using the account created in step B.
-3. Publish a test gallery image with a title and caption; check `/gallery` in a separate logged-out/incognito window.
-4. Publish a test Daily Darshan photo and caption; verify the homepage in a logged-out browser window.
-5. Delete test items from the dashboard and confirm they disappear publicly.
-6. Try `/pandit/dashboard` while logged out; it should redirect to login.
+1. Logged out, open `/contact`, fill the form, press **Send on WhatsApp**: WhatsApp should open with the message ready.
+2. Open `/pujas`, tap "Book This Puja" on any card: the form should open with that puja already selected.
+3. Log in at `/pandit/login` → Inquiry Table: the test inquiry appears with Call / WhatsApp buttons and a status.
+4. Publish and delete a test gallery photo and a Daily Darshan photo; check the public pages in a logged-out window.
+5. Logged out, open `/pandit/dashboard`: it must redirect to the login page.
 
 ## Security notes
 
-- The login URL is intentionally not linked in the public navigation. Hiding the link is not the security control: server checks and Supabase RLS are.
-- RLS policies and Storage policies must succeed before testing uploads. Public visitors can read public photos, but only the exact configured admin email can write/delete.
-- Never use or expose a Supabase `service_role`/secret key in browser code or a ZIP.
-- `.env.local` is ignored by Git and should never be shared.
+- Security comes from server checks and Supabase RLS, not from hiding the login link.
+- The booking API rejects requests from other websites, oversized or malformed requests, and bot submissions (hidden honeypot field), limits each IP to 5 submissions per 10 minutes, and ignores repeat submissions of the same phone + puja within 30 minutes.
+- Security headers (Content-Security-Policy, frame blocking, HSTS, etc.) are set in `next.config.ts`. If you add a new external script, image host or API, add it to the policy there.
+- Keep dependencies updated: run `npm audit --omit=dev` before each release.
 
-## E. WhatsApp booking
+## E. How booking works
 
-The Contact form prepares a WhatsApp message to the current configured temple number. A devotee must press Send in WhatsApp. This setup does not save bookings in Supabase or send automatic notifications.
+1. The devotee fills name, mobile number and puja, and presses **Send on WhatsApp**.
+2. The inquiry is saved to `havan_bookings` (so Pandit Ji can call back even if the devotee never presses Send in WhatsApp).
+3. WhatsApp opens with the message ready; the devotee presses Send.
+4. If saving fails (slow network), the devotee is still taken to WhatsApp.
 
-## F. Hostinger deployment
+## F. Deployment
 
-1. Confirm the purchased Hostinger plan explicitly supports the Next.js/Node.js runtime and server routes used here; static-only hosting is not enough.
-2. Configure the same four environment variables in the hosting control panel (never upload `.env.local` publicly).
-3. Follow Hostinger's current Next.js deployment procedure, build and launch the app.
-4. Set the production URL in Supabase Auth URL settings and test login, gallery upload/delete, daily darshan, WhatsApp booking, and logged-out access again.
+Vercel or any host that supports the Next.js Node.js runtime and server routes (static-only hosting is not enough). Configure the environment variables from section A, deploy, then repeat section D on the live site.

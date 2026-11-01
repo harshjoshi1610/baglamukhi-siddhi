@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -18,8 +17,8 @@ export default function ResetPasswordPage() {
     setMessage("");
     setError("");
 
-    if (password.length < 8) {
-      setError("Password must be at least 8 characters long.");
+    if (password.length < 12) {
+      setError("Password must be at least 12 characters long.");
       return;
     }
 
@@ -46,9 +45,16 @@ export default function ResetPasswordPage() {
       });
 
       if (updateError) {
-        setError(updateError.message);
+        setError(
+          updateError.message.toLowerCase().includes("weak") || updateError.message.toLowerCase().includes("pwned")
+            ? "This password is too weak or has appeared in a data breach. Please choose a different one."
+            : "The password could not be updated. Please request a new reset link."
+        );
         return;
       }
+
+      // Sign out so the new password must be used to log in.
+      await supabase.auth.signOut();
 
       setMessage("Password updated successfully. Redirecting to login...");
       setTimeout(() => router.push("/pandit/login"), 1500);
@@ -83,12 +89,12 @@ export default function ResetPasswordPage() {
               id="password"
               type="password"
               autoComplete="new-password"
-              minLength={8}
+              minLength={12}
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="w-full rounded-lg border border-gray-300 px-3 py-3 outline-none focus:border-red-800"
-              placeholder="At least 8 characters"
+              placeholder="At least 12 characters"
             />
           </div>
 
@@ -100,7 +106,7 @@ export default function ResetPasswordPage() {
               id="confirmPassword"
               type="password"
               autoComplete="new-password"
-              minLength={8}
+              minLength={12}
               required
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}

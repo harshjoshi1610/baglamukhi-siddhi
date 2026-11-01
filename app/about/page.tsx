@@ -12,17 +12,17 @@ export default function About() {
 
       <div className="bg-white rounded-lg shadow-sm border border-[var(--color-gold)]/20 p-8 mb-8">
         <h2 className="text-xl font-bold text-[var(--color-maroon)] mb-3">{t.aboutHistoryTitle}</h2>
-        <p className="text-sm leading-relaxed opacity-90">{t.aboutHistoryDesc}</p>
+        <p className="text-base leading-relaxed text-gray-800">{t.aboutHistoryDesc}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-[var(--color-gold)]/20 p-8 mb-8">
         <h2 className="text-xl font-bold text-[var(--color-maroon)] mb-3">{t.aboutAcharyaTitle}</h2>
-        <p className="text-sm leading-relaxed opacity-90">{t.aboutAcharyaDesc}</p>
+        <p className="text-base leading-relaxed text-gray-800">{t.aboutAcharyaDesc}</p>
       </div>
 
       <div className="bg-[var(--color-cream)] rounded-lg border border-[var(--color-gold)]/30 p-8">
         <h2 className="text-xl font-bold text-[var(--color-maroon)] mb-4">{t.timingsTitle}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-base">
           <div>
             <h3 className="font-semibold text-[var(--color-maroon)] mb-2">{t.winterTitle}</h3>
             <p>{t.morningAarti}</p>
@@ -33,8 +33,7 @@ export default function About() {
           <div>
             <h3 className="font-semibold text-[var(--color-maroon)] mb-2">{t.summerTitle}</h3>
             <p>{t.morningAarti}</p>
-            <p>{t.templeOpens}</p>
-            <p>{t.eveningAartiSummer}</p>
+                        <p>{t.eveningAartiSummer}</p>
             <p>{t.templeClosesSummer}</p>
           </div>
         </div>

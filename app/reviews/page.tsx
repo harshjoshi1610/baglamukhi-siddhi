@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -21,11 +20,20 @@ export default function ReviewsPage() {
 
   const [reviews, setReviews] = useState<ClientReview[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    let active = true;
+
     async function loadReviews() {
-      const supabase = createClient();
+      let supabase;
+      try {
+        supabase = createClient();
+      } catch {
+        setFailed(true);
+        setLoading(false);
+        return;
+      }
 
       const { data, error } = await supabase
         .from("client_reviews")
@@ -35,21 +43,17 @@ export default function ReviewsPage() {
         .order("review_date", { ascending: false })
         .order("created_at", { ascending: false });
 
-      if (error) {
-        setError(
-          isHindi
-            ? "Unable to load reviews. Please try again later."
-            : "Reviews could not be loaded. Please try again later."
-        );
-      } else {
-        setReviews(data ?? []);
-      }
-
+      if (!active) return;
+      if (error) setFailed(true);
+      else setReviews(data ?? []);
       setLoading(false);
     }
 
     void loadReviews();
-  }, [isHindi]);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <main className="min-h-[70vh] bg-[var(--color-yellow-light)] px-4 py-14">
@@ -68,27 +72,29 @@ export default function ReviewsPage() {
 
         {loading && (
           <p className="py-10 text-center text-gray-600">
-            {isHindi ? "Reviews लोड हो रहे हैं..." : "Loading reviews..."}
+            {isHindi ? "अनुभव लोड हो रहे हैं..." : "Loading reviews..."}
           </p>
         )}
 
-        {!loading && error && (
+        {!loading && failed && (
           <p role="alert" className="py-10 text-center text-red-700">
-            {error}
+            {isHindi
+              ? "अनुभव लोड नहीं हो सके। कृपया थोड़ी देर बाद फिर कोशिश करें।"
+              : "Reviews could not be loaded. Please try again later."}
           </p>
         )}
 
-        {!loading && !error && reviews.length === 0 && (
+        {!loading && !failed && reviews.length === 0 && (
           <div className="rounded-xl border border-[var(--color-gold)]/30 bg-white p-8 text-center">
             <p className="text-gray-700">
               {isHindi
-                ? "अभी कोई review उपलब्ध नहीं है।"
+                ? "अभी कोई अनुभव उपलब्ध नहीं है।"
                 : "No reviews have been published yet."}
             </p>
           </div>
         )}
 
-        {!loading && !error && reviews.length > 0 && (
+        {!loading && !failed && reviews.length > 0 && (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {reviews.map((review) => (
               <article
@@ -99,10 +105,10 @@ export default function ReviewsPage() {
                   <a
                     href={review.image_url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={
                       isHindi
-                        ? "View the review image at full size"
+                        ? "अनुभव की तस्वीर बड़े आकार में देखें"
                         : "View review image full size"
                     }
                   >
@@ -110,7 +116,7 @@ export default function ReviewsPage() {
                       src={review.image_url}
                       alt={
                         isHindi
-                          ? `${review.puja_name} se sambandhit review`
+                          ? `${review.puja_name} से संबंधित अनुभव`
                           : `Review for ${review.puja_name}`
                       }
                       loading="lazy"

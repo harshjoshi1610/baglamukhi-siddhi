@@ -32,7 +32,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid webhook signature" }, { status: 401 });
   }
 
-  let payload: any;
+  type WebhookPayload = {
+    object?: string;
+    entry?: Array<{ changes?: Array<{ value?: { messages?: Array<{ id?: string; from?: string; type?: string; image?: { id?: string; mime_type?: string } }> } }> }>;
+  };
+  let payload: WebhookPayload;
   try { payload = JSON.parse(rawBody); } catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
   if (payload?.object !== "whatsapp_business_account") return NextResponse.json({ received: true });
 

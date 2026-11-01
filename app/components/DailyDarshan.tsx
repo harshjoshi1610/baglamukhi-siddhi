@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -33,21 +32,15 @@ export default function DailyDarshan() {
         return;
       }
 
-     
-const cutoff = new Date(
-  Date.now() - 24 * 60 * 60 * 1000
-).toISOString();
-
-const { data, error } = await createClient()
-  .from("daily_darshan")
-  .select(
-    "id,title,caption,image_url,darshan_date,created_at"
-  )
-  .gte("created_at", cutoff)
-  .order("created_at", { ascending: false })
-  .limit(1)
-  .maybeSingle();
-
+      // Always show the most recent darshan with its date, so a missed day
+      // does not leave the homepage empty.
+      const { data, error } = await createClient()
+        .from("daily_darshan")
+        .select("id,title,caption,image_url,darshan_date,created_at")
+        .order("darshan_date", { ascending: false })
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
 
       if (active && !error) {
         setDarshan(data as Darshan | null);
@@ -130,6 +123,7 @@ const { data, error } = await createClient()
             <div className="w-full overflow-hidden bg-white">
               <img
                 src={darshan.image_url}
+                loading="eager"
                 alt={darshan.title}
                 className="h-64 w-full object-contain sm:h-72 md:h-80"
               />

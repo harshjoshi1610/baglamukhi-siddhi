@@ -26,7 +26,7 @@ export default function Gallery() {
       const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
       const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
       if (!url || !key) {
-        if (active) { setError("Gallery setup is pending. Please check back soon."); setLoading(false); }
+        if (active) { setError("setup"); setLoading(false); }
         return;
       }
       const supabase = createClient();
@@ -35,7 +35,7 @@ export default function Gallery() {
         .select("id,title,description,image_url,created_at")
         .order("created_at", { ascending: false });
       if (!active) return;
-      if (queryError) setError("Unable to load the gallery. Please try again shortly.");
+      if (queryError) setError("load");
       else setPosts((data ?? []) as GalleryPost[]);
       setLoading(false);
     }
@@ -47,7 +47,7 @@ export default function Gallery() {
     <div className="mx-auto max-w-6xl px-4 py-16">
       <h1 className="mb-4 text-center text-3xl font-bold text-[var(--color-maroon)] md:text-4xl">{t.galleryTitle}</h1>
       <p className="mx-auto mb-10 max-w-xl text-center text-sm opacity-80">{t.gallerySubtitle}</p>
-      {loading ? <p className="py-10 text-center text-sm text-gray-600">Loading gallery...</p> : error ? <p className="mx-auto max-w-xl rounded-lg bg-[var(--color-cream)] p-5 text-center text-sm text-gray-700">{error}</p> : posts.length === 0 ? <div className="mx-auto max-w-xl rounded-xl border border-dashed border-[var(--color-gold)]/50 bg-[var(--color-cream)] p-8 text-center"><h2 className="text-lg font-semibold text-[var(--color-maroon)]">{lang === "hi" ? "Photos will be available soon" : "Photos coming soon"}</h2><p className="mt-2 text-sm opacity-75">{lang === "hi" ? "Photos published by the temple administrator will appear here." : "Photos and descriptions published by the pandit will appear here."}</p></div> : (
+      {loading ? <p className="py-10 text-center text-sm text-gray-600">{t.galleryLoading}</p> : error ? <p className="mx-auto max-w-xl rounded-lg bg-[var(--color-cream)] p-5 text-center text-sm text-gray-700">{error === "setup" ? t.gallerySetup : t.galleryError}</p> : posts.length === 0 ? <div className="mx-auto max-w-xl rounded-xl border border-dashed border-[var(--color-gold)]/50 bg-[var(--color-cream)] p-8 text-center"><h2 className="text-lg font-semibold text-[var(--color-maroon)]">{lang === "hi" ? "तस्वीरें जल्द ही उपलब्ध होंगी" : "Photos coming soon"}</h2><p className="mt-2 text-sm opacity-75">{lang === "hi" ? "पंडित जी द्वारा प्रकाशित तस्वीरें यहाँ दिखाई देंगी।" : "Photos and descriptions published by the pandit will appear here."}</p></div> : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => <article key={post.id} className="overflow-hidden rounded-xl border border-[var(--color-gold)]/30 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             <img src={post.image_url} alt={post.title} loading="lazy" className="h-64 w-full object-contain bg-white" />

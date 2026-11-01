@@ -18,12 +18,28 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const BUCKET = "gallery";
 
+/** Today's date in India (toISOString would give yesterday before 5:30 AM IST). */
+function todayInIndia(): string {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  const p = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${p.year}-${p.month}-${p.day}`;
+}
+
+async function fetchReviews() {
+  const { data, error } = await createClient()
+    .from("client_reviews")
+    .select("id,client_name,puja_name,review_text,image_url,storage_path,review_date,created_at")
+    .order("review_date", { ascending: false })
+    .order("created_at", { ascending: false });
+  return { reviews: (data ?? []) as Review[], error: error ? `Unable to load reviews: ${error.message}` : "" };
+}
+
 export default function ClientReviewsAdmin({ adminEmail }: { adminEmail: string }) {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [clientName, setClientName] = useState("");
   const [pujaName, setPujaName] = useState("");
   const [reviewText, setReviewText] = useState("");
-  const [reviewDate, setReviewDate] = useState(new Date().toISOString().slice(0, 10));
+  const [reviewDate, setReviewDate] = useState(todayInIndia());
   const [file, setFile] = useState<File | null>(null);
   const [editing, setEditing] = useState<Review | null>(null);
   const [loading, setLoading] = useState(true);
@@ -32,26 +48,31 @@ export default function ClientReviewsAdmin({ adminEmail }: { adminEmail: string 
   const [error, setError] = useState("");
 
   const loadReviews = useCallback(async () => {
-    const { data, error: queryError } = await createClient()
-      .from("client_reviews")
-      .select("id,client_name,puja_name,review_text,image_url,storage_path,review_date,created_at")
-      .order("review_date", { ascending: false })
-      .order("created_at", { ascending: false });
-
-    if (queryError) setError(`Unable to load reviews: ${queryError.message}`);
-    else setReviews((data ?? []) as Review[]);
+    const result = await fetchReviews();
+    setReviews(result.reviews);
+    if (result.error) setError(result.error);
     setLoading(false);
   }, []);
 
   useEffect(() => {
-    void loadReviews();
-  }, [loadReviews]);
+    let active = true;
+    (async () => {
+      const result = await fetchReviews();
+      if (!active) return;
+      setReviews(result.reviews);
+      if (result.error) setError(result.error);
+      setLoading(false);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function resetForm() {
     setClientName("");
     setPujaName("");
     setReviewText("");
-    setReviewDate(new Date().toISOString().slice(0, 10));
+    setReviewDate(todayInIndia());
     setFile(null);
     setEditing(null);
     const input = document.getElementById("client-review-image") as HTMLInputElement | null;
@@ -126,7 +147,7 @@ export default function ClientReviewsAdmin({ adminEmail }: { adminEmail: string 
     let uploadedPath: string | null = null;
 
     if (file) {
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-").slice(-80);
       uploadedPath = `reviews/${crypto.randomUUID()}-${safeName}`;
       const { error: uploadError } = await supabase.storage.from(BUCKET).upload(uploadedPath, file, {
         contentType: file.type,
@@ -230,7 +251,7 @@ export default function ClientReviewsAdmin({ adminEmail }: { adminEmail: string 
           WhatsApp screenshot / client photo {!editing && "*"}
           <input id="client-review-image" type="file" accept="image/jpeg,image/png,image/webp" required={!editing} onChange={handleFileChange} className="mt-1 block w-full rounded-lg border border-gray-300 p-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-[var(--color-cream)] file:px-3 file:py-2" />
         </label>
-        {editing?.image_url && <p className="text-sm text-gray-600">Current image: <a className="underline" href={editing.image_url} target="_blank" rel="noreferrer">View image</a>. Selecting a new image is optional.</p>}
+        {editing?.image_url && <p className="text-sm text-gray-600">Current image: <a className="underline" href={editing.image_url} target="_blank" rel="noopener noreferrer">View image</a>. Selecting a new image is optional.</p>}
         {file && <p className="text-sm text-gray-600">Selected: {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)</p>}
         {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         {message && <p role="status" className="rounded-lg bg-green-50 p-3 text-sm text-green-800">{message}</p>}
