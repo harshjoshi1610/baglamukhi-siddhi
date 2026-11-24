@@ -10,7 +10,7 @@ Set these in `.env.local` (local) and in your hosting settings (Vercel → Proje
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
 PANDIT_ADMIN_EMAIL=your-admin-email@example.com
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role -key
 ```
 
 - `PANDIT_ADMIN_EMAIL` and `SUPABASE_SERVICE_ROLE_KEY` are **server-only**. Never put them in a `NEXT_PUBLIC_` variable.
