@@ -6,6 +6,7 @@ import { Flame, Phone, Sparkles, Video, Package, Landmark } from "lucide-react";
 import { useLanguage } from "./context/LanguageContext";
 import { translations } from "./data/translations";
 import DailyDarshan from "./components/DailyDarshan";
+import FaqSection from "./components/FaqSection";
 import WhatsAppIcon from "./components/WhatsAppIcon";
 import { PHONE_TEL } from "../lib/site";
 
@@ -135,6 +136,9 @@ export default function Home() {
           </Link>
         </p>
       </section>
+
+      {/* Frequently asked questions (SEO) */}
+      <FaqSection />
 
       {/* Talk to Pandit Ji */}
       <section className="bg-haldi-soft">

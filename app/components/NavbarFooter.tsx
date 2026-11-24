@@ -29,6 +29,10 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
   ];
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const onContact = pathname.startsWith("/contact");
+  const legalLinks = [
+    { href: "/privacy-policy", label: lang === "hi" ? "गोपनीयता नीति" : "Privacy Policy" },
+    { href: "/terms-and-conditions", label: lang === "hi" ? "नियम एवं शर्तें" : "Terms & Conditions" },
+  ];
 
   const langButton = (
     <button
@@ -52,7 +56,7 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5" aria-label="Main">
           <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="Maa Baglamukhi Siddhi, home">
             <Image src="/baglamukhi-logo.svg" alt="" width={46} height={46} priority className="h-11 w-11 shrink-0 rounded-full border-2 border-haldi bg-page object-contain" />
-            <span className="truncate font-display text-xl leading-tight sm:text-2xl">Maa Baglamukhi Siddhi</span>
+            <span className="font-display text-lg leading-tight sm:text-2xl">Maa Baglamukhi <span className="whitespace-nowrap">Siddhi</span></span>
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">
@@ -151,8 +155,15 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
             </div>
           </div>
         </div>
-        <div className="border-t border-page/15 px-4 py-5 text-center text-sm text-page/70">
-          © {new Date().getFullYear()} {t.footerRights}
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 border-t border-page/15 px-4 py-5 text-sm text-page/75 sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} {t.footerRights}</p>
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {legalLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="hover:text-haldi hover:underline">{link.label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </footer>
 
