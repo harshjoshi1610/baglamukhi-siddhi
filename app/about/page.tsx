@@ -40,7 +40,7 @@ export default function About() {
 
   return (
     <div>
-      <header className="bg-haldi">
+      <header className="bg-haldi-muted">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:py-14">
           <h1 className="max-w-3xl text-4xl text-kumkum-deep sm:text-5xl">{t.aboutTitle}</h1>
         </div>

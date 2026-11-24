@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Flame, Phone, Sparkles, Video, Package, Landmark } from "lucide-react";
 import { useLanguage } from "./context/LanguageContext";
 import { translations } from "./data/translations";
-import DailyDarshan from "./components/DailyDarshan";
+import HeroShrineImage from "./components/HeroShrineImage";
 import FaqSection from "./components/FaqSection";
 import WhatsAppIcon from "./components/WhatsAppIcon";
 import { PHONE_TEL } from "../lib/site";
@@ -30,7 +29,7 @@ export default function Home() {
   return (
     <div>
       {/* Hero: Pitambara yellow with Maa in a shrine-arch frame */}
-      <section className="relative overflow-hidden bg-haldi">
+      <section className="relative overflow-hidden bg-haldi-muted">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 md:grid-cols-[1.15fr_1fr] md:gap-12 md:pb-20 md:pt-16">
           <div className="order-2 md:order-1">
             <p lang="hi" className="font-display text-2xl text-kumkum-deep">{t.heroInvocation}</p>
@@ -55,17 +54,7 @@ export default function Home() {
           </div>
 
           <div className="order-1 mx-auto w-full max-w-[17rem] sm:max-w-xs md:order-2 md:max-w-sm">
-            <div className="mandir-arch aspect-[4/5]">
-              <Image
-                src="/maa-baglamukhi.webp"
-                alt={t.heroImageAlt}
-                width={736}
-                height={874}
-                priority
-                sizes="(min-width: 768px) 24rem, 17rem"
-                className="h-full w-full object-cover object-[50%_30%]"
-              />
-            </div>
+            <HeroShrineImage alt={t.heroImageAlt} />
           </div>
         </div>
       </section>
@@ -105,8 +94,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-
-      <DailyDarshan />
 
       {/* Main services */}
       <section className="mx-auto max-w-6xl px-4 py-16">

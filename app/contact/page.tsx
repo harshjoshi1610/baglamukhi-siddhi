@@ -21,7 +21,7 @@ export default function Contact() {
 
   return (
     <div>
-      <header className="bg-haldi">
+      <header className="bg-haldi-muted">
         <div className="mx-auto max-w-3xl px-4 pb-10 pt-10 text-center sm:pt-12">
           <h1 className="text-4xl text-kumkum-deep sm:text-5xl">{t.contactTitle}</h1>
           <p className="mx-auto mt-3 max-w-xl text-lg text-ink sm:text-xl">{t.contactSubtitle}</p>

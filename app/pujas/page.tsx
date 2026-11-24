@@ -17,7 +17,7 @@ export default function Pujas() {
 
   return (
     <div>
-      <header className="bg-haldi">
+      <header className="bg-haldi-muted">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-14">
           <h1 className="text-4xl text-kumkum-deep sm:text-5xl">{t.pujasTitle}</h1>
           <p className="mt-4 max-w-2xl text-lg text-ink sm:text-xl">{t.pujasSubtitle}</p>

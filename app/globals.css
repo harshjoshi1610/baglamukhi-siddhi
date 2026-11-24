@@ -7,7 +7,8 @@
 */
 
 @theme {
-  --color-haldi: #f2b807;        /* turmeric yellow: hero, highlights */
+  --color-haldi: #f2b807;        /* turmeric yellow: buttons, icons, accents */
+  --color-haldi-muted: #eed89a;  /* faded warm yellow: full-width header/hero backgrounds */
   --color-haldi-soft: #fff1c2;   /* soft yellow panels */
   --color-haldi-deep: #c98a00;   /* borders on yellow */
   --color-page: #fffaeb;         /* page background */
