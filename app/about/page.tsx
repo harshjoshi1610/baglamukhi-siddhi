@@ -1,37 +1,28 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Clock, MapPin } from "lucide-react";
+import { HAWAN_PATH, PHONE_DISPLAY, PHONE_TEL, TEMPLE_COMMITTEE_URL } from "../../lib/site";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
 
-
-// Baglamukhi Siddhi guide (SEO content, English). Pandit Ji should review the wording.
-const SIDDHI_GUIDE: { q: string; a: string }[] = [
+const SIDDHI_GUIDE = [
   {
-    "q": "What is Baglamukhi Siddhi?",
-    "a": "Baglamukhi Siddhi is a powerful spiritual practice dedicated to Maa Baglamukhi, the eighth goddess of the Dasa Mahavidya in Hindu tantric tradition. The word Siddhi denotes a supernatural power or spiritual attainment obtained through rigorous sadhana. Devotees undertake Baglamukhi Siddhi to gain control over enemies, win court cases, remove obstacles, and achieve victory in all endeavors. The practice is especially potent for those facing litigation, political opposition, or personal adversaries."
+    id: "sadhana",
+    en: ["What does sadhana mean?", "In devotional traditions, sadhana is a sustained practice. Its form may include prayer, study or mantra recitation under guidance, depending on the tradition and the devotee’s circumstances."],
+    hi: ["साधना का क्या अर्थ है?", "भक्ति परंपराओं में साधना नियमित रूप से किया जाने वाला अभ्यास है। परंपरा और साधक की परिस्थितियों के अनुसार इसमें मार्गदर्शन के साथ प्रार्थना, अध्ययन या मंत्र जाप शामिल हो सकते हैं।"],
   },
   {
-    "q": "Baglamukhi Siddhi Mantra",
-    "a": "The core of Baglamukhi Siddhi lies in the mantra dedicated to Maa Baglamukhi. The most widely recited Baglamukhi Siddhi mantra is: \"Om Hleem Baglamukhi Sarvavighna Vashyam Kuru Kuru Swaha\". This mantra is chanted with full concentration and devotion to invoke the goddess's protective energy. Reciting the mantra 108 times daily, or performing a 1 lakh (100,000) japa during a specific sadhana period, is considered highly effective for manifesting desired results."
+    id: "hawan",
+    en: ["How is Hawan different from daily worship?", "Hawan centres on offerings into a sacred fire. Daily worship can take many forms, including prayer, lighting a lamp and making devotional offerings. Ask the Acharya what is appropriate for your occasion."],
+    hi: ["हवन दैनिक पूजा से कैसे अलग है?", "हवन में पवित्र अग्नि में आहुति दी जाती है। दैनिक पूजा में प्रार्थना, दीप जलाना या भक्ति से अर्पण करना शामिल हो सकता है। अपने अवसर के लिए क्या उचित है, यह आचार्य से पूछें।"],
   },
   {
-    "q": "Baglamukhi Siddhi Pooja",
-    "a": "Performing Baglamukhi Siddhi pooja involves elaborate rituals conducted by experienced acharyas. The pooja typically begins with sankalpa, invoking the deity and stating the devotee's intention. Offerings of yellow flowers, bananas, gram dal, and honey are made to the goddess, as these are her preferred items. The homam (fire ritual) is performed with specific herbs and ghee, accompanied by the chanting of the Baglamukhi mantra. The pooja is known to nullify the effects of black magic, cure chronic ailments, and bring swift resolution to pending legal matters."
+    id: "consultation",
+    en: ["What can I ask at the first consultation?", "Share the occasion or intention that brought you here. Ask which ceremony is being proposed, what your family can do to prepare and how participation will work."],
+    hi: ["पहले परामर्श में क्या पूछ सकते हैं?", "आचार्य को अपना अवसर या संकल्प बताएं। पूछें कि किस अनुष्ठान का सुझाव है, आपका परिवार क्या तैयारी कर सकता है और आप उसमें कैसे भाग ले सकते हैं।"],
   },
-  {
-    "q": "Baglamukhi Siddhi Sadhana",
-    "a": "Baglamukhi Siddhi sadhana is a disciplined spiritual practice undertaken under the guidance of a qualified guru. The sadhana may span 40 days, 108 days, or longer, depending on the seeker's goal. During this period, the practitioner rises early, performs morning ablutions, and chants the mantra a prescribed number of times. Meditation on the goddess's form, visualized as golden-complexioned with a dark complexion, enhances the sadhana's potency. The practitioner also observes celibacy, satvic diet, and refrains from negative thoughts or actions. For those wondering how to get Baglamukhi Siddhi, the traditional path involves seeking initiation from an authentic Acharya at a Maa Baglamukhi Peeth."
-  },
-  {
-    "q": "Maa Baglamukhi Siddhi Peeth Mandir",
-    "a": "Maa Baglamukhi Siddhi peeth mandirs, such as the one in Nalkheda, serve as spiritual hubs where the goddess's energy is especially potent. These temples follow strict Vedic protocols for conducting Hawan, pooja, and sadhana. The serene environment, coupled with the rhythmic chanting and the aroma of ghee and incense, creates an atmosphere conducive to deep spiritual absorption. Regular visitors often experience gradual transformation in their personal and professional lives."
-  },
-  {
-    "q": "How to Get Baglamukhi Siddhi?",
-    "a": "Baglamukhi Siddhi kaise kare is a common question among new seekers. The first step is to research and connect with a reputable Acharya who has lineage in the Baglamukhi Vidya. After establishing guru-shishya relationship, the practitioner receives the mantra and guidelines for sadhana. Consistent practice, faith, and adherence to the prescribed rituals are essential for attaining siddhi. Many also opt for a single powerful Hawan performed by the Acharya on their behalf, which yields significant results. The Baglamukhi Siddhi puja can be performed for specific purposes such as removing enemies, winning court cases, achieving business growth, or resolving family disputes."
-  }
 ];
 
 export default function About() {
@@ -49,15 +40,21 @@ export default function About() {
       <div className="mx-auto max-w-5xl px-4 py-14">
         <div className="grid items-start gap-10 md:grid-cols-[1fr_17rem]">
           <div className="space-y-12">
+            <section id="acharya">
+              <h2 className="text-3xl">{t.aboutAcharyaTitle}</h2>
+              <div className="toran mt-3 w-32" aria-hidden="true" />
+              <p className="mt-5 max-w-[68ch] text-lg leading-[1.8]">{t.aboutAcharyaDesc}</p>
+              <p className="mt-3 text-ink-soft">{t.confirmVenue}</p>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-semibold text-kumkum">
+                <Link href={HAWAN_PATH} className="underline">{t.hawanDetails}</Link>
+                <Link href="/contact" className="underline">{t.navContact}</Link>
+                <a href={`tel:${PHONE_TEL}`} className="underline">{PHONE_DISPLAY}</a>
+              </div>
+            </section>
             <section>
               <h2 className="text-3xl">{t.aboutHistoryTitle}</h2>
               <div className="toran mt-3 w-32" aria-hidden="true" />
               <p className="mt-5 max-w-[68ch] text-lg leading-[1.8]">{t.aboutHistoryDesc}</p>
-            </section>
-            <section>
-              <h2 className="text-3xl">{t.aboutAcharyaTitle}</h2>
-              <div className="toran mt-3 w-32" aria-hidden="true" />
-              <p className="mt-5 max-w-[68ch] text-lg leading-[1.8]">{t.aboutAcharyaDesc}</p>
             </section>
           </div>
           <div className="mx-auto w-full max-w-[15rem] md:sticky md:top-28">
@@ -71,41 +68,25 @@ export default function About() {
           <h2 className="flex items-center gap-3 text-3xl text-haldi">
             <Clock size={30} aria-hidden="true" /> {t.timingsTitle}
           </h2>
-          <div className="mt-6 grid gap-8 md:grid-cols-2">
-            <div>
-              <h3 className="text-2xl text-page">{t.winterTitle}</h3>
-              <ul className="mt-3 space-y-2 text-lg text-page/90">
-                <li>{t.morningAarti}</li>
-                <li>{t.templeOpens}</li>
-                <li>{t.eveningAartiWinter}</li>
-                <li>{t.templeClosesWinter}</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-2xl text-page">{t.summerTitle}</h3>
-              <ul className="mt-3 space-y-2 text-lg text-page/90">
-                <li>{t.morningAarti}</li>
-                <li>{t.eveningAartiSummer}</li>
-                <li>{t.templeClosesSummer}</li>
-              </ul>
-            </div>
-          </div>
+          <p className="mt-4 text-page/90">{t.aboutTimingsDesc}</p>
+          <a href={TEMPLE_COMMITTEE_URL} className="mt-4 inline-block font-semibold text-haldi underline">{t.templeCommittee}</a>
         </section>
-
-
         <section className="mt-14">
-          <h2 className="text-3xl">Baglamukhi Siddhi: Vidya and Sadhana</h2>
+          <h2 className="text-3xl">{t.aboutGuideTitle}</h2>
           <div className="toran mt-3 w-32" aria-hidden="true" />
           <div className="mt-6 space-y-3">
-            {SIDDHI_GUIDE.map((item) => (
-              <details key={item.q} lang="en" className="group rounded-2xl border-2 border-haldi-deep/40 bg-white open:border-kumkum/40">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-xl font-semibold text-kumkum [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                  <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-haldi-soft text-kumkum transition-transform group-open:rotate-180">⌄</span>
-                </summary>
-                <p className="max-w-[72ch] px-5 pb-5 text-lg leading-[1.8]">{item.a}</p>
-              </details>
-            ))}
+            {SIDDHI_GUIDE.map((item) => {
+              const [question, answer] = item[lang];
+              return (
+                <details key={item.id} className="group rounded-2xl border-2 border-haldi-deep/40 bg-white open:border-kumkum/40">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-xl font-semibold text-kumkum [&::-webkit-details-marker]:hidden">
+                    {question}
+                    <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-haldi-soft text-kumkum transition-transform group-open:rotate-180">⌄</span>
+                  </summary>
+                  <p className="max-w-[72ch] px-5 pb-5 text-lg leading-[1.8]">{answer}</p>
+                </details>
+              );
+            })}
           </div>
         </section>
 

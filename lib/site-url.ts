@@ -1,12 +1,39 @@
-// The website's public address, used for SEO (canonical links, sitemap, share previews).
-// Change it here (or set NEXT_PUBLIC_SITE_URL) if the domain changes, e.g. to a custom domain.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://baglamukhi-siddhi.vercel.app").replace(/\/$/, "");
+import type { Metadata } from "next";
 
-/** Share-preview image. Spread into every page's openGraph so no page loses it
- *  (a page's own openGraph settings replace the main layout's completely). */
-export const SHARE_IMAGE = {
-  url: "/og-image.jpg",
+export const SITE_URL = "https://www.baglamukhihawangurujii.com";
+export const SITE_NAME = "Baglamukhi Hawan Guruji";
+
+export function siteUrl(path: string): string {
+  return new URL(path, SITE_URL).href;
+}
+
+const shareImage = {
+  url: siteUrl("/og-image.jpg"),
   width: 1200,
   height: 630,
-  alt: "Maa Baglamukhi at Nalkheda Siddha Peeth",
+  alt: "Maa Baglamukhi shrine",
 };
+
+export function pageMetadata(path: string, title: string, description: string): Metadata {
+  const url = siteUrl(path);
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      siteName: SITE_NAME,
+      url,
+      title,
+      description,
+      images: [shareImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [shareImage],
+    },
+  };
+}

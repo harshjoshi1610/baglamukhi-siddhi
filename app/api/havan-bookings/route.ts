@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
     if (city.length > 100) return json({ error: "City name is too long." }, 400);
 
     // Stored in English so the dashboard is consistent whatever language was used.
-    const pujaType = puja.id === OTHER_PUJA_ID ? `Other: ${otherPuja}` : puja.en.name;
+    const pujaType = puja.id === OTHER_PUJA_ID ? `Other: ${otherPuja}` : (puja.storedName ?? puja.en.name);
 
     const rest = serviceRest();
     if (!rest) {

@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 export default function TermsRedirect() {
-  redirect("/terms-and-conditions");
+  permanentRedirect("/terms-and-conditions");
 }
 

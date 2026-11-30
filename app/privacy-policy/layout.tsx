@@ -1,22 +1,10 @@
-import type { Metadata } from "next";
-import { SHARE_IMAGE } from "../../lib/site-url";
+import { pageMetadata } from "../../lib/site-url";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Maa Baglamukhi Siddhi - Nalkheda",
-  description:
-    "Privacy Policy for Maa Baglamukhi Siddhi. Understand how devotee personal data, birth details for sankalpa, and prasad shipping information are securely handled.",
-  alternates: {
-    canonical: "/privacy-policy",
-  },
-  openGraph: {
-    title: "Privacy Policy | Maa Baglamukhi Siddhi",
-    description:
-      "Privacy Policy for Maa Baglamukhi Siddhi and Pandit Aashutosh Joshi. We respect and protect devotee privacy.",
-    url: "/privacy-policy",
-    type: "website",
-    images: [SHARE_IMAGE],
-  },
-};
+export const metadata = pageMetadata(
+  "/privacy-policy",
+  "Privacy Policy | Baglamukhi Hawan Guruji",
+  "See what information Baglamukhi Hawan Guruji collects through enquiries, how it is used, and how to get in touch about privacy.",
+);
 
 export default function PrivacyPolicyLayout({
   children,

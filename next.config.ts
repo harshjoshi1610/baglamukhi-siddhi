@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { publicGalleryPattern } from "./lib/public-images";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -47,6 +48,10 @@ const privateHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  trailingSlash: false,
+  images: {
+    remotePatterns: [publicGalleryPattern()].filter((pattern) => pattern !== undefined),
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

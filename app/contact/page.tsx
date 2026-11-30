@@ -5,7 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { MapPin, Phone } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
-import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "../../lib/site";
+import { HAWAN_PATH, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "../../lib/site";
+import Link from "next/link";
 import BookingForm from "./BookingForm";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 
@@ -49,8 +50,9 @@ export default function Contact() {
         <div className="mt-10 flex gap-3 rounded-2xl bg-haldi-soft p-6 text-lg">
           <MapPin size={26} className="mt-1 shrink-0 text-kumkum" aria-hidden="true" />
           <div>
-            <p className="font-display text-2xl text-kumkum">{t.templeName}</p>
-            <p className="mt-1 text-ink-soft">{t.templeAddress}</p>
+            <p className="font-display text-2xl text-kumkum">{t.practiceLocation}</p>
+            <p className="mt-1 text-ink-soft">{t.confirmVenue}</p>
+            <Link href={HAWAN_PATH} className="mt-3 inline-block font-semibold text-kumkum underline">{t.hawanDetails}</Link>
           </div>
         </div>
       </div>

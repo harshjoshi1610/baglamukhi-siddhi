@@ -25,8 +25,8 @@ export default function TermsAndConditionsPage() {
           </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text)] opacity-90">
             {isHi
-              ? "माँ बगलामुखी सिद्धि (आचार्य आशुतोष जोशी, नलखेड़ा सिद्ध पीठ) की वेबसाइट का उपयोग करने अथवा हवन, पूजा या ज्योतिष परामर्श सेवा बुक करने पर आप इन नियमों एवं शर्तों से बंधे होने की सहमति देते हैं। कृपया सेवाओं का लाभ लेने से पूर्व इन्हें ध्यानपूर्वक पढ़ें।"
-              : "By accessing this website, requesting a consultation, or booking a Hawan/Puja ceremony performed by Pandit Aashutosh Joshi at Maa Baglamukhi Siddhi Peeth, Nalkheda, you acknowledge and agree to abide by these Terms and Conditions."}
+              ? "नलखेड़ा में आचार्य आशुतोष जोशी की स्वतंत्र सेवा की वेबसाइट का उपयोग करने अथवा हवन, पूजा या ज्योतिष परामर्श बुक करने पर आप इन नियमों और शर्तों से सहमत हैं।"
+              : "These terms apply when you use this website, request a consultation, or book a Hawan or Puja through Acharya Aashutosh Joshi’s independent practice in Nalkheda."}
           </p>
         </div>
 
@@ -37,8 +37,8 @@ export default function TermsAndConditionsPage() {
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--color-text)] opacity-90">
             <li>
               {isHi
-                ? "सभी हवन, जप और अनुष्ठान नलखेड़ा स्थित माँ बगलामुखी सिद्ध पीठ में वैदिक एवं शास्त्रीय मर्यादाओं के अनुसार योग्य आचार्यों द्वारा संपन्न कराए जाते हैं।"
-                : "All Hawan, Japa, and Anushthan rituals are conducted at the sacred Maa Baglamukhi Siddha Peeth in Nalkheda strictly adhering to Sanatan Dharma shastras and Vedic traditions."}
+                ? "हवन, जप या अनुष्ठान की पुष्टि से पहले आचार्य से अनुष्ठान स्थल और व्यवस्था तय करें। मंदिर समिति की बुकिंग अलग है।"
+                : "Confirm the venue and arrangements for the Hawan, Japa or Anushthan with the practice before booking. The temple committee handles its own bookings separately."}
             </li>
             <li>
               {isHi
@@ -54,8 +54,8 @@ export default function TermsAndConditionsPage() {
           </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text)] opacity-90">
             {isHi
-              ? "जो भक्त नलखेड़ा स्वयं नहीं आ पाते, उनके लिए निर्धारित समय पर व्हाट्सएप वीडियो कॉल के माध्यम से लाइव संकल्प कराया जाता है। भक्तों से अनुरोध है कि वे संकल्प के समय शांत एवं पवित्र वातावरण में उपस्थित रहें।"
-              : "For devotees unable to attend in person at Nalkheda, a live video Sankalp is conducted via WhatsApp or video call. Devotees are requested to be present on time in a serene and devotional environment during the scheduled call."}
+              ? "यदि आप नलखेड़ा नहीं आ सकते, तो ऑनलाइन भागीदारी की उपलब्धता पूछें। पुष्टि होने पर आचार्य से समय और जुड़ने के निर्देश लें।"
+              : "If you cannot attend in Nalkheda, ask whether remote participation is available. Once confirmed, agree on the time and how to join with the Acharya."}
           </p>
         </div>
 
@@ -65,8 +65,8 @@ export default function TermsAndConditionsPage() {
           </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text)] opacity-90">
             {isHi
-              ? "हवन अनुष्ठान की समाप्ति पर अभिमंत्रित प्रसाद (भस्म, रक्षा सूत्र, सूखा मेवा आदि) डाक अथवा कूरियर द्वारा भेजा जाता है। डाक विभाग अथवा कूरियर की स्थानीय परिस्थितियों के आधार पर डिलीवरी में 5 से 10 कार्यदिवस लग सकते हैं। पार्सल प्रेषित होने पर ट्रैकिंग विवरण साझा किया जाता है।"
-              : "Energized prasad (sacred ash, holy thread, dry fruits, and blessings) is dispatched via India Post or reputed couriers following completion of the rituals. Standard delivery generally takes 5 to 10 business days depending on location. Tracking details are provided upon dispatch."}
+              ? "बुकिंग से पहले पूछें कि प्रसाद लिया या भेजा जा सकता है या नहीं। भेजने की व्यवस्था होने पर संभावित समय, शुल्क और ट्रैकिंग की जानकारी लें।"
+              : "Confirm whether prasad can be collected or dispatched before booking. If dispatch is available, ask about timing, charges and tracking."}
           </p>
         </div>
 
