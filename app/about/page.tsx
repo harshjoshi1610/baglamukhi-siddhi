@@ -71,7 +71,7 @@ export default function About() {
               {/* Frame shape matches the photo (800×1066, 3:4), so it fills exactly with no cropping */}
               <div className="mandir-square aspect-[800/1066]">
                 <Image
-                  src="/acharya-aashutosh-joshi.jpg"
+                  src="/acharya-aashutosh-joshi.jpeg"
                   alt={t.acharyaImageAlt}
                   width={800}
                   height={1066}

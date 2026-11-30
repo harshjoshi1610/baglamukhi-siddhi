@@ -90,7 +90,7 @@ export default function HawanContent() {
                 {copy.book}
               </Link>
             </div>
-            <div className="mandir-arch relative mx-auto aspect-[4/5] w-full max-w-56 md:max-w-none">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-56 overflow-hidden rounded-lg shadow-[0_10px_30px_-12px_rgba(90,20,20,0.45)] md:max-w-none">
               <Image src="/baglamukhi-hawan-ritual.webp" alt={copy.heroAlt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 22rem, (min-width: 768px) 18rem, 14rem" className="object-cover" />
             </div>
           </div>
