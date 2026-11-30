@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "../context/LanguageContext";
+import FaqChevron from "./FaqChevron";
 
 interface FAQItem {
   q: string;
@@ -86,7 +87,7 @@ export default function FaqSection() {
             <details key={faq.q} className="group rounded-2xl border-2 border-haldi-deep/40 bg-white open:border-kumkum/40">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-xl font-semibold text-kumkum [&::-webkit-details-marker]:hidden">
                 <span>{faq.q}</span>
-                <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-haldi-soft text-kumkum transition-transform group-open:rotate-180">⌄</span>
+                <FaqChevron />
               </summary>
               <p className="px-5 pb-5 text-lg leading-[1.8]">{faq.a}</p>
             </details>

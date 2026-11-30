@@ -20,7 +20,7 @@ async function latestDarshan(): Promise<Darshan | null> {
     if (!supabase) return null;
     const { data, error } = await supabase
       .from("daily_darshan")
-      .select("image_url,title,darshan_date")
+      .select("image_url,title,caption,darshan_date")
       .order("darshan_date", { ascending: false })
       .order("created_at", { ascending: false })
       .limit(1)

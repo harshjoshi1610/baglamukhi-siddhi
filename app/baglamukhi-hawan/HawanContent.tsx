@@ -5,10 +5,12 @@ import Link from "next/link";
 import { HAWAN_BOOKING_PATH, PHONE_DISPLAY, PHONE_TEL, TEMPLE_COMMITTEE_URL } from "../../lib/site";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
+import FaqChevron from "../components/FaqChevron";
 
 const content = {
   en: {
     title: "Maa Baglamukhi Hawan in Nalkheda",
+    heroAlt: "Devotees offering ahuti into the sacred fire during a Maa Baglamukhi Hawan in Nalkheda",
     intro: "Enquire with Acharya Aashutosh Joshi about a devotional fire ritual dedicated to Maa Baglamukhi, and discuss arrangements for attending in Nalkheda or taking part remotely.",
     book: "Enquire about Hawan",
     ritual: [
@@ -37,6 +39,7 @@ const content = {
   },
   hi: {
     title: "नलखेड़ा में माँ बगलामुखी हवन",
+    heroAlt: "नलखेड़ा में माँ बगलामुखी हवन के दौरान पवित्र अग्नि में आहुति देते भक्त",
     intro: "माँ बगलामुखी को समर्पित हवन के लिए आचार्य आशुतोष जोशी से संपर्क करें। नलखेड़ा में उपस्थित होने या दूर से जुड़ने की व्यवस्था के बारे में उनसे पूछें।",
     book: "हवन के लिए पूछताछ करें",
     ritual: [
@@ -88,7 +91,7 @@ export default function HawanContent() {
               </Link>
             </div>
             <div className="mandir-arch relative mx-auto aspect-[4/5] w-full max-w-56 md:max-w-none">
-              <Image src="/maa-baglamukhi.webp" alt={t.heroImageAlt} fill loading="eager" sizes="(min-width: 1024px) 22rem, (min-width: 768px) 18rem, 14rem" className="object-cover object-[50%_30%]" />
+              <Image src="/baglamukhi-hawan-ritual.webp" alt={copy.heroAlt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 22rem, (min-width: 768px) 18rem, 14rem" className="object-cover" />
             </div>
           </div>
         </div>
@@ -125,8 +128,11 @@ export default function HawanContent() {
           <h2 className="text-3xl">{lang === "hi" ? "अक्सर पूछे जाने वाले प्रश्न" : "Frequently asked questions"}</h2>
           <div className="mt-5 space-y-3">
             {copy.faqs.map(([question, answer]) => (
-              <details key={question} className="rounded-xl border-2 border-haldi-deep/35 bg-white">
-                <summary className="min-h-12 cursor-pointer px-4 py-3 font-semibold text-kumkum">{question}</summary>
+              <details key={question} className="group rounded-xl border-2 border-haldi-deep/35 bg-white open:border-kumkum/40">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 font-semibold text-kumkum [&::-webkit-details-marker]:hidden">
+                  <span>{question}</span>
+                  <FaqChevron />
+                </summary>
                 <p className="px-4 pb-4 text-ink-soft">{answer}</p>
               </details>
             ))}

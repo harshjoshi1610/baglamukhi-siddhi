@@ -1,6 +1,7 @@
 "use client";
 
 import ClientReviewsAdmin from "./ClientReviewsAdmin";
+import PujasAdmin from "./PujasAdmin";
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -42,7 +43,7 @@ type DarshanPost = {
   created_at: string;
 };
 
-type Section = "gallery" | "darshan" | "reviews" | "inquiries";
+type Section = "gallery" | "darshan" | "reviews" | "inquiries" | "pujas";
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -362,7 +363,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
         </div>
 
         {activeSection === null && (
-          <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <button type="button" onClick={() => { setActiveSection("inquiries"); void reloadInquiries(); }} className="rounded-2xl border border-[var(--color-gold)]/30 bg-white p-6 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
               <span className="text-2xl" aria-hidden="true">📋</span>
               <h2 className="mt-3 text-lg font-bold text-[var(--color-maroon)]">Inquiry Table</h2>
@@ -389,13 +390,19 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
               <p className="mt-2 text-sm text-gray-600">Add, edit, and delete client reviews and images.</p>
               <p className="mt-4 text-sm font-semibold text-[var(--color-gold)]">Manage reviews · Open →</p>
             </button>
+            <button type="button" onClick={() => setActiveSection("pujas")} className="rounded-2xl border border-[var(--color-gold)]/30 bg-white p-6 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <span className="text-2xl" aria-hidden="true">🪔</span>
+              <h2 className="mt-3 text-lg font-bold text-[var(--color-maroon)]">Manage Pujas</h2>
+              <p className="mt-2 text-sm text-gray-600">Add, edit or delete pujas. Pin up to 6 as cards with a photo on the Pujas page.</p>
+              <p className="mt-4 text-sm font-semibold text-[var(--color-gold)]">Manage pujas · Open →</p>
+            </button>
           </section>
         )}
 
         {activeSection !== null && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <p className="font-semibold text-[var(--color-maroon)]">
-              {activeSection === "gallery" ? "Gallery Photos" : activeSection === "darshan" ? "Daily Darshan" : activeSection === "reviews" ? "Client Reviews" : "Inquiry Table"}
+              {activeSection === "gallery" ? "Gallery Photos" : activeSection === "darshan" ? "Daily Darshan" : activeSection === "reviews" ? "Client Reviews" : activeSection === "pujas" ? "Pujas" : "Inquiry Table"}
             </p>
             <button type="button" onClick={() => setActiveSection(null)} className="rounded-lg border border-[var(--color-maroon)] px-4 py-2 text-sm font-semibold text-[var(--color-maroon)] hover:bg-white">← Back to dashboard options</button>
           </div>
@@ -495,6 +502,8 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
         )}
 
         {activeSection === "reviews" && <ClientReviewsAdmin adminEmail={adminEmail} />}
+
+        {activeSection === "pujas" && <PujasAdmin adminEmail={adminEmail} />}
 
         {activeSection === "inquiries" && (
           <section className="rounded-2xl border border-[var(--color-gold)]/30 bg-white p-5 shadow-sm sm:p-7">

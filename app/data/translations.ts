@@ -63,6 +63,7 @@ const en = {
   aboutHistoryDesc:
     "Maa Baglamukhi Temple is located in Nalkheda, Agar-Malwa district, Madhya Pradesh, on the banks of the Lakhunder River, about 100 km from Ujjain. According to the temple committee’s official website, the temple is associated with the Pandava era and is described as more than 500 years old. The central shrine is dedicated to Maa Baglamukhi, with Maa Mahalakshmi and Maa Saraswati also worshipped in the temple.",
   aboutAcharyaTitle: "About Acharya Aashutosh Joshi",
+  acharyaImageAlt: "Acharya Aashutosh Joshi, seated on the right in a white kurta and dhoti",
   aboutAcharyaDesc:
     "Acharya Aashutosh Joshi is an independent practitioner in Nalkheda. He handles enquiries about Hawan, Puja and Jyotish, and discusses the sankalp, preferred date and arrangements with devotees before confirmation.",
   timingsTitle: "Temple timings",
@@ -163,6 +164,8 @@ const en = {
   darshanEmptyTitle: "Darshan will appear here soon.",
   darshanEmpty: "The latest darshan appears here as soon as Pandit Ji shares it.",
   darshanBlessing: "Jai Maa Baglamukhi 🙏",
+  readMore: "Read more",
+  showLess: "Show less",
 };
 
 export type Translation = typeof en;
@@ -230,6 +233,7 @@ const hi: Translation = {
   aboutHistoryDesc:
     "माँ बगलामुखी मंदिर मध्य प्रदेश के आगर-मालवा जिले के नलखेड़ा में लखुंदर नदी के तट पर स्थित है और उज्जैन से लगभग 100 किलोमीटर दूर है। मंदिर समिति की आधिकारिक वेबसाइट के अनुसार, मंदिर का संबंध पांडव काल से बताया गया है और इसे 500 वर्ष से अधिक पुराना वर्णित किया गया है। मंदिर में मध्य में माँ बगलामुखी तथा उनके साथ माँ महालक्ष्मी और माँ सरस्वती की पूजा की जाती है।",
   aboutAcharyaTitle: "आचार्य आशुतोष जोशी के बारे में",
+  acharyaImageAlt: "आचार्य आशुतोष जोशी, दाईं ओर सफेद कुर्ता-धोती में बैठे हुए",
   aboutAcharyaDesc:
     "आचार्य आशुतोष जोशी नलखेड़ा में स्वतंत्र रूप से सेवा देते हैं। वे हवन, पूजा और ज्योतिष संबंधी पूछताछ का उत्तर देते हैं और पुष्टि से पहले भक्तों से संकल्प, पसंद की तारीख और व्यवस्थाओं पर बात करते हैं।",
   timingsTitle: "मंदिर का समय",
@@ -330,6 +334,8 @@ const hi: Translation = {
   darshanEmptyTitle: "दर्शन जल्द ही यहाँ उपलब्ध होंगे।",
   darshanEmpty: "पंडित जी द्वारा दर्शन साझा करते ही यहाँ दिखाई देंगे।",
   darshanBlessing: "जय माँ बगलामुखी 🙏",
+  readMore: "पूरा पढ़ें",
+  showLess: "कम दिखाएँ",
 };
 
 export const translations = { en, hi };

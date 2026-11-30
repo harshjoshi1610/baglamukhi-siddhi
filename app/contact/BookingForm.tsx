@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
-import { PUJAS, OTHER_PUJA_ID, PUJA_MODES, findPuja, findMode, type PujaModeId } from "../../lib/pujas";
+import { OTHER_PUJA_ID, PUJA_MODES, findPuja, findMode, type Puja, type PujaModeId } from "../../lib/pujas";
 import { normalizeIndianMobile } from "../../lib/phone";
 import { MAX_BOOKING_DAYS_AHEAD, isIsoDate, todayInIndia } from "../../lib/dates";
 
@@ -49,13 +49,13 @@ function Choice({ name, value, checked, onChange, children }: { name: string; va
   );
 }
 
-export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: string }) {
+export default function BookingForm({ pujas, initialPujaId = "" }: { pujas: Puja[]; initialPujaId?: string }) {
   const { lang } = useLanguage();
   const t = translations[lang];
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [pujaId, setPujaId] = useState(findPuja(initialPujaId) ? initialPujaId : "");
+  const [pujaId, setPujaId] = useState(findPuja(initialPujaId, pujas) ? initialPujaId : "");
   const [otherPuja, setOtherPuja] = useState("");
   const [whenMode, setWhenMode] = useState<"suggest" | "date">("suggest");
   const [preferredDate, setPreferredDate] = useState("");
@@ -86,7 +86,7 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
     const invalid: Field[] = [];
     if (!name.trim()) invalid.push("name");
     if (!normalizeIndianMobile(phone)) invalid.push("phone");
-    if (!findPuja(pujaId)) invalid.push("puja");
+    if (!findPuja(pujaId, pujas)) invalid.push("puja");
     if (pujaId === OTHER_PUJA_ID && !otherPuja.trim()) invalid.push("other");
     if (whenMode === "date" && !isValidPreferredDate(preferredDate)) invalid.push("date");
     return invalid;
@@ -126,7 +126,7 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
     }
     setErrors({});
 
-    const puja = findPuja(pujaId)!;
+    const puja = findPuja(pujaId, pujas)!;
     const cleanName = name.trim();
     const cleanPhone = normalizeIndianMobile(phone)!;
     const cleanCity = city.trim();
@@ -196,9 +196,9 @@ export default function BookingForm({ initialPujaId = "" }: { initialPujaId?: st
   }
 
   const groups = [
-    { label: t.formPujaGroupMain, items: PUJAS.filter((p) => p.group === "main") },
-    { label: t.formPujaGroupPurpose, items: PUJAS.filter((p) => p.group === "purpose") },
-    { label: t.formPujaGroupOther, items: PUJAS.filter((p) => p.group === "other") },
+    { label: t.formPujaGroupMain, items: pujas.filter((p) => p.group === "main") },
+    { label: t.formPujaGroupPurpose, items: pujas.filter((p) => p.group === "purpose") },
+    { label: t.formPujaGroupOther, items: pujas.filter((p) => p.group === "other") },
   ];
   const hasErrors = Object.values(errors).some(Boolean);
   const stepBadge = "mr-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-kumkum font-display text-xl text-haldi align-middle";
