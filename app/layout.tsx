@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import "@fontsource/mukta/400.css";
 import "@fontsource/mukta/600.css";
 import "@fontsource/mukta/700.css";
@@ -12,19 +13,27 @@ import { SITE_NAME, SITE_URL } from "../lib/site-url";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
+  applicationName: SITE_NAME,
+  authors: [{ name: "Acharya Aashutosh Joshi" }],
+  creator: "Acharya Aashutosh Joshi",
+  category: "religion",
+  formatDetection: { telephone: true },
 };
 
 export const viewport: Viewport = {
   themeColor: "#a3122a",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Set by proxy.ts from the URL: Hindi pages live under /hi.
+  const lang = (await headers()).get("x-site-lang") === "hi" ? "hi" : "en";
+
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-S9Z2EWT085" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">

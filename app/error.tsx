@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
+import Link from "./components/LocaleLink";
 import { useLanguage } from "./context/LanguageContext";
 
 export default function ErrorPage({

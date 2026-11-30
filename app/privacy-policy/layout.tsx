@@ -1,10 +1,6 @@
-import { pageMetadata } from "../../lib/site-url";
+import { metaFor } from "../../lib/seo-pages";
 
-export const metadata = pageMetadata(
-  "/privacy-policy",
-  "Privacy Policy | Baglamukhi Hawan Guruji",
-  "See what information Baglamukhi Hawan Guruji collects through enquiries, how it is used, and how to get in touch about privacy.",
-);
+export const metadata = metaFor("/privacy-policy", "en");
 
 export default function PrivacyPolicyLayout({
   children,

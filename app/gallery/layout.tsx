@@ -1,10 +1,6 @@
-import { pageMetadata } from "../../lib/site-url";
+import { metaFor } from "../../lib/seo-pages";
 
-export const metadata = pageMetadata(
-  "/gallery",
-  "Darshan & Hawan Photo Gallery | Baglamukhi Hawan Guruji",
-  "Browse published photographs of Maa Baglamukhi Darshan, devotional gatherings and Hawan shared by the practice in Nalkheda.",
-);
+export const metadata = metaFor("/gallery", "en");
 
 export default function GalleryLayout({ children }: { children: React.ReactNode }) {
   return children;

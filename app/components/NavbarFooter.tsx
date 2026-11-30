@@ -3,16 +3,20 @@
 import { ReactNode, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "./LocaleLink";
 import { Menu, Phone, X, MapPin } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
-import { HAWAN_BOOKING_PATH, HAWAN_PATH, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "../../lib/site";
+import { BLOG_PATH, DARSHAN_PATH, FACEBOOK_URL, HAWAN_BOOKING_PATH, HAWAN_PATH, INSTAGRAM_URL, MANDIR_PATH, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "../../lib/site";
+import { HAWAN_TYPES, hawanTypePath } from "../../lib/hawan-types";
+import { stripLocale } from "../../lib/i18n";
 import { SITE_NAME } from "../../lib/site-url";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function NavbarFooter({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const fullPathname = usePathname() || "/";
+  // Same page path for both languages ("/hi/about" → "/about").
+  const pathname = stripLocale(fullPathname);
   const { lang, toggleLang } = useLanguage();
   const t = translations[lang];
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,6 +35,12 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
   ];
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const onContact = pathname.startsWith("/contact");
+  const keywordLinks = [
+    ...HAWAN_TYPES.map((type) => ({ href: hawanTypePath(type.slug), label: type[lang].name })),
+    { href: MANDIR_PATH, label: t.footerMandir },
+    { href: DARSHAN_PATH, label: t.darshanTitle },
+    { href: BLOG_PATH, label: t.footerArticles },
+  ];
   const legalLinks = [
     { href: "/privacy-policy", label: lang === "hi" ? "गोपनीयता नीति" : "Privacy Policy" },
     { href: "/terms-and-conditions", label: lang === "hi" ? "नियम एवं शर्तें" : "Terms & Conditions" },
@@ -118,7 +128,7 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
       <main id="main" className="pb-(--mobile-action-space) lg:pb-0">{children}</main>
 
       <footer className="bg-kumkum-deep pb-(--mobile-action-space) text-page lg:pb-0">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1.2fr]">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1.2fr_1.1fr]">
           <div>
             <p className="font-display text-2xl text-haldi">{SITE_NAME}</p>
             <p className="mt-3 max-w-sm text-base text-page/85">{t.footerDesc}</p>
@@ -128,6 +138,17 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
             <p className="font-display text-xl text-haldi">{t.footerQuickLinks}</p>
             <ul className="mt-3 space-y-2 text-base">
               {links.slice(1).map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-haldi hover:underline">{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t.footerPopular}>
+            <p className="font-display text-xl text-haldi">{t.footerPopular}</p>
+            <ul className="mt-3 space-y-2 text-base">
+              {keywordLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="hover:text-haldi hover:underline">{link.label}</Link>
                 </li>
@@ -145,14 +166,11 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
               <span>{t.practiceLocation}</span>
             </p>
             <div className="mt-5 flex gap-3">
-              <a href="https://www.instagram.com/baglarchn" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-page/30 hover:border-haldi">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-page/30 hover:border-haldi">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
               </a>
-              <a href="https://www.facebook.com/share/19Gvq3CiVv/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-page/30 hover:border-haldi">
+              <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-page/30 hover:border-haldi">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" /></svg>
-              </a>
-              <a href="https://varta.astrosage.com/astrologer/Ashu8769" target="_blank" rel="noopener noreferrer" aria-label="Astrology consultation on AstroSage" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-page/30 hover:border-haldi">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.5 7H22l-6 4.5L18 21l-6-4.5L6 21l2-7.5L2 9h7.5L12 2z" /></svg>
               </a>
             </div>
           </div>

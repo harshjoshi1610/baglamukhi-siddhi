@@ -4,7 +4,7 @@ const en = {
   navHome: "Home",
   navHawan: "Hawan",
   practiceLocation: "Nalkheda, Agar Malwa, Madhya Pradesh",
-  templeCommittee: "Temple committee information and bookings",
+  templeCommittee: "Full temple guide: history, festivals and how to reach",
   confirmVenue: "Confirm the ritual venue and meeting point with the Acharya before travelling.",
   navAbout: "About",
   navPujas: "Pujas",
@@ -20,9 +20,9 @@ const en = {
   barWhatsApp: "WhatsApp",
 
   heroInvocation: "॥ जय माँ बगलामुखी ॥",
-  heroTitle: "Puja and Jyotish Services in Nalkheda",
+  heroTitle: "Maa Baglamukhi Hawan & Puja in Nalkheda",
   heroDesc:
-    "Enquire about Maa Baglamukhi Hawan, Puja or Jyotish with Acharya Aashutosh Joshi, an independent practitioner in Nalkheda, Madhya Pradesh.",
+    "Book Maa Baglamukhi Hawan, Mirchi Hawan, Anushthan, Puja or Jyotish consultation with Acharya Aashutosh Joshi in Nalkheda, home of Baglamukhi Mata Mandir. Attend in person or join online.",
   hawanDetails: "Explore Baglamukhi Hawan",
   heroCall: "Call Pandit Ji",
   heroImageAlt: "Maa Baglamukhi shrine adorned in yellow",
@@ -52,8 +52,11 @@ const en = {
   ctaTitle: "Not sure which puja you need?",
   ctaDesc: "Speak directly with Pandit Aashutosh Joshi. He will guide you.",
 
-  footerDesc: "Independent Hawan, Puja and Jyotish enquiries with Acharya Aashutosh Joshi in Nalkheda.",
+  footerDesc: "Maa Baglamukhi Hawan, Puja, Anushthan and Jyotish with Acharya Aashutosh Joshi in Nalkheda, Agar Malwa, Madhya Pradesh.",
   footerQuickLinks: "Pages",
+  footerPopular: "Hawan & Nalkheda",
+  footerMandir: "Nalkheda Baglamukhi Mandir",
+  footerArticles: "Articles",
   footerContact: "Contact",
   footerPhone: "Phone",
   footerRights: "Baglamukhi Siddhi. All rights reserved.",
@@ -61,13 +64,13 @@ const en = {
   aboutTitle: "Meet Acharya Aashutosh Joshi in Nalkheda",
   aboutHistoryTitle: "Temple history",
   aboutHistoryDesc:
-    "Maa Baglamukhi Temple is located in Nalkheda, Agar-Malwa district, Madhya Pradesh, on the banks of the Lakhunder River, about 100 km from Ujjain. According to the temple committee’s official website, the temple is associated with the Pandava era and is described as more than 500 years old. The central shrine is dedicated to Maa Baglamukhi, with Maa Mahalakshmi and Maa Saraswati also worshipped in the temple.",
+    "Maa Baglamukhi Temple is located in Nalkheda, Agar-Malwa district, Madhya Pradesh, on the banks of the Lakhundar River, about 98 km from Ujjain. According to temple tradition, the temple is associated with the Pandava era and is described as more than 500 years old. The central shrine is dedicated to Maa Baglamukhi, with Maa Mahalakshmi and Maa Saraswati also worshipped in the temple.",
   aboutAcharyaTitle: "About Acharya Aashutosh Joshi",
   acharyaImageAlt: "Acharya Aashutosh Joshi, seated on the right in a white kurta and dhoti",
   aboutAcharyaDesc:
-    "Acharya Aashutosh Joshi is an independent practitioner in Nalkheda. He handles enquiries about Hawan, Puja and Jyotish, and discusses the sankalp, preferred date and arrangements with devotees before confirmation.",
+    "Acharya Aashutosh Joshi of Nalkheda conducts Maa Baglamukhi Hawan, Mirchi Hawan, Shatru Nashak Hawan and Baglamukhi Anushthan, and offers Jyotish consultation. He personally discusses the sankalp, muhurat and arrangements with every devotee before confirming, whether they attend in Nalkheda or join online.",
   timingsTitle: "Temple timings",
-  aboutTimingsDesc: "Check the temple committee’s website for current darshan and aarti hours and for committee bookings. For the Acharya’s independent service, contact him separately.",
+  aboutTimingsDesc: "Darshan and aarti timings of Maa Baglamukhi Mandir, Nalkheda.",
   aboutGuideTitle: "Baglamukhi Siddhi Vidya and Sadhana",
   addressTitle: "Temple address",
 
@@ -147,7 +150,7 @@ const en = {
   galleryError: "The gallery could not be loaded. Please try again shortly.",
   gallerySetup: "The gallery will be available soon.",
   galleryShrineTitle: "Maa Baglamukhi shrine",
-  galleryShrineDesc: "Planning a darshan visit in Nalkheda? Find the temple location and a link to the temple committee for current visiting hours.",
+  galleryShrineDesc: "Planning a darshan visit in Nalkheda? See the temple timings, history and how to reach in our Nalkheda mandir guide.",
 
   reviewsTitle: "Devotees’ experiences",
   reviewsSubtitle: "Shared by devotees after their puja and rituals.",
@@ -175,7 +178,7 @@ const hi: Translation = {
   navHome: "होम",
   navHawan: "हवन",
   practiceLocation: "नलखेड़ा, आगर मालवा, मध्य प्रदेश",
-  templeCommittee: "मंदिर समिति की जानकारी और बुकिंग",
+  templeCommittee: "मंदिर की पूरी जानकारी: इतिहास, पर्व और कैसे पहुँचें",
   confirmVenue: "यात्रा से पहले आचार्य से अनुष्ठान स्थल और मिलने की जगह की पुष्टि करें।",
   navAbout: "हमारे बारे में",
   navPujas: "पूजाएं",
@@ -191,9 +194,9 @@ const hi: Translation = {
   barWhatsApp: "WhatsApp",
 
   heroInvocation: "॥ जय माँ बगलामुखी ॥",
-  heroTitle: "नलखेड़ा में पूजा और ज्योतिष सेवाएं",
+  heroTitle: "नलखेड़ा में माँ बगलामुखी हवन एवं पूजा",
   heroDesc:
-    "नलखेड़ा, मध्य प्रदेश में स्वतंत्र आचार्य आशुतोष जोशी से माँ बगलामुखी हवन, पूजा या ज्योतिष परामर्श के बारे में पूछें।",
+    "माँ बगलामुखी मंदिर की नगरी नलखेड़ा में आचार्य आशुतोष जोशी से माँ बगलामुखी हवन, मिर्ची हवन, अनुष्ठान, पूजा या ज्योतिष परामर्श बुक करें। स्वयं आएं या ऑनलाइन जुड़ें।",
   hawanDetails: "बगलामुखी हवन के बारे में जानें",
   heroCall: "पंडित जी को कॉल करें",
   heroImageAlt: "पीले वस्त्रों में सुसज्जित माँ बगलामुखी का स्वरूप",
@@ -222,8 +225,11 @@ const hi: Translation = {
   ctaTitle: "समझ नहीं आ रहा कौन सी पूजा करवाएँ?",
   ctaDesc: "सीधे पंडित आशुतोष जोशी से बात करें। वे आपका मार्गदर्शन करेंगे।",
 
-  footerDesc: "नलखेड़ा में आचार्य आशुतोष जोशी की स्वतंत्र हवन, पूजा और ज्योतिष सेवाओं के लिए पूछताछ।",
+  footerDesc: "नलखेड़ा, आगर मालवा, मध्य प्रदेश में आचार्य आशुतोष जोशी द्वारा माँ बगलामुखी हवन, पूजा, अनुष्ठान और ज्योतिष।",
   footerQuickLinks: "पेज",
+  footerPopular: "हवन और नलखेड़ा",
+  footerMandir: "नलखेड़ा बगलामुखी मंदिर",
+  footerArticles: "लेख",
   footerContact: "संपर्क",
   footerPhone: "फ़ोन",
   footerRights: "बगलामुखी सिद्धि। सर्वाधिकार सुरक्षित।",
@@ -231,13 +237,13 @@ const hi: Translation = {
   aboutTitle: "नलखेड़ा में आचार्य आशुतोष जोशी से परिचय",
   aboutHistoryTitle: "मंदिर का इतिहास",
   aboutHistoryDesc:
-    "माँ बगलामुखी मंदिर मध्य प्रदेश के आगर-मालवा जिले के नलखेड़ा में लखुंदर नदी के तट पर स्थित है और उज्जैन से लगभग 100 किलोमीटर दूर है। मंदिर समिति की आधिकारिक वेबसाइट के अनुसार, मंदिर का संबंध पांडव काल से बताया गया है और इसे 500 वर्ष से अधिक पुराना वर्णित किया गया है। मंदिर में मध्य में माँ बगलामुखी तथा उनके साथ माँ महालक्ष्मी और माँ सरस्वती की पूजा की जाती है।",
+    "माँ बगलामुखी मंदिर मध्य प्रदेश के आगर-मालवा जिले के नलखेड़ा में लखुंदर नदी के तट पर स्थित है और उज्जैन से लगभग 98 किलोमीटर दूर है। मंदिर की परंपरा के अनुसार, मंदिर का संबंध पांडव काल से बताया गया है और इसे 500 वर्ष से अधिक पुराना वर्णित किया गया है। मंदिर में मध्य में माँ बगलामुखी तथा उनके साथ माँ महालक्ष्मी और माँ सरस्वती की पूजा की जाती है।",
   aboutAcharyaTitle: "आचार्य आशुतोष जोशी के बारे में",
   acharyaImageAlt: "आचार्य आशुतोष जोशी, दाईं ओर सफेद कुर्ता-धोती में बैठे हुए",
   aboutAcharyaDesc:
-    "आचार्य आशुतोष जोशी नलखेड़ा में स्वतंत्र रूप से सेवा देते हैं। वे हवन, पूजा और ज्योतिष संबंधी पूछताछ का उत्तर देते हैं और पुष्टि से पहले भक्तों से संकल्प, पसंद की तारीख और व्यवस्थाओं पर बात करते हैं।",
+    "नलखेड़ा के आचार्य आशुतोष जोशी माँ बगलामुखी हवन, मिर्ची हवन, शत्रु नाशक हवन और बगलामुखी अनुष्ठान कराते हैं तथा ज्योतिष परामर्श देते हैं। भक्त नलखेड़ा आएं या ऑनलाइन जुड़ें, पुष्टि से पहले वे हर भक्त से संकल्प, मुहूर्त और व्यवस्था पर स्वयं बात करते हैं।",
   timingsTitle: "मंदिर का समय",
-  aboutTimingsDesc: "दर्शन और आरती के वर्तमान समय तथा मंदिर समिति की बुकिंग के लिए मंदिर की वेबसाइट देखें। आचार्य की स्वतंत्र सेवा के लिए उनसे सीधे संपर्क करें।",
+  aboutTimingsDesc: "माँ बगलामुखी मंदिर, नलखेड़ा में दर्शन और आरती का समय।",
   aboutGuideTitle: "बगलामुखी सिद्धि विद्या और साधना",
   addressTitle: "मंदिर का पता",
 
@@ -317,7 +323,7 @@ const hi: Translation = {
   galleryError: "गैलरी लोड नहीं हो सकी। कृपया थोड़ी देर बाद फिर कोशिश करें।",
   gallerySetup: "गैलरी जल्द ही उपलब्ध होगी।",
   galleryShrineTitle: "माँ बगलामुखी का स्वरूप",
-  galleryShrineDesc: "दर्शन के लिए नलखेड़ा आने की योजना है? मंदिर का पता और दर्शन के वर्तमान समय के लिए मंदिर समिति की वेबसाइट का लिंक देखें।",
+  galleryShrineDesc: "दर्शन के लिए नलखेड़ा आने की योजना है? हमारी नलखेड़ा मंदिर जानकारी में दर्शन समय, इतिहास और पहुँचने का तरीका देखें।",
 
   reviewsTitle: "भक्तों के अनुभव",
   reviewsSubtitle: "पूजा और अनुष्ठान के बाद भक्तों द्वारा साझा किए गए अनुभव।",

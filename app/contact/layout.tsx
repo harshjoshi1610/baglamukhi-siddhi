@@ -1,10 +1,6 @@
-import { pageMetadata } from "../../lib/site-url";
+import { metaFor } from "../../lib/seo-pages";
 
-export const metadata = pageMetadata(
-  "/contact",
-  "Contact Acharya Aashutosh Joshi | Hawan Enquiries",
-  "Enquire about Maa Baglamukhi Hawan, Puja or a Jyotish consultation in Nalkheda. Share your preferred date or contact Acharya Aashutosh Joshi by phone or WhatsApp.",
-);
+export const metadata = metaFor("/contact", "en");
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {
   return children;
