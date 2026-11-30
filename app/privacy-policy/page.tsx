@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../components/LocaleLink";
 import { PHONE_DISPLAY, PHONE_TEL } from "../../lib/site";
 import { useLanguage } from "../context/LanguageContext";
 

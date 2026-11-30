@@ -1,74 +1,44 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { langFromPath, localePath, type Lang } from "../../lib/i18n";
 
-export type Language = "en" | "hi";
+export type Language = Lang;
 
 type LanguageContextType = {
   lang: Language;
   toggleLang: () => void;
+  /** Turns an internal path into the same page in the current language. */
+  href: (path: string) => string;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-const LANGUAGE_STORAGE_KEY = "baglamukhi-language";
-const listeners = new Set<() => void>();
-// Used when the browser blocks localStorage (e.g. some private modes).
-let memoryLanguage: Language = "en";
-
-function readLanguage(): Language {
-  try {
-    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (saved === "hi" || saved === "en") return saved;
-  } catch {
-    // Fall back to the in-memory choice.
-  }
-  return memoryLanguage;
-}
-
-function writeLanguage(lang: Language) {
-  memoryLanguage = lang;
-  try {
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
-  } catch {
-    // The choice still works for this visit.
-  }
-  listeners.forEach((notify) => notify());
-}
-
-function subscribe(onChange: () => void) {
-  listeners.add(onChange);
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === LANGUAGE_STORAGE_KEY) onChange();
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(onChange);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
+/**
+ * The language comes from the URL ("/hi/..." is Hindi), not from browser
+ * storage. That way the server renders Hindi pages in Hindi and search engines
+ * can index both languages separately.
+ */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const lang = useSyncExternalStore<Language>(subscribe, readLanguage, () => "en");
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+  const lang = langFromPath(pathname);
 
-  // Keep <html lang> correct for screen readers, fonts and translation tools.
+  // Keep <html lang> correct after client-side navigation between languages.
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
   const toggleLang = useCallback(() => {
-    writeLanguage(readLanguage() === "en" ? "hi" : "en");
-  }, []);
+    const target = localePath(pathname, lang === "en" ? "hi" : "en");
+    router.push(`${target}${window.location.search}${window.location.hash}`);
+  }, [lang, pathname, router]);
+
+  const href = useCallback((path: string) => localePath(path, lang), [lang]);
 
   return (
-    <LanguageContext.Provider value={{ lang, toggleLang }}>
+    <LanguageContext.Provider value={{ lang, toggleLang, href }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -1,10 +1,6 @@
-import { pageMetadata } from "../../lib/site-url";
+import { metaFor } from "../../lib/seo-pages";
 
-export const metadata = pageMetadata(
-  "/terms-and-conditions",
-  "Service Terms | Baglamukhi Hawan Guruji",
-  "Read the terms for Hawan and Puja enquiries, booking confirmation, participation and other arrangements with the independent practice.",
-);
+export const metadata = metaFor("/terms-and-conditions", "en");
 
 export default function TermsLayout({
   children,

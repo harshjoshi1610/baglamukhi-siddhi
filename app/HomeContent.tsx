@@ -1,13 +1,14 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./components/LocaleLink";
 import type { ReactNode } from "react";
 import { Flame, Phone, Sparkles, Video, Package, Landmark } from "lucide-react";
 import { useLanguage } from "./context/LanguageContext";
 import { translations } from "./data/translations";
 import FaqSection from "./components/FaqSection";
 import WhatsAppIcon from "./components/WhatsAppIcon";
-import { HAWAN_BOOKING_PATH, HAWAN_PATH, PHONE_TEL } from "../lib/site";
+import { DARSHAN_PATH, HAWAN_BOOKING_PATH, HAWAN_PATH, MANDIR_PATH, PHONE_TEL } from "../lib/site";
+import { HAWAN_TYPES, hawanTypePath } from "../lib/hawan-types";
 
 export default function HomeContent({ hero }: { hero: ReactNode }) {
   const { lang } = useLanguage();
@@ -117,7 +118,18 @@ export default function HomeContent({ hero }: { hero: ReactNode }) {
             </Link>
           </article>
         </div>
+        <ul className="mt-8 flex flex-wrap justify-center gap-3">
+          {HAWAN_TYPES.map((type) => (
+            <li key={type.slug}>
+              <Link href={hawanTypePath(type.slug)} className="inline-flex min-h-11 items-center rounded-full border-2 border-haldi-deep/50 bg-white px-5 font-semibold text-kumkum hover:border-kumkum">
+                {type[lang].name}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <ul className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 font-semibold text-kumkum">
+          <li><Link href={MANDIR_PATH} className="underline">{t.footerMandir}</Link></li>
+          <li><Link href={DARSHAN_PATH} className="underline">{t.darshanTitle}</Link></li>
           <li><Link href="/about#acharya" className="underline">{t.aboutAcharyaTitle}</Link></li>
           <li><Link href="/gallery" className="underline">{t.navGallery}</Link></li>
           <li><Link href="/reviews" className="underline">{t.navReviews}</Link></li>

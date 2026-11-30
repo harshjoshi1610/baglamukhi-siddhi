@@ -1,20 +1,9 @@
 import { HAWAN_PATH } from "../../lib/site";
-import { pageMetadata } from "../../lib/site-url";
-import { hawanStructuredData } from "../../lib/structured-data";
-import JsonLd from "../components/JsonLd";
-import HawanContent from "./HawanContent";
+import { metaFor } from "../../lib/seo-pages";
+import HawanView from "../_views/HawanView";
 
-export const metadata = pageMetadata(
-  HAWAN_PATH,
-  "Maa Baglamukhi Hawan in Nalkheda | Book Your Hawan",
-  "Learn what to expect at Maa Baglamukhi Hawan in Nalkheda, how to confirm dakshina and arrangements, and how to enquire with Acharya Aashutosh Joshi.",
-);
+export const metadata = metaFor(HAWAN_PATH, "en");
 
 export default function HawanPage() {
-  return (
-    <>
-      <JsonLd data={hawanStructuredData} />
-      <HawanContent />
-    </>
-  );
+  return <HawanView lang="en" />;
 }

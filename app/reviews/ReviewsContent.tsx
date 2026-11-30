@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "../components/LocaleLink";
 import { HAWAN_PATH } from "../../lib/site";
 import { formatIndianDate } from "../../lib/dates";
 import { Quote } from "lucide-react";

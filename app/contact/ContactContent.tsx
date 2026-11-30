@@ -6,7 +6,7 @@ import { MapPin, Phone } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
 import { HAWAN_PATH, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "../../lib/site";
-import Link from "next/link";
+import Link from "../components/LocaleLink";
 import type { Puja } from "../../lib/pujas";
 import BookingForm from "./BookingForm";
 import WhatsAppIcon from "../components/WhatsAppIcon";
