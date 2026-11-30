@@ -116,7 +116,6 @@ export default function HawanContent() {
               </div>
             ))}
           </div>
-          <a href={TEMPLE_COMMITTEE_URL} className="mt-5 inline-block font-semibold text-kumkum underline">{t.templeCommittee}</a>
         </section>
         <section className="mx-auto mt-12 max-w-3xl">
           <h2 className="text-3xl">{copy.howTitle}</h2>
