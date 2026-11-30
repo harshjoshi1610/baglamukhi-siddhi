@@ -2,6 +2,10 @@
 
 const en = {
   navHome: "Home",
+  navHawan: "Hawan",
+  practiceLocation: "Nalkheda, Agar Malwa, Madhya Pradesh",
+  templeCommittee: "Temple committee information and bookings",
+  confirmVenue: "Confirm the ritual venue and meeting point with the Acharya before travelling.",
   navAbout: "About",
   navPujas: "Pujas",
   navGallery: "Gallery",
@@ -16,17 +20,17 @@ const en = {
   barWhatsApp: "WhatsApp",
 
   heroInvocation: "॥ जय माँ बगलामुखी ॥",
-  heroTitle: "Maa Baglamukhi Hawan at Nalkheda Siddha Peeth",
+  heroTitle: "Puja and Jyotish Services in Nalkheda",
   heroDesc:
-    "Book an authentic Maa Baglamukhi Hawan or Jyotish consultation with Pandit Aashutosh Joshi, performed at the sacred temple in Nalkheda.",
-  heroCta: "Book your Hawan",
+    "Enquire about Maa Baglamukhi Hawan, Puja or Jyotish with Acharya Aashutosh Joshi, an independent practitioner in Nalkheda, Madhya Pradesh.",
+  hawanDetails: "Explore Baglamukhi Hawan",
   heroCall: "Call Pandit Ji",
-  heroImageAlt: "Maa Baglamukhi at the Nalkheda temple, adorned in yellow",
+  heroImageAlt: "Maa Baglamukhi shrine adorned in yellow",
 
-  badge1: "Authentic Vedic rituals",
-  badge2: "Performed at Nalkheda temple",
-  badge3: "Live video sankalp",
-  badge4: "Prasad sent worldwide",
+  badge1: "Devotional rituals",
+  badge2: "In-person enquiries in Nalkheda",
+  badge3: "Remote participation enquiries",
+  badge4: "Ask about prasad arrangements",
 
   stepsTitle: "Booking takes two minutes",
   step1Title: "Fill the short form",
@@ -39,7 +43,7 @@ const en = {
   servicesTitle: "Our main services",
   service1Title: "Maa Baglamukhi Hawan",
   service1Desc:
-    "Authentic fire ritual for protection, victory, and removal of obstacles, performed by experienced Acharyas at the Siddha Peeth.",
+    "A devotional fire offering to Maa Baglamukhi. Discuss your sankalp, attendance and practical arrangements with the Acharya.",
   service2Title: "Jyotish Consultation",
   service2Desc:
     "Personalized astrology guidance to understand your challenges and choose the right remedy.",
@@ -48,33 +52,27 @@ const en = {
   ctaTitle: "Not sure which puja you need?",
   ctaDesc: "Speak directly with Pandit Aashutosh Joshi. He will guide you.",
 
-  footerDesc: "Authentic Baglamukhi Hawan and Jyotish consultation at Nalkheda Siddha Peeth.",
+  footerDesc: "Independent Hawan, Puja and Jyotish enquiries with Acharya Aashutosh Joshi in Nalkheda.",
   footerQuickLinks: "Pages",
   footerContact: "Contact",
   footerPhone: "Phone",
   footerRights: "Baglamukhi Siddhi. All rights reserved.",
 
-  aboutTitle: "About Maa Baglamukhi Temple, Nalkheda",
+  aboutTitle: "Meet Acharya Aashutosh Joshi in Nalkheda",
   aboutHistoryTitle: "Temple history",
   aboutHistoryDesc:
     "Maa Baglamukhi Temple is located in Nalkheda, Agar-Malwa district, Madhya Pradesh, on the banks of the Lakhunder River, about 100 km from Ujjain. According to the temple committee’s official website, the temple is associated with the Pandava era and is described as more than 500 years old. The central shrine is dedicated to Maa Baglamukhi, with Maa Mahalakshmi and Maa Saraswati also worshipped in the temple.",
   aboutAcharyaTitle: "About Acharya Aashutosh Joshi",
   aboutAcharyaDesc:
-    "Pandit Aashutosh Joshi is a Pandit associated with Maa Baglamukhi Temple, Nalkheda, dedicated to performing authentic Vedic rituals and Hawan for devotees. With deep knowledge of scriptures and tradition, he guides devotees through personalized Puja, Hawan, and astrology consultations.",
+    "Acharya Aashutosh Joshi is an independent practitioner in Nalkheda. He handles enquiries about Hawan, Puja and Jyotish, and discusses the sankalp, preferred date and arrangements with devotees before confirmation.",
   timingsTitle: "Temple timings",
-  winterTitle: "Daily",
-  summerTitle: "Navratri & special festivals",
-  morningAarti: "Mangala Aarti: 6:00 AM",
-  templeOpens: "Darshan: 6:00 AM – 9:30 PM",
-  eveningAartiWinter: "Evening Aarti: 7:30 PM",
-  templeClosesWinter: "Daily Darshan ends: 9:30 PM",
-  eveningAartiSummer: "Festival Darshan: 6:00 AM – 11:00 PM",
-  templeClosesSummer: "Festival Darshan ends: 11:00 PM",
+  aboutTimingsDesc: "Check the temple committee’s website for current darshan and aarti hours and for committee bookings. For the Acharya’s independent service, contact him separately.",
+  aboutGuideTitle: "Baglamukhi Siddhi Vidya and Sadhana",
   addressTitle: "Temple address",
 
   pujasTitle: "Pujas & services",
   pujasSubtitle:
-    "Every ritual is performed at Nalkheda Siddha Peeth. Choose a puja and Pandit Ji will contact you with the details.",
+    "Explore Hawan, Puja, Anushthan and Jyotish. Choose a service to discuss the date, arrangements and venue with the Acharya.",
   pujasMainTitle: "Main pujas",
   pujasPurposeTitle: "Puja for a specific wish",
   pujasPurposeDesc: "Tell Pandit Ji your wish. He will suggest the right ritual for it.",
@@ -141,12 +139,14 @@ const en = {
   templeAddress: "Chapiheda Road, Nalkheda, Agar Malwa District, Madhya Pradesh 465445",
 
   galleryTitle: "Temple gallery",
-  gallerySubtitle: "Photos from Maa Baglamukhi Temple, Nalkheda.",
+  gallerySubtitle: "Darshan and devotional photos shared by the practice in Nalkheda.",
   galleryLoading: "Loading photos…",
   galleryEmptyTitle: "Photos coming soon",
   galleryEmpty: "Photos published by Pandit Ji will appear here.",
   galleryError: "The gallery could not be loaded. Please try again shortly.",
   gallerySetup: "The gallery will be available soon.",
+  galleryShrineTitle: "Maa Baglamukhi shrine",
+  galleryShrineDesc: "Planning a darshan visit in Nalkheda? Find the temple location and a link to the temple committee for current visiting hours.",
 
   reviewsTitle: "Devotees’ experiences",
   reviewsSubtitle: "Shared by devotees after their puja and rituals.",
@@ -154,6 +154,8 @@ const en = {
   reviewsEmpty: "No reviews have been published yet.",
   reviewsError: "Reviews could not be loaded. Please try again later.",
   reviewsImageView: "View this review image full size",
+  reviewsGuideTitle: "Questions to ask before booking",
+  reviewsGuideDesc: "Ask how the sankalp works, whether your family can attend in person or remotely, and what arrangements to confirm before travelling. You can discuss these details with the Acharya directly.",
 
   darshanTitle: "Daily Darshan",
   darshanSubtitle: "Today’s shringar of Maa Baglamukhi",
@@ -168,6 +170,10 @@ export type Translation = typeof en;
 // Typed against English so a missing Hindi key is a build error.
 const hi: Translation = {
   navHome: "होम",
+  navHawan: "हवन",
+  practiceLocation: "नलखेड़ा, आगर मालवा, मध्य प्रदेश",
+  templeCommittee: "मंदिर समिति की जानकारी और बुकिंग",
+  confirmVenue: "यात्रा से पहले आचार्य से अनुष्ठान स्थल और मिलने की जगह की पुष्टि करें।",
   navAbout: "हमारे बारे में",
   navPujas: "पूजाएं",
   navGallery: "गैलरी",
@@ -182,17 +188,17 @@ const hi: Translation = {
   barWhatsApp: "WhatsApp",
 
   heroInvocation: "॥ जय माँ बगलामुखी ॥",
-  heroTitle: "नलखेड़ा सिद्ध पीठ में माँ बगलामुखी हवन",
+  heroTitle: "नलखेड़ा में पूजा और ज्योतिष सेवाएं",
   heroDesc:
-    "पंडित आशुतोष जोशी द्वारा नलखेड़ा के पवित्र मंदिर में प्रामाणिक माँ बगलामुखी हवन या ज्योतिष परामर्श बुक करें।",
-  heroCta: "हवन बुक करें",
+    "नलखेड़ा, मध्य प्रदेश में स्वतंत्र आचार्य आशुतोष जोशी से माँ बगलामुखी हवन, पूजा या ज्योतिष परामर्श के बारे में पूछें।",
+  hawanDetails: "बगलामुखी हवन के बारे में जानें",
   heroCall: "पंडित जी को कॉल करें",
-  heroImageAlt: "नलखेड़ा मंदिर में पीले वस्त्रों में सुसज्जित माँ बगलामुखी",
+  heroImageAlt: "पीले वस्त्रों में सुसज्जित माँ बगलामुखी का स्वरूप",
 
-  badge1: "प्रामाणिक वैदिक अनुष्ठान",
-  badge2: "नलखेड़ा मंदिर में संपन्न",
-  badge3: "लाइव वीडियो संकल्प",
-  badge4: "विश्वभर में प्रसाद",
+  badge1: "भक्ति और उपासना के अनुष्ठान",
+  badge2: "नलखेड़ा में भागीदारी की पूछताछ",
+  badge3: "ऑनलाइन भागीदारी की पूछताछ",
+  badge4: "प्रसाद की व्यवस्था पूछें",
 
   stepsTitle: "बुकिंग में बस दो मिनट",
   step1Title: "छोटा सा फॉर्म भरें",
@@ -205,7 +211,7 @@ const hi: Translation = {
   servicesTitle: "हमारी मुख्य सेवाएं",
   service1Title: "माँ बगलामुखी हवन",
   service1Desc:
-    "सिद्ध पीठ में अनुभवी आचार्यों द्वारा सुरक्षा, विजय एवं बाधाओं को दूर करने के लिए प्रामाणिक हवन।",
+    "माँ बगलामुखी की उपासना के लिए अग्नि में आहुति। संकल्प, भागीदारी और व्यवस्था के बारे में आचार्य से बात करें।",
   service2Title: "ज्योतिष परामर्श",
   service2Desc: "आपकी समस्याओं को समझने एवं सही उपाय चुनने के लिए व्यक्तिगत ज्योतिष मार्गदर्शन।",
   seeAllPujas: "सभी पूजाएं देखें",
@@ -213,33 +219,27 @@ const hi: Translation = {
   ctaTitle: "समझ नहीं आ रहा कौन सी पूजा करवाएँ?",
   ctaDesc: "सीधे पंडित आशुतोष जोशी से बात करें। वे आपका मार्गदर्शन करेंगे।",
 
-  footerDesc: "नलखेड़ा सिद्ध पीठ में प्रामाणिक बगलामुखी हवन एवं ज्योतिष परामर्श।",
+  footerDesc: "नलखेड़ा में आचार्य आशुतोष जोशी की स्वतंत्र हवन, पूजा और ज्योतिष सेवाओं के लिए पूछताछ।",
   footerQuickLinks: "पेज",
   footerContact: "संपर्क",
   footerPhone: "फ़ोन",
   footerRights: "बगलामुखी सिद्धि। सर्वाधिकार सुरक्षित।",
 
-  aboutTitle: "माँ बगलामुखी मंदिर, नलखेड़ा के बारे में",
+  aboutTitle: "नलखेड़ा में आचार्य आशुतोष जोशी से परिचय",
   aboutHistoryTitle: "मंदिर का इतिहास",
   aboutHistoryDesc:
     "माँ बगलामुखी मंदिर मध्य प्रदेश के आगर-मालवा जिले के नलखेड़ा में लखुंदर नदी के तट पर स्थित है और उज्जैन से लगभग 100 किलोमीटर दूर है। मंदिर समिति की आधिकारिक वेबसाइट के अनुसार, मंदिर का संबंध पांडव काल से बताया गया है और इसे 500 वर्ष से अधिक पुराना वर्णित किया गया है। मंदिर में मध्य में माँ बगलामुखी तथा उनके साथ माँ महालक्ष्मी और माँ सरस्वती की पूजा की जाती है।",
   aboutAcharyaTitle: "आचार्य आशुतोष जोशी के बारे में",
   aboutAcharyaDesc:
-    "पंडित आशुतोष जोशी माँ बगलामुखी मंदिर, नलखेड़ा से जुड़े पंडित हैं, जो भक्तों के लिए प्रामाणिक वैदिक अनुष्ठान और हवन करते हैं। शास्त्रों एवं परंपरा के गहन ज्ञान के साथ, वे भक्तों को व्यक्तिगत पूजा, हवन एवं ज्योतिष परामर्श में मार्गदर्शन देते हैं।",
+    "आचार्य आशुतोष जोशी नलखेड़ा में स्वतंत्र रूप से सेवा देते हैं। वे हवन, पूजा और ज्योतिष संबंधी पूछताछ का उत्तर देते हैं और पुष्टि से पहले भक्तों से संकल्प, पसंद की तारीख और व्यवस्थाओं पर बात करते हैं।",
   timingsTitle: "मंदिर का समय",
-  winterTitle: "प्रतिदिन",
-  summerTitle: "नवरात्रि एवं विशेष पर्व",
-  morningAarti: "मंगला आरती: सुबह 6:00 बजे",
-  templeOpens: "दर्शन: सुबह 6:00 से रात 9:30 बजे तक",
-  eveningAartiWinter: "संध्या आरती: शाम 7:30 बजे",
-  templeClosesWinter: "दैनिक दर्शन समाप्त: रात 9:30 बजे",
-  eveningAartiSummer: "पर्व पर दर्शन: सुबह 6:00 से रात 11:00 बजे तक",
-  templeClosesSummer: "पर्व पर दर्शन समाप्त: रात 11:00 बजे",
+  aboutTimingsDesc: "दर्शन और आरती के वर्तमान समय तथा मंदिर समिति की बुकिंग के लिए मंदिर की वेबसाइट देखें। आचार्य की स्वतंत्र सेवा के लिए उनसे सीधे संपर्क करें।",
+  aboutGuideTitle: "बगलामुखी सिद्धि विद्या और साधना",
   addressTitle: "मंदिर का पता",
 
   pujasTitle: "पूजाएं एवं सेवाएं",
   pujasSubtitle:
-    "सभी अनुष्ठान नलखेड़ा सिद्ध पीठ में संपन्न होते हैं। पूजा चुनें, पंडित जी आपसे संपर्क करके पूरी जानकारी देंगे।",
+    "हवन, पूजा, अनुष्ठान और ज्योतिष सेवाओं के बारे में जानें। तारीख, स्थान और व्यवस्था के लिए आचार्य से बात करें।",
   pujasMainTitle: "मुख्य पूजाएं",
   pujasPurposeTitle: "विशेष मनोकामना हेतु पूजा",
   pujasPurposeDesc: "पंडित जी को अपनी मनोकामना बताएं। वे उसके लिए सही अनुष्ठान बताएंगे।",
@@ -306,12 +306,14 @@ const hi: Translation = {
   templeAddress: "चापीहेड़ा रोड, नलखेड़ा, आगर मालवा जिला, मध्य प्रदेश 465445",
 
   galleryTitle: "मंदिर गैलरी",
-  gallerySubtitle: "माँ बगलामुखी मंदिर, नलखेड़ा की तस्वीरें।",
+  gallerySubtitle: "नलखेड़ा से साझा की गई दर्शन और भक्ति की तस्वीरें।",
   galleryLoading: "तस्वीरें लोड हो रही हैं…",
   galleryEmptyTitle: "तस्वीरें जल्द आ रही हैं",
   galleryEmpty: "पंडित जी द्वारा प्रकाशित तस्वीरें यहाँ दिखाई देंगी।",
   galleryError: "गैलरी लोड नहीं हो सकी। कृपया थोड़ी देर बाद फिर कोशिश करें।",
   gallerySetup: "गैलरी जल्द ही उपलब्ध होगी।",
+  galleryShrineTitle: "माँ बगलामुखी का स्वरूप",
+  galleryShrineDesc: "दर्शन के लिए नलखेड़ा आने की योजना है? मंदिर का पता और दर्शन के वर्तमान समय के लिए मंदिर समिति की वेबसाइट का लिंक देखें।",
 
   reviewsTitle: "भक्तों के अनुभव",
   reviewsSubtitle: "पूजा और अनुष्ठान के बाद भक्तों द्वारा साझा किए गए अनुभव।",
@@ -319,6 +321,8 @@ const hi: Translation = {
   reviewsEmpty: "अभी कोई अनुभव प्रकाशित नहीं हुआ है।",
   reviewsError: "अनुभव लोड नहीं हो सके। कृपया थोड़ी देर बाद फिर कोशिश करें।",
   reviewsImageView: "अनुभव की तस्वीर बड़े आकार में देखें",
+  reviewsGuideTitle: "बुकिंग से पहले क्या पूछें",
+  reviewsGuideDesc: "पूछें कि संकल्प कैसे होगा, परिवार स्वयं उपस्थित हो सकता है या ऑनलाइन जुड़ सकता है, और यात्रा से पहले किन व्यवस्थाओं की पुष्टि करनी है। इन बातों पर आप सीधे आचार्य से चर्चा कर सकते हैं।",
 
   darshanTitle: "आज के दर्शन",
   darshanSubtitle: "माँ बगलामुखी का आज का श्रृंगार",

@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/site-url";
 
-export const metadata: Metadata = {
-  title: "Our Pujas & Services | Maa Baglamukhi Siddhi",
-  description: "Book authentic Maa Baglamukhi Hawan, Puja, Anushthan, and Jyotish consultation at Nalkheda Siddha Peeth.",
-};
+export const metadata = pageMetadata(
+  "/pujas",
+  "Puja, Hawan & Anushthan Services in Nalkheda",
+  "Compare Maa Baglamukhi Hawan, Puja, Anushthan and Jyotish services offered by Acharya Aashutosh Joshi in Nalkheda.",
+);
 
 export default function PujasLayout({ children }: { children: React.ReactNode }) {
   return children;

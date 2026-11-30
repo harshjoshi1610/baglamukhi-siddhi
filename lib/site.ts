@@ -2,6 +2,10 @@
 export const WHATSAPP_NUMBER = "918109875171"; // country code + number, digits only
 export const PHONE_TEL = "+918109875171";
 export const PHONE_DISPLAY = "+91 81098 75171";
+export const PRACTITIONER_NAME = "Acharya Aashutosh Joshi";
+export const TEMPLE_COMMITTEE_URL = "https://mabaglamukhi.com/";
+export const HAWAN_PATH = "/baglamukhi-hawan";
+export const HAWAN_BOOKING_PATH = "/contact?puja=hawan";
 
 /**
  * WhatsApp chat link with an optional ready-typed message.

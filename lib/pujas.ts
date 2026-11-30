@@ -6,6 +6,8 @@ export type PujaText = { name: string; desc: string };
 export type Puja = {
   id: string;
   group: "main" | "purpose" | "other";
+  // Preserve historical booking values and duplicate detection after public renames.
+  storedName?: string;
   en: PujaText;
   hi: PujaText;
 };
@@ -16,26 +18,26 @@ export const PUJAS: Puja[] = [
   {
     id: "hawan",
     group: "main",
-    en: { name: "Maa Baglamukhi Hawan", desc: "Authentic fire ritual invoking Maa Baglamukhi's blessings for protection, victory, and removal of obstacles." },
-    hi: { name: "माँ बगलामुखी हवन", desc: "सुरक्षा, विजय एवं बाधाओं को दूर करने के लिए माँ बगलामुखी का आशीर्वाद लेने हेतु प्रामाणिक हवन।" },
+    en: { name: "Maa Baglamukhi Hawan", desc: "A devotional fire offering to Maa Baglamukhi with mantra recitation and a sankalp." },
+    hi: { name: "माँ बगलामुखी हवन", desc: "माँ बगलामुखी की उपासना के लिए मंत्र, संकल्प और अग्नि में आहुति।" },
   },
   {
     id: "puja",
     group: "main",
-    en: { name: "Maa Baglamukhi Puja", desc: "Traditional worship performed at the sanctum, seeking divine grace and inner strength." },
-    hi: { name: "माँ बगलामुखी पूजा", desc: "गर्भ गृह में की जाने वाली पारंपरिक पूजा, दिव्य कृपा एवं आंतरिक शक्ति की प्राप्ति हेतु।" },
+    en: { name: "Maa Baglamukhi Puja", desc: "Traditional worship with devotional offerings and prayers to Maa Baglamukhi." },
+    hi: { name: "माँ बगलामुखी पूजा", desc: "माँ बगलामुखी की पारंपरिक उपासना, जिसमें अर्पण और प्रार्थना शामिल हैं।" },
   },
   {
     id: "anushthan",
     group: "main",
-    en: { name: "Maa Baglamukhi Anushthan", desc: "Comprehensive multi-day ritual for deeper spiritual protection and prosperity." },
-    hi: { name: "माँ बगलामुखी अनुष्ठान", desc: "गहन आध्यात्मिक सुरक्षा एवं समृद्धि हेतु व्यापक बहु-दिवसीय अनुष्ठान।" },
+    en: { name: "Maa Baglamukhi Anushthan", desc: "An extended devotional observance. Ask about the sankalp and how the ritual is arranged." },
+    hi: { name: "माँ बगलामुखी अनुष्ठान", desc: "विस्तृत भक्ति अनुष्ठान। संकल्प और अनुष्ठान की व्यवस्था के बारे में पूछें।" },
   },
   {
     id: "jyotish",
     group: "main",
-    en: { name: "Jyotish Consultation", desc: "Personalized astrology guidance to understand your challenges and choose the right remedy." },
-    hi: { name: "ज्योतिष परामर्श", desc: "आपकी समस्याओं को समझने एवं सही उपाय चुनने के लिए व्यक्तिगत ज्योतिष मार्गदर्शन।" },
+    en: { name: "Jyotish Consultation", desc: "Discuss your questions in a consultation rooted in the Jyotish tradition." },
+    hi: { name: "ज्योतिष परामर्श", desc: "ज्योतिष परंपरा पर आधारित परामर्श में अपने प्रश्नों पर चर्चा करें।" },
   },
   {
     id: "saptashati",
@@ -52,14 +54,16 @@ export const PUJAS: Puja[] = [
   {
     id: "shatru-vijay",
     group: "purpose",
-    en: { name: "Victory Over Enemies", desc: "Ask about the Baglamukhi ritual traditionally performed for victory over enemies and opposition." },
-    hi: { name: "शत्रु पर विजय", desc: "शत्रु एवं विरोधियों पर विजय हेतु माँ बगलामुखी अनुष्ठान की जानकारी लें।" },
+    storedName: "Victory Over Enemies",
+    en: { name: "Prayers for Strength in Conflict", desc: "Ask about Baglamukhi worship and a sankalp for courage and composure during a conflict." },
+    hi: { name: "विवाद के समय धैर्य की प्रार्थना", desc: "विवाद के समय साहस और धैर्य के संकल्प के लिए माँ बगलामुखी की उपासना के बारे में पूछें।" },
   },
   {
     id: "rajnitik-vijay",
     group: "purpose",
-    en: { name: "Political Victory", desc: "Discuss your puja-related requirements concerning political aspirations." },
-    hi: { name: "राजनीतिक विजय प्राप्ति", desc: "राजनीतिक क्षेत्र से संबंधित अपनी पूजा संबंधी आवश्यकता पर चर्चा करें।" },
+    storedName: "Political Victory",
+    en: { name: "Prayers for Public Life", desc: "Ask about a devotional sankalp for clarity and steadiness in public life." },
+    hi: { name: "सार्वजनिक जीवन के लिए प्रार्थना", desc: "सार्वजनिक जीवन में स्पष्टता और धैर्य के लिए भक्ति संकल्प के बारे में पूछें।" },
   },
   {
     id: "lakshmi",
@@ -82,14 +86,16 @@ export const PUJAS: Puja[] = [
   {
     id: "court-case",
     group: "purpose",
-    en: { name: "Court Case Victory", desc: "Discuss your puja-related requirements concerning a court case." },
-    hi: { name: "कोर्ट केस में विजय", desc: "न्यायालय के मामले से संबंधित अपनी पूजा की आवश्यकता पर चर्चा करें।" },
+    storedName: "Court Case Victory",
+    en: { name: "Prayers During a Court Case", desc: "Ask about a devotional sankalp for steadiness and peace of mind during a legal matter." },
+    hi: { name: "न्यायालय के मामले के दौरान प्रार्थना", desc: "कानूनी मामले के दौरान धैर्य और मन की शांति के लिए भक्ति संकल्प के बारे में पूछें।" },
   },
   {
     id: "vivah-badha",
     group: "purpose",
-    en: { name: "Marriage Obstacles Removal", desc: "Ask about worship services related to marriage obstacles." },
-    hi: { name: "विवाह बाधा निवारण", desc: "विवाह में आने वाली बाधाओं के लिए पूजा संबंधी जानकारी लें।" },
+    storedName: "Marriage Obstacles Removal",
+    en: { name: "Prayers Regarding Marriage", desc: "Ask about worship and a sankalp when facing difficulties related to marriage." },
+    hi: { name: "विवाह संबंधी प्रार्थना", desc: "विवाह संबंधी कठिनाइयों के समय पूजा और संकल्प के बारे में पूछें।" },
   },
   {
     id: "prem-vivah",
@@ -101,7 +107,7 @@ export const PUJAS: Puja[] = [
     id: "santan",
     group: "purpose",
     en: { name: "Blessing for a Child", desc: "Ask about worship services for those seeking blessings for a child." },
-    hi: { name: "संतान प्राप्ति", desc: "संतान प्राप्ति की कामना के लिए पूजा संबंधी जानकारी लें।" },
+    hi: { name: "संतान की कामना के लिए प्रार्थना", desc: "संतान की कामना के लिए पूजा संबंधी जानकारी लें।" },
   },
   {
     id: "griha-shanti",
@@ -112,26 +118,30 @@ export const PUJAS: Puja[] = [
   {
     id: "rin-mukti",
     group: "purpose",
-    en: { name: "Debt Relief", desc: "Discuss religious rituals related to concerns about debt." },
-    hi: { name: "ऋण-कर्ज मुक्ति", desc: "ऋण से जुड़ी चिंताओं के लिए धार्मिक अनुष्ठान की जानकारी लें।" },
+    storedName: "Debt Relief",
+    en: { name: "Prayers During Financial Difficulties", desc: "Ask about devotional practices for peace of mind during financial difficulties." },
+    hi: { name: "आर्थिक कठिनाइयों के समय प्रार्थना", desc: "आर्थिक कठिनाइयों के समय मन की शांति के लिए भक्ति अभ्यास के बारे में पूछें।" },
   },
   {
     id: "rog-badha",
     group: "purpose",
-    en: { name: "Relief from Illness-Related Obstacles", desc: "Enquire about spiritual rituals when facing health-related difficulties." },
-    hi: { name: "रोग बाधा निवारण", desc: "स्वास्थ्य संबंधी कठिनाइयों के समय आध्यात्मिक अनुष्ठान की जानकारी लें।" },
+    storedName: "Relief from Illness-Related Obstacles",
+    en: { name: "Prayers for Comfort During Illness", desc: "Ask about devotional prayers for comfort and emotional support during illness." },
+    hi: { name: "बीमारी के समय सांत्वना की प्रार्थना", desc: "बीमारी के दौरान सांत्वना और मनोबल के लिए भक्ति प्रार्थना के बारे में पूछें।" },
   },
   {
     id: "tantra-badha",
     group: "purpose",
-    en: { name: "Relief from Tantrik Obstacles", desc: "Discuss your concerns regarding perceived tantric obstacles." },
-    hi: { name: "तंत्र बाधा से मुक्ति", desc: "तांत्रिक बाधाओं से संबंधित अपनी चिंता पर चर्चा करें।" },
+    storedName: "Relief from Tantrik Obstacles",
+    en: { name: "Prayers About Tantric Concerns", desc: "Ask about devotional practices for peace of mind if you have concerns you associate with tantric beliefs." },
+    hi: { name: "तांत्रिक मान्यताओं से जुड़ी चिंताओं के लिए प्रार्थना", desc: "यदि कोई चिंता तांत्रिक मान्यताओं से जुड़ी है, तो मन की शांति के लिए भक्ति अभ्यास के बारे में पूछें।" },
   },
   {
     id: "manokamna",
     group: "purpose",
-    en: { name: "Wish Fulfilment Anushthan", desc: "Ask about a ritual according to your personal wish or intention." },
-    hi: { name: "मनोकामना पूर्ति हेतु अनुष्ठान", desc: "अपनी मनोकामना के अनुसार अनुष्ठान की जानकारी प्राप्त करें।" },
+    storedName: "Wish Fulfilment Anushthan",
+    en: { name: "Anushthan for a Personal Sankalp", desc: "Ask about a devotional observance centred on your personal intention." },
+    hi: { name: "व्यक्तिगत संकल्प के लिए अनुष्ठान", desc: "अपने व्यक्तिगत संकल्प पर आधारित भक्ति अनुष्ठान के बारे में पूछें।" },
   },
   {
     id: OTHER_PUJA_ID,
@@ -148,8 +158,8 @@ export function findPuja(id: string | null | undefined): Puja | undefined {
 
 // How the devotee wants the puja done (optional on the booking form).
 export const PUJA_MODES = [
-  { id: "temple", en: "In person at the temple (Nalkheda)", hi: "मंदिर में स्वयं उपस्थित होकर (नलखेड़ा)" },
-  { id: "online", en: "Online (live video sankalp)", hi: "ऑनलाइन (लाइव वीडियो संकल्प)" },
+  { id: "temple", en: "In person in Nalkheda", hi: "नलखेड़ा में स्वयं उपस्थित होकर" },
+  { id: "online", en: "Enquire about online participation", hi: "ऑनलाइन भागीदारी की पूछताछ" },
   { id: "unsure", en: "Not sure yet", hi: "अभी तय नहीं" },
 ] as const;
 

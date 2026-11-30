@@ -7,7 +7,8 @@ import Link from "next/link";
 import { Menu, Phone, X, MapPin } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
-import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "../../lib/site";
+import { HAWAN_BOOKING_PATH, HAWAN_PATH, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "../../lib/site";
+import { SITE_NAME } from "../../lib/site-url";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function NavbarFooter({ children }: { children: ReactNode }) {
@@ -21,6 +22,7 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
 
   const links = [
     { href: "/", label: t.navHome },
+    { href: HAWAN_PATH, label: t.navHawan },
     { href: "/pujas", label: t.navPujas },
     { href: "/about", label: t.navAbout },
     { href: "/gallery", label: t.navGallery },
@@ -54,18 +56,18 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
 
       <header className="sticky top-0 z-50 bg-kumkum text-page shadow-[0_2px_0_var(--color-haldi-deep)]">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5" aria-label="Main">
-          <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="Maa Baglamukhi Siddhi, home">
-            <Image src="/baglamukhi-logo.svg" alt="" width={46} height={46} priority className="h-11 w-11 shrink-0 rounded-full border-2 border-haldi bg-page object-contain" />
-            <span className="font-display text-lg leading-tight sm:text-2xl">Maa Baglamukhi <span className="whitespace-nowrap">Siddhi</span></span>
+          <Link href="/" className="flex min-w-0 items-center gap-3">
+            <Image src="/baglamukhi-logo.svg" alt="" width={46} height={46} loading="eager" className="h-11 w-11 shrink-0 rounded-full border-2 border-haldi bg-page object-contain" />
+            <span className="font-display text-lg leading-tight sm:text-2xl">{SITE_NAME}</span>
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">
-            {links.slice(0, 5).map((link) => (
+            {links.slice(0, -1).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`rounded-full px-3 py-2 text-base font-semibold transition-colors hover:bg-kumkum-deep ${isActive(link.href) ? "bg-kumkum-deep text-haldi" : ""}`}
+                className={`rounded-full px-2 py-2 text-base font-semibold transition-colors hover:bg-kumkum-deep xl:px-3 ${isActive(link.href) ? "bg-kumkum-deep text-haldi" : ""}`}
               >
                 {link.label}
               </Link>
@@ -113,12 +115,12 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      <main id="main" className="pb-24 lg:pb-0">{children}</main>
+      <main id="main" className="pb-(--mobile-action-space) lg:pb-0">{children}</main>
 
-      <footer className="bg-kumkum-deep pb-24 text-page lg:pb-0">
+      <footer className="bg-kumkum-deep pb-(--mobile-action-space) text-page lg:pb-0">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1.2fr]">
           <div>
-            <p className="font-display text-2xl text-haldi">Maa Baglamukhi Siddhi</p>
+            <p className="font-display text-2xl text-haldi">{SITE_NAME}</p>
             <p className="mt-3 max-w-sm text-base text-page/85">{t.footerDesc}</p>
           </div>
 
@@ -140,7 +142,7 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
             </a>
             <p className="mt-3 flex gap-2 text-base text-page/85">
               <MapPin size={20} className="mt-1 shrink-0" aria-hidden="true" />
-              <span>{t.templeAddress}</span>
+              <span>{t.practiceLocation}</span>
             </p>
             <div className="mt-5 flex gap-3">
               <a href="https://www.instagram.com/baglarchn" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-page/30 hover:border-haldi">
@@ -168,7 +170,7 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
       </footer>
 
       {/* Always-visible actions on phones: the two things most people come for. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-haldi-deep bg-page/95 px-3 py-2.5 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-haldi-deep bg-page/95 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] backdrop-blur lg:hidden">
         <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
           <a href={`tel:${PHONE_TEL}`} className="flex min-h-13 items-center justify-center gap-2 rounded-full bg-kumkum text-lg font-bold text-page">
             <Phone size={22} aria-hidden="true" /> {t.barCall}
@@ -178,7 +180,7 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
               <WhatsAppIcon size={22} /> {t.barWhatsApp}
             </a>
           ) : (
-            <Link href="/contact" className="flex min-h-13 items-center justify-center rounded-full bg-haldi text-lg font-bold text-ink">
+            <Link href={pathname === HAWAN_PATH ? HAWAN_BOOKING_PATH : "/contact"} className="flex min-h-13 items-center justify-center rounded-full bg-haldi text-lg font-bold text-ink">
               {t.barBook}
             </Link>
           )}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PHONE_DISPLAY, PHONE_TEL } from "../../lib/site";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function PrivacyPolicyPage() {
@@ -21,43 +22,35 @@ export default function PrivacyPolicyPage() {
       <div className="space-y-6">
         <div className="rounded-xl border border-[var(--color-gold)]/20 bg-white p-6 shadow-sm md:p-8">
           <h2 className="mb-3 text-xl font-bold text-[var(--color-maroon)]">
-            {isHi ? "1. प्रस्तावना (Introduction)" : "1. Introduction"}
+            {isHi ? "1. प्रस्तावना" : "1. Introduction"}
           </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text)] opacity-90">
             {isHi
-              ? "माँ बगलामुखी सिद्धि (पंडित आशुतोष जोशी, नलखेड़ा सिद्ध पीठ) में हम अपने सभी भक्तों और यजमानों की व्यक्तिगत एवं आध्यात्मिक गोपनीयता का पूर्ण सम्मान करते हैं। यह नीति स्पष्ट करती है कि जब आप हमारी वेबसाइट, व्हाट्सएप अथवा फ़ोन के माध्यम से हवन, पूजा अथवा ज्योतिष परामर्श की सेवा लेते हैं, तो आपकी जानकारी किस प्रकार सुरक्षित रखी जाती है।"
-              : "At Maa Baglamukhi Siddhi (Pandit Aashutosh Joshi, Nalkheda Siddha Peeth), we are deeply committed to safeguarding the privacy and sanctity of our devotees' personal and spiritual details. This Privacy Policy outlines our transparent practices regarding the collection, handling, and protection of information provided when booking Hawan, Puja, or Vedic astrology consultations."}
+              ? "यह नीति बताती है कि नलखेड़ा में आचार्य आशुतोष जोशी की स्वतंत्र सेवा पूछताछ की जानकारी का उपयोग कैसे करती है और वेबसाइट पर आने वालों के बारे में कौन सी जानकारी दर्ज होती है।"
+              : "This policy explains how Acharya Aashutosh Joshi’s independent practice in Nalkheda uses enquiry information and how this website measures visits."}
           </p>
         </div>
 
         <div className="rounded-xl border border-[var(--color-gold)]/20 bg-white p-6 shadow-sm md:p-8">
           <h2 className="mb-3 text-xl font-bold text-[var(--color-maroon)]">
-            {isHi ? "2. एकत्रित की जाने वाली जानकारी (Information We Collect)" : "2. Information We Collect"}
+            {isHi ? "2. पूछताछ में दी गई जानकारी" : "2. Enquiry Information"}
           </h2>
           <div className="space-y-3 text-sm leading-relaxed text-[var(--color-text)] opacity-90">
             <p>
               {isHi
-                ? "वैदिक अनुष्ठान और संकल्प की प्रामाणिकता हेतु हम केवल आवश्यक विवरण एकत्र करते हैं:"
-                : "To ensure the authenticity and spiritual efficacy of Vedic rituals and Sankalpa, we collect only the necessary details:"}
+                ? "पूछताछ फॉर्म में आपका नाम, मोबाइल नंबर और पूजा का विकल्प लिया जाता है। आप चाहें तो तारीख, भागीदारी का तरीका, शहर और अन्य विवरण भी दे सकते हैं।"
+                : "The enquiry form asks for your name, mobile number and choice of puja. You may also provide a preferred date, how you wish to participate, your city and any other details you choose to share."}
             </p>
             <ul className="list-disc space-y-2 pl-5">
               <li>
-                <strong>{isHi ? "संकल्प विवरण:" : "Sankalpa & Spiritual Details:"}</strong>{" "}
                 {isHi
-                  ? "यजमान का पूरा नाम, पिता अथवा पति का नाम, गोत्र, जन्म विवरण (तिथि, समय व स्थान) तथा पूजा का विशिष्ट संकल्प/उद्देश्य।"
-                  : "Full name, father's or husband's name, Gotra, birth details (date, time, birthplace), and specific intention (sankalpa) for the hawan."}
+                  ? "फॉर्म भेजने पर वेबसाइट पूछताछ दर्ज करने की कोशिश करती है ताकि आचार्य आपसे संपर्क कर सकें। इसके बाद WhatsApp में इन्हीं विवरणों के साथ एक संदेश खुलता है, जिसे आप देखकर भेज सकते हैं।"
+                  : "On submission, the site attempts to save the enquiry so the practice can follow up. It then opens WhatsApp with an enquiry message for you to review and send."}
               </li>
               <li>
-                <strong>{isHi ? "संपर्क विवरण:" : "Contact Information:"}</strong>{" "}
                 {isHi
-                  ? "मोबाइल नंबर, व्हाट्सएप नंबर एवं ईमेल पता (लाइव संकल्प वीडियो कॉल और समय निर्धारण हेतु)।"
-                  : "Mobile phone number, WhatsApp number, and email address (for scheduling live video sankalp and coordination)."}
-              </li>
-              <li>
-                <strong>{isHi ? "प्रसाद वितरण पता:" : "Prasad Delivery Address:"}</strong>{" "}
-                {isHi
-                  ? "हवन संपन्न होने के उपरांत अभिमंत्रित प्रसाद, भस्म व रक्षा सूत्र भेजने हेतु डाक पता एवं पिन कोड।"
-                  : "Postal shipping address and pincode for dispatching the energized Hawan prasad, sacred bhasma, and Raksha Sutra."}
+                  ? "संकल्प, ज्योतिष परामर्श या प्रसाद भेजने की व्यवस्था के लिए आचार्य आपसे अलग से संबंधित विवरण पूछ सकते हैं।"
+                  : "The practice may ask separately for details relevant to a sankalp, Jyotish consultation or agreed prasad delivery."}
               </li>
             </ul>
           </div>
@@ -65,57 +58,49 @@ export default function PrivacyPolicyPage() {
 
         <div className="rounded-xl border border-[var(--color-gold)]/20 bg-white p-6 shadow-sm md:p-8">
           <h2 className="mb-3 text-xl font-bold text-[var(--color-maroon)]">
-            {isHi ? "3. जानकारी का उपयोग (How We Use Your Information)" : "3. How We Use Your Information"}
+            {isHi ? "3. पूछताछ की जानकारी का उपयोग" : "3. How Enquiry Information Is Used"}
           </h2>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--color-text)] opacity-90">
             <li>
               {isHi
-                ? "नलखेड़ा सिद्ध पीठ में आपके नाम और गोत्र से प्रामाणिक वैदिक हवन और आहुतियां संपन्न करना।"
-                : "Performing authentic Vedic rituals, Ahutis, and live Sankalpa in your name and Gotra at Nalkheda Siddha Peeth."}
+                ? "आपकी पूछताछ का उत्तर देना और सहमत हवन तथा संकल्प की व्यवस्था करना।"
+                : "Responding to your enquiry and arranging the agreed Hawan and sankalp."}
             </li>
             <li>
               {isHi
-                ? "पंडित जी द्वारा आपकी जन्म कुंडली का सूक्ष्म विश्लेषण कर उचित उपाय व समाधान का मार्गदर्शन देना।"
-                : "Personalized astrological Kundali analysis and remedy recommendation by Pandit Aashutosh Joshi."}
+                ? "आपके अनुरोध के अनुसार ज्योतिष परामर्श या प्रसाद वितरण की सहमत व्यवस्था करना।"
+                : "Arranging a requested Jyotish consultation or agreed delivery of prasad."}
             </li>
             <li>
               {isHi
-                ? "हवन का अभिमंत्रित प्रसाद स्पीड पोस्ट अथवा कूरियर द्वारा आपके घर तक पहुंचाना।"
-                : "Packing and dispatching consecrated Prasad securely to your residential address."}
-            </li>
-            <li>
-              {isHi
-                ? "व्हाट्सएप अथवा कॉल द्वारा पूजा की समय सारिणी, वीडियो लिंक एवं पावती साझा करना।"
-                : "Sharing puja schedule, live video call links, and service updates via WhatsApp or phone call."}
+                ? "फोन या WhatsApp पर पूजा का समय और भागीदारी की व्यवस्था बताना।"
+                : "Discussing the puja schedule and participation arrangements by phone or WhatsApp."}
             </li>
           </ul>
         </div>
 
         <div className="rounded-xl border border-[var(--color-gold)]/20 bg-white p-6 shadow-sm md:p-8">
           <h2 className="mb-3 text-xl font-bold text-[var(--color-maroon)]">
-            {isHi ? "4. गोपनीयता एवं डेटा सुरक्षा (Data Confidentiality)" : "4. Data Confidentiality & Security"}
+            {isHi ? "4. Google Analytics और कुकीज़" : "4. Google Analytics and Cookies"}
           </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text)] opacity-90">
             {isHi
-              ? "आपकी पारिवारिक, व्यक्तिगत और कुंडली संबंधी जानकारी अत्यंत पवित्र और गोपनीय रखी जाती है। हम किसी भी तीसरे पक्ष के विपणक या विज्ञापनदाताओं को आपका डेटा न तो बेचते हैं और न ही किराए पर देते हैं। आपकी जानकारी केवल मंदिर के आचार्य और अधिकृत सेवा दल तक ही सीमित रहती है।"
-              : "Your family, personal, and astrological information is treated with highest spiritual sanctity and strict confidentiality. We never sell, rent, trade, or distribute your personal details to any third-party advertisers or marketing agencies. Access is restricted strictly to Pandit Aashutosh Joshi and authorized temple assistants."}
+              ? "वेबसाइट उपयोग को समझने के लिए Google Analytics का टैग लोड करती है। Google देखे गए पृष्ठों के पते और शीर्षक, आपको यहाँ लाने वाले पृष्ठ का पता, भाषा और ब्राउज़र या डिवाइस की जानकारी दर्ज कर सकता है। अलग-अलग ब्राउज़र और विज़िट की पहचान के लिए Google Analytics कुकीज़ का उपयोग कर सकता है।"
+              : "The site loads a Google Analytics tag to understand how people use the website. Google may collect the URLs and titles of pages viewed, referring URLs, language, and browser or device information. Google Analytics may use cookies to distinguish browsers and visits."}
           </p>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--color-text)] opacity-90">
+            {isHi
+              ? "पूछताछ फॉर्म का कोड आपके नाम, फोन नंबर या फॉर्म के अन्य विवरण Google Analytics को नहीं भेजता।"
+              : "The enquiry form does not pass your name, phone number or other form fields to the Google Analytics tag."}
+          </p>
+          <a href="https://support.google.com/analytics/answer/11593727" className="mt-3 inline-block text-sm font-semibold text-kumkum underline">
+            {isHi ? "Google Analytics कौन सी जानकारी एकत्र करता है" : "What Google Analytics collects"}
+          </a>
         </div>
 
         <div className="rounded-xl border border-[var(--color-gold)]/20 bg-white p-6 shadow-sm md:p-8">
           <h2 className="mb-3 text-xl font-bold text-[var(--color-maroon)]">
-            {isHi ? "5. डाक एवं कूरियर साझेदार (Postal & Courier Services)" : "5. Postal & Delivery Partners"}
-          </h2>
-          <p className="text-sm leading-relaxed text-[var(--color-text)] opacity-90">
-            {isHi
-              ? "हवन का प्रसाद भेजने के लिए केवल आवश्यक विवरण (नाम, पता व फ़ोन नंबर) भारतीय डाक (India Post) अथवा प्रतिष्ठित कूरियर सेवा को प्रदान किया जाता है ताकि पार्सल सुरक्षित रूप से आपके पास पहुंचे।"
-              : "To ensure safe dispatch of energized prasad, only the necessary delivery details (name, postal address, and contact number) are shared with India Post or authorized courier partners exclusively for shipment fulfillment."}
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-[var(--color-gold)]/20 bg-white p-6 shadow-sm md:p-8">
-          <h2 className="mb-3 text-xl font-bold text-[var(--color-maroon)]">
-            {isHi ? "6. संपर्क एवं शिकायत निवारण (Contact & Grievances)" : "6. Contact & Grievances"}
+            {isHi ? "5. गोपनीयता संबंधी संपर्क" : "5. Privacy Contact"}
           </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text)] opacity-90">
             {isHi
@@ -123,10 +108,11 @@ export default function PrivacyPolicyPage() {
               : "If you have any questions, clarifications, or requests concerning this Privacy Policy, please contact us directly:"}
           </p>
           <div className="mt-4 rounded-lg bg-[var(--color-cream)] p-4 text-sm text-[var(--color-maroon)]">
-            <p className="font-semibold">Pandit Aashutosh Joshi (Maa Baglamukhi Siddhi)</p>
-            <p>Chapiheda Road, Nalkheda, Agar Malwa District, Madhya Pradesh — 465445</p>
+            <p className="font-semibold">{isHi ? "आचार्य आशुतोष जोशी" : "Acharya Aashutosh Joshi"}</p>
+            <p>{isHi ? "नलखेड़ा, आगर मालवा, मध्य प्रदेश" : "Nalkheda, Agar Malwa, Madhya Pradesh"}</p>
             <p className="mt-1">
-              <strong>Phone / WhatsApp:</strong> +91 8109875171
+              <strong>{isHi ? "फोन / WhatsApp" : "Phone / WhatsApp"}</strong>{" "}
+              <a href={`tel:${PHONE_TEL}`} className="underline">{PHONE_DISPLAY}</a>
             </p>
           </div>
         </div>

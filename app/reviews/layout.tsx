@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/site-url";
 
-export const metadata: Metadata = {
-  title: "Devotees' Experiences | Maa Baglamukhi Siddhi - Nalkheda",
-  description:
-    "Read experiences shared by devotees after Maa Baglamukhi Hawan, puja and anushthan performed by Pandit Aashutosh Joshi at Nalkheda Siddha Peeth.",
-  alternates: { canonical: "/reviews" },
-};
+export const metadata = pageMetadata(
+  "/reviews",
+  "Devotee Experiences | Baglamukhi Hawan Guruji",
+  "Read published experiences shared by devotees about Hawan, Puja and Anushthan with Acharya Aashutosh Joshi.",
+);
 
 export default function ReviewsLayout({ children }: { children: React.ReactNode }) {
   return children;

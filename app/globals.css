@@ -33,6 +33,7 @@
   --color-gold: #8a5f00;
   --color-gold-light: var(--color-haldi);
   --color-text: var(--color-ink);
+  --mobile-action-space: calc(6rem + env(safe-area-inset-bottom));
 }
 
 /* Element defaults live in the base layer so utility classes can override them. */
@@ -42,6 +43,12 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     scroll-padding-top: 6rem;
+  }
+
+  @media (width < 64rem) {
+    html {
+      scroll-padding-bottom: var(--mobile-action-space);
+    }
   }
 
   body {

@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/site-url";
 
-export const metadata: Metadata = {
-  title: "Temple Gallery | Maa Baglamukhi Siddhi",
-  description: "View authentic photos from Maa Baglamukhi Temple, Nalkheda — temple, aarti, and hawan moments.",
-};
+export const metadata = pageMetadata(
+  "/gallery",
+  "Darshan & Hawan Photo Gallery | Baglamukhi Hawan Guruji",
+  "Browse published photographs of Maa Baglamukhi Darshan, devotional gatherings and Hawan shared by the practice in Nalkheda.",
+);
 
 export default function GalleryLayout({ children }: { children: React.ReactNode }) {
   return children;

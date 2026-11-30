@@ -5,7 +5,7 @@ import { Phone } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
 import { PUJAS } from "../../lib/pujas";
-import { PHONE_TEL } from "../../lib/site";
+import { HAWAN_PATH, PHONE_TEL } from "../../lib/site";
 
 export default function Pujas() {
   const { lang } = useLanguage();
@@ -28,12 +28,13 @@ export default function Pujas() {
       <section className="mx-auto max-w-6xl px-4 py-14">
         <h2 className="text-3xl sm:text-4xl">{t.pujasMainTitle}</h2>
         <div className="toran mt-3 w-40" aria-hidden="true" />
-        {/* Hawan is the temple's main ritual: shown as a wide feature */}
+        {/* Give the featured Hawan its own information and booking links. */}
         {mainPujas.slice(0, 1).map((puja) => (
           <article key={puja.id} className="mt-8 flex flex-col gap-6 rounded-2xl bg-kumkum p-7 text-page sm:p-9 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <h3 className="text-3xl text-haldi sm:text-4xl">{puja[lang].name}</h3>
               <p className="mt-3 text-lg leading-relaxed text-page/90">{puja[lang].desc}</p>
+              <Link href={HAWAN_PATH} className="mt-4 inline-block min-h-11 py-2 font-bold text-haldi underline">{t.hawanDetails}</Link>
             </div>
             <Link href={bookHref(puja.id)} className="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-haldi px-8 text-xl font-bold text-ink hover:bg-page">
               {t.bookThisPuja}
