@@ -100,6 +100,18 @@
   background: var(--color-kumkum-deep);
 }
 
+/* Rectangular photo frame in the same style as the shrine arch.
+   Give it the photo's own aspect ratio so the photo fills it without cropping. */
+.mandir-square {
+  border-radius: 18px;
+  border: 6px solid var(--color-haldi-deep);
+  box-shadow:
+    0 0 0 6px var(--color-page),
+    0 0 0 9px var(--color-kumkum);
+  overflow: hidden;
+  background: var(--color-haldi-soft);
+}
+
 /* Thin ornamental divider (repeated diamond), used once per section heading. */
 .toran {
   height: 10px;

@@ -6,6 +6,7 @@ import { Clock, MapPin } from "lucide-react";
 import { HAWAN_PATH, PHONE_DISPLAY, PHONE_TEL, TEMPLE_COMMITTEE_URL } from "../../lib/site";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
+import FaqChevron from "../components/FaqChevron";
 
 const SIDDHI_GUIDE = [
   {
@@ -38,9 +39,24 @@ export default function About() {
       </header>
 
       <div className="mx-auto max-w-5xl px-4 py-14">
-        <div className="grid items-start gap-10 md:grid-cols-[1fr_17rem]">
-          <div className="space-y-12">
-            <section id="acharya">
+        <div className="space-y-16">
+          {/* Temple history, with Maa Baglamukhi's photo beside it */}
+          <section className="grid items-start gap-10 md:grid-cols-[1fr_17rem]">
+            <div className="order-2 md:order-1">
+              <h2 className="text-3xl">{t.aboutHistoryTitle}</h2>
+              <div className="toran mt-3 w-32" aria-hidden="true" />
+              <p className="mt-5 max-w-[68ch] text-lg leading-[1.8]">{t.aboutHistoryDesc}</p>
+            </div>
+            <div className="order-1 mx-auto w-full max-w-[15rem] md:order-2">
+              <div className="mandir-arch aspect-[4/5]">
+                <Image src="/maa-baglamukhi.webp" alt={t.heroImageAlt} width={736} height={874} sizes="15rem" className="h-full w-full object-cover object-[50%_30%]" />
+              </div>
+            </div>
+          </section>
+
+          {/* About the Acharya, with his photo in a portrait frame (shown whole, never cropped) */}
+          <section id="acharya" className="grid items-start gap-10 md:grid-cols-[1fr_17rem]">
+            <div className="order-2 md:order-1">
               <h2 className="text-3xl">{t.aboutAcharyaTitle}</h2>
               <div className="toran mt-3 w-32" aria-hidden="true" />
               <p className="mt-5 max-w-[68ch] text-lg leading-[1.8]">{t.aboutAcharyaDesc}</p>
@@ -50,18 +66,21 @@ export default function About() {
                 <Link href="/contact" className="underline">{t.navContact}</Link>
                 <a href={`tel:${PHONE_TEL}`} className="underline">{PHONE_DISPLAY}</a>
               </div>
-            </section>
-            <section>
-              <h2 className="text-3xl">{t.aboutHistoryTitle}</h2>
-              <div className="toran mt-3 w-32" aria-hidden="true" />
-              <p className="mt-5 max-w-[68ch] text-lg leading-[1.8]">{t.aboutHistoryDesc}</p>
-            </section>
-          </div>
-          <div className="mx-auto w-full max-w-[15rem] md:sticky md:top-28">
-            <div className="mandir-arch aspect-[4/5]">
-              <Image src="/maa-baglamukhi.webp" alt={t.heroImageAlt} width={736} height={874} sizes="15rem" className="h-full w-full object-cover object-[50%_30%]" />
             </div>
-          </div>
+            <div className="order-1 mx-auto w-full max-w-[15rem] md:order-2">
+              {/* Frame shape matches the photo (800×1066, 3:4), so it fills exactly with no cropping */}
+              <div className="mandir-square aspect-[800/1066]">
+                <Image
+                  src="/acharya-aashutosh-joshi.jpg"
+                  alt={t.acharyaImageAlt}
+                  width={800}
+                  height={1066}
+                  sizes="15rem"
+                  className="block h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </section>
         </div>
 
         <section className="mt-14 rounded-3xl bg-kumkum-deep p-7 text-page sm:p-10">
@@ -81,7 +100,7 @@ export default function About() {
                 <details key={item.id} className="group rounded-2xl border-2 border-haldi-deep/40 bg-white open:border-kumkum/40">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-xl font-semibold text-kumkum [&::-webkit-details-marker]:hidden">
                     {question}
-                    <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-haldi-soft text-kumkum transition-transform group-open:rotate-180">⌄</span>
+                    <FaqChevron />
                   </summary>
                   <p className="max-w-[72ch] px-5 pb-5 text-lg leading-[1.8]">{answer}</p>
                 </details>
