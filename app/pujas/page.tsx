@@ -1,13 +1,10 @@
 import { metaFor } from "../../lib/seo-pages";
-import { loadPujas } from "../../lib/pujas-server";
-import PujasContent from "./PujasContent";
+import PujasPageView from "./PujasPageView";
 
-// Keep page-specific English metadata aligned with the Hindi /hi/pujas route.
+// Pujas are managed from the dashboard, so always show the latest list and schema.
 export const metadata = metaFor("/pujas", "en");
-
-// Pujas are managed from the dashboard, so always show the latest list.
 export const dynamic = "force-dynamic";
 
-export default async function PujasPage() {
-  return <PujasContent pujas={await loadPujas()} />;
+export default function PujasPage() {
+  return <PujasPageView lang="en" />;
 }
