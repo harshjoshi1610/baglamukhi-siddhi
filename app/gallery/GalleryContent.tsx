@@ -19,7 +19,7 @@ export type GalleryPost = {
   image_url: string;
 };
 
-function GalleryPhoto({ post, alt }: { post: GalleryPost; alt: string }) {
+function GalleryPhoto({ post, alt, viewLabel }: { post: GalleryPost; alt: string; viewLabel: string }) {
   const [aspectRatio, setAspectRatio] = useState(4 / 5);
 
   return (
@@ -48,7 +48,7 @@ function GalleryPhoto({ post, alt }: { post: GalleryPost; alt: string }) {
         className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
       />
       <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/65 px-3 py-1.5 text-xs font-semibold text-white opacity-90 shadow-sm">
-        View full photo
+        {viewLabel}
       </span>
     </a>
   );
@@ -101,7 +101,7 @@ export default function GalleryContent({ posts, error, loading = false }: {
                 || (lang === "hi" ? post.description : post.description_hi || post.description);
               return (
                 <figure key={post.id} className="mb-7 break-inside-avoid overflow-hidden rounded-2xl border border-haldi-deep/35 bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg">
-                  <GalleryPhoto post={post} alt={title || t.galleryTitle} />
+                  <GalleryPhoto post={post} alt={title || t.galleryTitle} viewLabel={t.galleryViewFull} />
                   <figcaption className="border-t border-haldi-deep/15 p-5 sm:p-6">
                     <h2 className="text-xl font-semibold leading-snug text-kumkum-deep sm:text-2xl">{title}</h2>
                     {description && <p className="mt-3 whitespace-pre-wrap text-base leading-relaxed text-ink-soft">{description}</p>}
