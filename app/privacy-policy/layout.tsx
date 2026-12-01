@@ -1,4 +1,5 @@
 import { metaFor } from "../../lib/seo-pages";
+import PublicPageJsonLd from "../components/PublicPageJsonLd";
 
 export const metadata = metaFor("/privacy-policy", "en");
 
@@ -7,5 +8,10 @@ export default function PrivacyPolicyLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <PublicPageJsonLd path="/privacy-policy" lang="en" pageType="WebPage" />
+      {children}
+    </>
+  );
 }
