@@ -94,6 +94,7 @@ const en = {
 
   formTitle: "Booking form",
   formSubtitle: "Only the first three are needed. Pandit Ji will call you for the rest.",
+  privacyPolicyLink: "Read our Privacy Policy",
   formName: "Your name",
   formNamePlaceholder: "Example: Ramesh Sharma",
   formPhone: "Phone / WhatsApp number",
@@ -269,6 +270,7 @@ const hi: Translation = {
 
   formTitle: "बुकिंग फॉर्म",
   formSubtitle: "केवल पहली तीन जानकारी ज़रूरी हैं। बाकी पंडित जी कॉल पर पूछ लेंगे।",
+  privacyPolicyLink: "हमारी गोपनीयता नीति पढ़ें",
   formName: "आपका नाम",
   formNamePlaceholder: "उदाहरण: रमेश शर्मा",
   formPhone: "फोन / WhatsApp नंबर",

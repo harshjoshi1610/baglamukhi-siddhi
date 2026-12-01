@@ -13,6 +13,7 @@ function isValidPreferredDate(value: string): boolean {
 }
 import { whatsappLink } from "../../lib/site";
 import WhatsAppIcon from "../components/WhatsAppIcon";
+import Link from "../components/LocaleLink";
 
 type Field = "name" | "phone" | "puja" | "other" | "date";
 type Errors = Partial<Record<Field, string>>;
@@ -383,6 +384,12 @@ export default function BookingForm({ pujas, initialPujaId = "" }: { pujas: Puja
         <label htmlFor="booking-website">Website</label>
         <input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
+
+      <p className="text-center text-sm text-ink-soft">
+        <Link href="/privacy-policy" className="font-semibold text-kumkum underline underline-offset-4 hover:text-kumkum-deep">
+          {t.privacyPolicyLink}
+        </Link>
+      </p>
 
       <div>
         <p className="mb-4 flex items-start gap-3 rounded-xl bg-leaf/10 p-4 text-lg font-medium text-leaf-deep">
