@@ -5,7 +5,7 @@ export const HAWAN_PAGE = {
   en: {
     title: "Maa Baglamukhi Hawan in Nalkheda",
     heroAlt: "Devotees offering ahuti into the sacred fire during a Maa Baglamukhi Hawan in Nalkheda",
-    intro: "Book Maa Baglamukhi Hawan in Nalkheda with Acharya Aashutosh Joshi: Mirchi Hawan, Shatru Nashak Hawan, Hawan for court cases and business, and Baglamukhi Anushthan. Attend in Nalkheda with your family or join online by video call.",
+    intro: "Book Maa Baglamukhi (Maa Pitambara) Hawan in Nalkheda with Acharya Aashutosh Joshi: Mirchi Hawan, Shatru Nashak Hawan, Hawan for court cases and business, and Baglamukhi Anushthan. In-person hawan in Nalkheda is by appointment; confirm your booking, exact venue and meeting point before travelling, or join online by video call.",
     book: "Enquire about Hawan",
     ritual: [
       ["What is Baglamukhi Hawan?", "A Hawan, also spelled Havan, is a fire offering. In the worship of Maa Baglamukhi, the eighth Mahavidya, the devotee takes a sankalp and the Acharya recites the Baglamukhi mantra while offering haldi, peeli sarson, ghee and other yellow samagri into the sacred fire."],
@@ -17,14 +17,14 @@ export const HAWAN_PAGE = {
     practicalTitle: "Plan your Hawan",
     practical: [
       ["Who conducts it and where?", "Acharya Aashutosh Joshi conducts the hawan in Nalkheda, Agar Malwa, Madhya Pradesh, the town of Maa Baglamukhi Mandir. He confirms the exact venue and meeting point with you before you travel. His service is independent of the temple management, which handles its own bookings."],
-      ["In person or online", "Attend in Nalkheda with your family, or join online: the sankalp is taken in your name and gotra and you join the main ahutis on a video call. Devotees from other cities and abroad book this way."],
+      ["In person or online", "In-person hawan in Nalkheda is by appointment. Contact the Acharya to confirm your booking, exact venue and meeting point before travelling. If you cannot visit, the sankalp is taken in your name and gotra and you can join the main ahutis on a video call. Devotees from other cities and abroad book this way."],
       ["What is included and how is dakshina decided?", "Dakshina depends on the type and size of the hawan, the jaap and ahutis and the number of pandits. The Acharya explains the samagri, what is included and the dakshina after hearing your sankalp, before anything is confirmed. Enquiring is free."],
     ] as [string, string][],
     howTitle: "How to enquire and confirm",
     steps: [
       "Open the enquiry form with Hawan selected. Add your name, mobile number and preferred date if you have one.",
       "Send the prefilled WhatsApp message, or call the Acharya to discuss your sankalp and attendance.",
-      "Confirm the date and muhurat, the venue or online arrangement, and the dakshina directly with the Acharya before making travel plans.",
+      "Confirm your appointment, the date and muhurat, the exact venue or online arrangement, and the dakshina directly with the Acharya before making travel plans.",
     ],
     templeTitle: "Visiting Maa Baglamukhi Mandir too?",
     templeDesc: "Darshan is usually open 6:00 AM – 9:00 PM, with Mangla Aarti at 6:00 AM and Sandhya Aarti at 7:00 PM. See full timings, history and how to reach Nalkheda.",
@@ -40,7 +40,7 @@ export const HAWAN_PAGE = {
   hi: {
     title: "नलखेड़ा में माँ बगलामुखी हवन",
     heroAlt: "नलखेड़ा में माँ बगलामुखी हवन के दौरान पवित्र अग्नि में आहुति देते भक्त",
-    intro: "नलखेड़ा में आचार्य आशुतोष जोशी से माँ बगलामुखी हवन बुक करें: मिर्ची हवन, शत्रु नाशक हवन, कोर्ट केस और व्यापार के लिए हवन तथा बगलामुखी अनुष्ठान। परिवार के साथ नलखेड़ा आएं या वीडियो कॉल से ऑनलाइन जुड़ें।",
+    intro: "नलखेड़ा में माँ बगलामुखी (माँ पीताम्बरा) के हवन के लिए आचार्य आशुतोष जोशी से पूछताछ करें: मिर्ची हवन, शत्रु नाशक हवन, कोर्ट केस और व्यापार के लिए हवन तथा बगलामुखी अनुष्ठान। नलखेड़ा में स्वयं उपस्थित होकर हवन कराने के लिए पहले से अपॉइंटमेंट लें और यात्रा से पहले बुकिंग, सही स्थान और मिलने की जगह की पुष्टि करें। चाहें तो वीडियो कॉल से ऑनलाइन जुड़ें।",
     book: "हवन के लिए पूछताछ करें",
     ritual: [
       ["बगलामुखी हवन क्या है?", "हवन में पवित्र अग्नि में आहुति दी जाती है। आठवीं महाविद्या माँ बगलामुखी की उपासना में यजमान संकल्प लेते हैं और आचार्य बगलामुखी मंत्र का जाप करते हुए हल्दी, पीली सरसों, घी और अन्य पीली सामग्री की आहुति देते हैं।"],
@@ -52,14 +52,14 @@ export const HAWAN_PAGE = {
     practicalTitle: "हवन की तैयारी और व्यवस्था",
     practical: [
       ["कौन कराते हैं और हवन कहाँ होता है?", "आचार्य आशुतोष जोशी माँ बगलामुखी मंदिर की नगरी नलखेड़ा, जिला आगर मालवा, मध्य प्रदेश में हवन कराते हैं। यात्रा से पहले वे अनुष्ठान स्थल और मिलने की जगह की पुष्टि करते हैं। उनकी सेवा मंदिर प्रबंधन से स्वतंत्र है; मंदिर की बुकिंग अलग होती है।"],
-      ["स्वयं उपस्थित हों या ऑनलाइन जुड़ें", "परिवार के साथ नलखेड़ा आएं या ऑनलाइन जुड़ें: संकल्प आपके नाम और गोत्र से लिया जाता है और आप मुख्य आहुतियों में वीडियो कॉल से शामिल होते हैं। दूसरे शहरों और विदेश के भक्त इसी तरह बुक करते हैं।"],
+      ["स्वयं उपस्थित हों या ऑनलाइन जुड़ें", "नलखेड़ा में स्वयं उपस्थित होकर हवन कराने के लिए पहले से अपॉइंटमेंट आवश्यक है। यात्रा से पहले आचार्य से बुकिंग, सही अनुष्ठान स्थल और मिलने की जगह की पुष्टि करें। यदि आप नहीं आ सकते, तो आपके नाम और गोत्र से संकल्प लेकर आप मुख्य आहुतियों में वीडियो कॉल से जुड़ सकते हैं। दूसरे शहरों और विदेश के भक्त इसी तरह बुक करते हैं।"],
       ["क्या शामिल है और दक्षिणा कैसे तय होती है?", "दक्षिणा हवन के प्रकार और स्वरूप, जाप व आहुतियों और पंडितों की संख्या पर निर्भर करती है। आपका संकल्प सुनकर आचार्य सामग्री, शामिल व्यवस्था और दक्षिणा पुष्टि से पहले बता देते हैं। पूछताछ निःशुल्क है।"],
     ] as [string, string][],
     howTitle: "पूछताछ और पुष्टि कैसे करें",
     steps: [
       "हवन वाला पूछताछ फॉर्म खोलें। अपना नाम, मोबाइल नंबर और यदि तय हो तो पसंद की तारीख लिखें।",
       "व्हाट्सऐप में तैयार संदेश भेजें या संकल्प और भागीदारी के लिए आचार्य को फोन करें।",
-      "यात्रा तय करने से पहले तारीख व मुहूर्त, स्थान या ऑनलाइन व्यवस्था और दक्षिणा की पुष्टि सीधे आचार्य से करें।",
+      "यात्रा तय करने से पहले अपॉइंटमेंट, तारीख व मुहूर्त, स्थान या ऑनलाइन व्यवस्था और दक्षिणा की पुष्टि सीधे आचार्य से करें।",
     ],
     templeTitle: "माँ बगलामुखी मंदिर के दर्शन भी करने हैं?",
     templeDesc: "दर्शन प्रायः सुबह 6:00 से रात 9:00 बजे तक, मंगला आरती सुबह 6:00 और संध्या आरती शाम 7:00 बजे। पूरा समय, इतिहास और नलखेड़ा पहुँचने की जानकारी देखें।",
