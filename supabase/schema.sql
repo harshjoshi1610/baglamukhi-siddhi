@@ -32,7 +32,7 @@ create table if not exists public.gallery_posts (
   id uuid primary key default gen_random_uuid(),
   title text not null check (char_length(title) between 1 and 120),
   description text not null default '' check (char_length(description) <= 2000),
-  -- Bilingual public captions. Legacy title/description remain for compatibility.
+  -- English/Hindi public captions. Legacy title/description remain for compatibility.
   title_en text not null default '' check (char_length(title_en) <= 120),
   title_hi text not null default '' check (char_length(title_hi) <= 120),
   description_en text not null default '' check (char_length(description_en) <= 2000),
