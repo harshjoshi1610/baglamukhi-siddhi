@@ -7,14 +7,14 @@ A responsive Next.js website for Acharya Aashutosh Joshi's Baglamukhi Hawan and 
 1. Install the Node.js version supported by the current Vercel project settings.
 2. Open a terminal in the folder containing `package.json`.
 3. Install dependencies with `npm ci` (or `npm install` if no lockfile is present).
-4. Copy `.env.example` to `.env.local` and add the required local environment values.
+4. Copy `env.example` to `.env.local` and add the required local environment values.
 5. Run `npm run dev` and open `http://localhost:3000`.
 
 The public pages can render without Supabase configuration. Gallery, reviews, bookings, and admin data features require the relevant Supabase configuration.
 
 ## Required environment configuration
 
-Use the names and descriptions in `.env.example` as the source of truth. Add local values to `.env.local` and production values through the Vercel project dashboard.
+Use the names and descriptions in `env.example` as the source of truth. Add local values to `.env.local` and production values through the Vercel project dashboard.
 
 - Never commit `.env.local`, Supabase service-role keys, passwords, or other secrets.
 - Keep public Supabase values limited to the variables explicitly prefixed with `NEXT_PUBLIC_`.
@@ -43,7 +43,7 @@ This project is hosted on Vercel and uses Next.js server features, so deploy it 
 
 1. Open the project in the Vercel dashboard and confirm that the connected Git repository is `harshjoshi1610/baglamukhi-siddhi).
 2. In **Settings → Environments → Production → Branch Tracking**, confirm the configured Production Branch. The repository currently has `main` as its default branch and also contains `deploy-main`; do not assume which one Vercel uses until this setting is checked.
-3. Add the production environment variables from `.env.example` in **Settings → Environment Variables**. Keep Preview and Development values separate where appropriate.
+3. Add the production environment variables from `env.example` in **Settings → Environment Variables**. Keep Preview and Development values separate where appropriate.
 4. Confirm the Framework Preset is Next.js, the Root Directory points to the folder containing `package.json`, and the build command is `npm run build`.
 5. Push feature work to a non-production branch and verify the Vercel Preview Deployment before opening a pull request.
 6. Merge to the configured Production Branch only after checking the preview, then verify the production deployment and custom domain.
