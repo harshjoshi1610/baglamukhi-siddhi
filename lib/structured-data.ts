@@ -136,7 +136,7 @@ export function templeNode(lang: Lang) {
     "@type": "HinduTemple",
     "@id": siteUrl("/nalkheda-baglamukhi-mandir#temple"),
     name: lang === "hi" ? "माँ बगलामुखी मंदिर, नलखेड़ा" : "Maa Baglamukhi Mandir, Nalkheda",
-    alternateName: ["Baglamukhi Mata Mandir Nalkheda", "Nalkheda Baglamukhi Temple", "बगलामुखी माता मंदिर नलखेड़ा"],
+    alternateName: ["Maa Pitambara", "Pitambara Devi", "Baglamukhi Mata Mandir Nalkheda", "Nalkheda Baglamukhi Temple", "माँ पीताम्बरा", "पीताम्बरा देवी", "बगलामुखी माता मंदिर नलखेड़ा"],
     description: lang === "hi"
       ? "मध्य प्रदेश के आगर मालवा जिले के नलखेड़ा में लखुंदर नदी के तट पर स्थित माँ बगलामुखी का सिद्ध पीठ।"
       : "Siddh Peeth of Maa Baglamukhi on the bank of the Lakhundar river in Nalkheda, Agar Malwa district, Madhya Pradesh.",
