@@ -3,7 +3,7 @@
 // answers, in the language of the page.
 
 import { localePath, type Lang } from "./i18n";
-import { PHONE_TEL, PRACTITIONER_NAME, SOCIAL_LINKS } from "./site";
+import { GOOGLE_BUSINESS_PROFILE_URL, PHONE_TEL, PRACTITIONER_NAME, SOCIAL_LINKS } from "./site";
 import { SITE_NAME, siteUrl } from "./site-url";
 import { TEMPLE_ADDRESS, TEMPLE_GEO } from "./temple";
 
@@ -55,7 +55,7 @@ export function siteGraph(lang: Lang) {
       ],
       knowsLanguage: ["hi", "en"],
       founder: { "@id": practitionerId },
-      sameAs: SOCIAL_LINKS,
+      sameAs: [...SOCIAL_LINKS, GOOGLE_BUSINESS_PROFILE_URL],
     },
     {
       "@type": "Person",
@@ -112,7 +112,7 @@ export function service(opts: { path: string; lang: Lang; name: string; descript
     provider: { "@id": businessId },
     areaServed: [{ "@type": "City", name: "Nalkheda" }, { "@type": "Country", name: "India" }],
     availableChannel: [
-      { "@type": "ServiceChannel", name: "In person in Nalkheda", servicePhone: PHONE_TEL },
+      { "@type": "ServiceChannel", name: "In person in Nalkheda by prior arrangement", servicePhone: PHONE_TEL },
       { "@type": "ServiceChannel", name: "Online by video call", servicePhone: PHONE_TEL },
     ],
   };
