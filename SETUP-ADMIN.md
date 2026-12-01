@@ -36,7 +36,7 @@ SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
    - `gallery_posts`, `daily_darshan`, `client_reviews`: anyone can read, only the admin can write.
    - `havan_bookings` (devotees' names and phone numbers): **no public access at all**. Only the website server reads and writes it using the service role key. Adds a `status` column (new / contacted / booked / closed).
    - The `gallery` storage bucket: images open by public URL; only the admin can list, upload or delete.
-4. Check: run the two `select` lines at the bottom of the file. All four tables must show `relrowsecurity = true`, and `havan_bookings` must have no policies.
+4. Check: run the two `select` lines at the bottom of the file. All five application tables must show `relrowsecurity = true`; `havan_bookings` must have no policies.
 
 ## D. Test end-to-end
 
