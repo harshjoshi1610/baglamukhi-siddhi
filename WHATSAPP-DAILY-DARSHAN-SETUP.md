@@ -7,7 +7,7 @@ This project includes a secured inbound WhatsApp Cloud API webhook at `/api/what
 1. Create/configure a Meta app with WhatsApp Business Cloud API and connect a business phone number.
 2. In the Meta webhook settings, subscribe to the `messages` webhook field and set the callback URL to `https://YOUR_DEPLOYED_DOMAIN/api/whatsapp/webhook`.
 3. Create a long random `WHATSAPP_VERIFY_TOKEN` and use the same value in the Meta webhook verification screen and the server environment.
-4. Add the Meta App Secret, Cloud API access token, and Phone Number ID to server environment variables using `.env.example` as the key list. Keep all of these private; never add them to `NEXT_PUBLIC_*` variables or commit them to Git.
+4. Add the Meta App Secret, Cloud API access token, and Phone Number ID to server environment variables using the optional WhatsApp entries in `env.example`. Keep all of these private; never add them to `NEXT_PUBLIC_*` variables or commit them to Git.
 5. Add `SUPABASE_SERVICE_ROLE_KEY` from Supabase Project Settings > API keys to the hosting provider's server environment. This key bypasses RLS and must remain server-side only.
 6. Set `WHATSAPP_ALLOWED_SENDER` to Pandit Ji's WhatsApp number in international digits only (India example format: `91` followed by the 10-digit number). Messages from any other sender are ignored.
 7. Deploy the website over HTTPS, configure the webhook, and send a test image from the allowlisted number. Confirm it appears on the homepage and that the existing cleanup schedule removes it after expiry.
