@@ -112,7 +112,7 @@ export function service(opts: { path: string; lang: Lang; name: string; descript
     provider: { "@id": businessId },
     areaServed: [{ "@type": "City", name: "Nalkheda" }, { "@type": "Country", name: "India" }],
     availableChannel: [
-      { "@type": "ServiceChannel", name: "In person in Nalkheda by prior arrangement", servicePhone: PHONE_TEL },
+      { "@type": "ServiceChannel", name: "In person in Nalkheda by appointment", servicePhone: PHONE_TEL },
       { "@type": "ServiceChannel", name: "Online by video call", servicePhone: PHONE_TEL },
     ],
   };
