@@ -46,11 +46,6 @@ export default function ContactContent({ pujas }: { pujas: Puja[] }) {
           <Suspense fallback={<BookingForm pujas={pujas} />}>
             <BookingFormFromUrl pujas={pujas} />
           </Suspense>
-          <p className="mt-5 text-center text-sm text-ink-soft">
-            <Link href="/privacy-policy" className="font-semibold text-kumkum underline underline-offset-4 hover:text-kumkum-deep">
-              {t.privacyPolicyLink}
-            </Link>
-          </p>
         </section>
 
         <div className="mt-10 flex gap-3 rounded-2xl bg-haldi-soft p-6 text-lg">
