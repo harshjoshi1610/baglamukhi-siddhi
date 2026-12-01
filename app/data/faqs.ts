@@ -12,7 +12,7 @@ export const HOME_FAQ: Record<Lang, { title: string; subtitle: string; items: Fa
     items: [
       {
         q: "What is Maa Baglamukhi Hawan performed for?",
-        a: "It is a fire offering to Maa Baglamukhi, the eighth Mahavidya. Devotees perform it as a prayer for protection from opposition and negativity, during court cases and disputes, for obstacles in work or business, or simply out of devotion.",
+        a: "It is a fire offering to Maa Baglamukhi, also revered as Maa Pitambara, the eighth Mahavidya. Devotees perform it as a prayer for protection from opposition and negativity, during court cases and disputes, for obstacles in work or business, or simply out of devotion.",
       },
       {
         q: "Who performs Baglamukhi Hawan in Nalkheda?",
@@ -50,7 +50,7 @@ export const HOME_FAQ: Record<Lang, { title: string; subtitle: string; items: Fa
     items: [
       {
         q: "माँ बगलामुखी हवन किस प्रयोजन के लिए किया जाता है?",
-        a: "यह आठवीं महाविद्या माँ बगलामुखी को अग्नि में आहुति देने का अनुष्ठान है। भक्त इसे विरोध और नकारात्मकता से रक्षा, कोर्ट केस और विवाद, काम या व्यापार की बाधाओं के समय, या केवल भक्ति भाव से करते हैं।",
+        a: "यह आठवीं महाविद्या माँ बगलामुखी, जिन्हें माँ पीताम्बरा के नाम से भी जाना जाता है, को अग्नि में आहुति देने का अनुष्ठान है। भक्त इसे विरोध और नकारात्मकता से रक्षा, कोर्ट केस और विवाद, काम या व्यापार की बाधाओं के समय, या केवल भक्ति भाव से करते हैं।",
       },
       {
         q: "नलखेड़ा में बगलामुखी हवन कौन कराते हैं?",

@@ -28,6 +28,10 @@ type GalleryPost = {
   id: string;
   title: string;
   description: string;
+  title_en?: string | null;
+  title_hi?: string | null;
+  description_en?: string | null;
+  description_hi?: string | null;
   image_url: string;
   storage_path: string;
   created_at: string;
@@ -62,11 +66,31 @@ function safeFileName(name: string): string {
 
 
 async function fetchPosts() {
-  const { data, error } = await createClient()
+  const supabase = createClient();
+  const bilingual = await supabase
+    .from("gallery_posts")
+    .select("id,title,description,title_en,title_hi,description_en,description_hi,image_url,storage_path,created_at")
+    .order("created_at", { ascending: false });
+
+  if (!bilingual.error) {
+    return { posts: (bilingual.data ?? []) as GalleryPost[], error: "" };
+  }
+
+  // Backward-compatible read while the additive bilingual migration is pending.
+  const legacy = await supabase
     .from("gallery_posts")
     .select("id,title,description,image_url,storage_path,created_at")
     .order("created_at", { ascending: false });
-  return { posts: (data ?? []) as GalleryPost[], error: error ? `Posts load nahi hue: ${error.message}` : "" };
+  if (legacy.error) return { posts: [] as GalleryPost[], error: `Posts load nahi hue: ${legacy.error.message}` };
+
+  const posts = (legacy.data ?? []).map((post) => ({
+    ...post,
+    title_en: "",
+    title_hi: post.title,
+    description_en: "",
+    description_hi: post.description,
+  })) as GalleryPost[];
+  return { posts, error: "" };
 }
 
 async function fetchDarshan() {
@@ -104,8 +128,16 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
   const [inquiriesError, setInquiriesError] = useState("");
 
   const [posts, setPosts] = useState<GalleryPost[]>([]);
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+  const [titleEn, setTitleEn] = useState("");
+  const [titleHi, setTitleHi] = useState("");
+  const [descriptionEn, setDescriptionEn] = useState("");
+  const [descriptionHi, setDescriptionHi] = useState("");
+  const [editingPostId, setEditingPostId] = useState<string | null>(null);
+  const [editTitleEn, setEditTitleEn] = useState("");
+  const [editTitleHi, setEditTitleHi] = useState("");
+  const [editDescriptionEn, setEditDescriptionEn] = useState("");
+  const [editDescriptionHi, setEditDescriptionHi] = useState("");
+  const [savingCaptions, setSavingCaptions] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(true);
   const [publishing, setPublishing] = useState(false);
@@ -206,8 +238,9 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
     setError("");
 
     if (!file) { setError("Pehle image select karein."); return; }
-    if (!title.trim()) { setError("Photo ka title likhein."); return; }
-    if (title.trim().length > 120 || description.trim().length > 2000) {
+    if (!titleEn.trim() || !titleHi.trim()) { setError("English aur Hindi dono photo titles zaroori hain."); return; }
+    if (titleEn.trim().length > 120 || titleHi.trim().length > 120
+      || descriptionEn.trim().length > 2000 || descriptionHi.trim().length > 2000) {
       setError("Title max 120 aur description max 2000 characters ka ho sakta hai.");
       return;
     }
@@ -227,20 +260,27 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
 
       const { data: publicUrlData } = supabase.storage.from("gallery").getPublicUrl(storagePath);
       const { error: insertError } = await supabase.from("gallery_posts").insert({
-        title: title.trim(),
-        description: description.trim(),
+        // Keep legacy fields in Hindi so older readers remain compatible.
+        title: titleHi.trim(),
+        description: descriptionHi.trim(),
+        title_en: titleEn.trim(),
+        title_hi: titleHi.trim(),
+        description_en: descriptionEn.trim(),
+        description_hi: descriptionHi.trim(),
         image_url: publicUrlData.publicUrl,
         storage_path: storagePath,
       });
       if (insertError) {
         // Avoid an orphaned image if the database insert is rejected.
         await supabase.storage.from("gallery").remove([storagePath]);
-        setError(`Post save nahi hua: ${insertError.message}. Database RLS policy check karein.`);
+        setError(`Post save nahi hua: ${insertError.message}. Bilingual Gallery SQL migration apply hui hai, ye check karein.`);
         return;
       }
 
-      setTitle("");
-      setDescription("");
+      setTitleEn("");
+      setTitleHi("");
+      setDescriptionEn("");
+      setDescriptionHi("");
       setFile(null);
       const fileInput = document.getElementById("gallery-image") as HTMLInputElement | null;
       if (fileInput) fileInput.value = "";
@@ -250,6 +290,59 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
       setError("Kuch galat ho gaya. Internet connection check karke dobara koshish karein.");
     } finally {
       setPublishing(false);
+    }
+  }
+
+  function beginEditCaptions(post: GalleryPost) {
+    setEditingPostId(post.id);
+    setEditTitleEn(post.title_en ?? "");
+    setEditTitleHi(post.title_hi || post.title);
+    setEditDescriptionEn(post.description_en ?? "");
+    setEditDescriptionHi(post.description_hi || post.description);
+    setError("");
+    setMessage("");
+  }
+
+  async function saveCaptions(post: GalleryPost) {
+    setError("");
+    setMessage("");
+    if (!editTitleEn.trim() || !editTitleHi.trim()) {
+      setError("English aur Hindi dono photo titles zaroori hain.");
+      return;
+    }
+    if (editTitleEn.trim().length > 120 || editTitleHi.trim().length > 120
+      || editDescriptionEn.trim().length > 2000 || editDescriptionHi.trim().length > 2000) {
+      setError("Title max 120 aur description max 2000 characters ka ho sakta hai.");
+      return;
+    }
+
+    setSavingCaptions(true);
+    try {
+      if (!(await verifyAdmin())) return;
+      const { error: updateError } = await createClient()
+        .from("gallery_posts")
+        .update({
+          title: editTitleHi.trim(),
+          description: editDescriptionHi.trim(),
+          title_en: editTitleEn.trim(),
+          title_hi: editTitleHi.trim(),
+          description_en: editDescriptionEn.trim(),
+          description_hi: editDescriptionHi.trim(),
+        })
+        .eq("id", post.id);
+
+      if (updateError) {
+        setError(`Captions save nahi hue: ${updateError.message}. Pehle bilingual gallery SQL migration apply karein.`);
+        return;
+      }
+
+      setEditingPostId(null);
+      setMessage("English aur Hindi captions successfully update ho gaye.");
+      await reloadPosts();
+    } catch {
+      setError("Captions save nahi hue. Internet connection check karke dobara koshish karein.");
+    } finally {
+      setSavingCaptions(false);
     }
   }
 
@@ -414,13 +507,23 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
               <h2 className="text-xl font-bold text-[var(--color-maroon)]">Publish a gallery photo</h2>
               <p className="mt-1 mb-5 text-sm text-gray-600">Publish karte hi photo public website par dikhne lagegi. JPG, PNG ya WebP; maximum 5 MB.</p>
               <form onSubmit={handlePublish} className="space-y-4">
-                <label className="block text-sm font-semibold">Photo title *
-                  <input required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-[var(--color-gold)]" placeholder="Example: Maa Baglamukhi Hawan" />
-                </label>
-                <label className="block text-sm font-semibold">Description
-                  <textarea maxLength={2000} rows={4} value={description} onChange={(e) => setDescription(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-[var(--color-gold)]" placeholder="Is puja ya event ke baare mein likhein..." />
-                  <span className="mt-1 block text-right text-xs font-normal text-gray-500">{description.length}/2000</span>
-                </label>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block text-sm font-semibold">Photo title – English *
+                    <input required maxLength={120} value={titleEn} onChange={(e) => setTitleEn(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-[var(--color-gold)]" placeholder="Example: Maa Baglamukhi Hawan" />
+                  </label>
+                  <label className="block text-sm font-semibold">Photo title – Hindi *
+                    <input required maxLength={120} value={titleHi} onChange={(e) => setTitleHi(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-[var(--color-gold)]" placeholder="उदाहरण: माँ बगलामुखी हवन" />
+                  </label>
+                  <label className="block text-sm font-semibold">Description – English
+                    <textarea maxLength={2000} rows={4} value={descriptionEn} onChange={(e) => setDescriptionEn(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-[var(--color-gold)]" placeholder="Describe the puja or event in English..." />
+                    <span className="mt-1 block text-right text-xs font-normal text-gray-500">{descriptionEn.length}/2000</span>
+                  </label>
+                  <label className="block text-sm font-semibold">Description – Hindi
+                    <textarea maxLength={2000} rows={4} value={descriptionHi} onChange={(e) => setDescriptionHi(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-[var(--color-gold)]" placeholder="इस पूजा या कार्यक्रम के बारे में लिखें..." />
+                    <span className="mt-1 block text-right text-xs font-normal text-gray-500">{descriptionHi.length}/2000</span>
+                  </label>
+                </div>
+                <p className="text-xs text-gray-500">English aur Hindi dono titles zaroori hain. Existing photo captions migration ke baad Hindi fields mein preserve rahenge.</p>
                 <label className="block text-sm font-semibold">Photo *
                   <input id="gallery-image" required type="file" accept="image/jpeg,image/png,image/webp" onChange={onFileChange} className="mt-1 block w-full rounded-lg border border-gray-300 p-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-[var(--color-cream)] file:px-3 file:py-2" />
                 </label>
@@ -444,11 +547,39 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {posts.map((post) => (
                     <article key={post.id} className="overflow-hidden rounded-xl border border-[var(--color-gold)]/30 bg-white shadow-sm">
-                      <img src={post.image_url} alt={post.title} className="h-52 w-full object-cover" />
+                      <div className="flex min-h-52 items-center justify-center bg-[#241b18] p-3">
+                        <img src={post.image_url} alt={post.title_hi || post.title} className="max-h-72 w-auto max-w-full object-contain" />
+                      </div>
                       <div className="p-4">
-                        <h3 className="font-bold text-[var(--color-maroon)]">{post.title}</h3>
-                        <p className="mt-2 line-clamp-3 whitespace-pre-wrap text-sm text-gray-600">{post.description || "No description"}</p>
+                        <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">English</p>
+                        <h3 className="font-bold text-[var(--color-maroon)]">{post.title_en || "English title pending"}</h3>
+                        <p className="mt-1 line-clamp-2 whitespace-pre-wrap text-sm text-gray-600">{post.description_en || "English description pending"}</p>
+                        <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-gray-500">हिंदी</p>
+                        <h3 className="font-bold text-[var(--color-maroon)]">{post.title_hi || post.title}</h3>
+                        <p className="mt-1 line-clamp-2 whitespace-pre-wrap text-sm text-gray-600">{post.description_hi || post.description || "विवरण उपलब्ध नहीं है"}</p>
                         <p className="mt-3 text-xs text-gray-400">{new Date(post.created_at).toLocaleDateString("en-IN")}</p>
+                        {editingPostId === post.id ? (
+                          <div className="mt-4 space-y-3 rounded-lg border border-[var(--color-gold)]/40 bg-[var(--color-cream)] p-3">
+                            <label className="block text-sm font-semibold">Title – English
+                              <input maxLength={120} value={editTitleEn} onChange={(e) => setEditTitleEn(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" />
+                            </label>
+                            <label className="block text-sm font-semibold">Title – Hindi
+                              <input maxLength={120} value={editTitleHi} onChange={(e) => setEditTitleHi(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" />
+                            </label>
+                            <label className="block text-sm font-semibold">Description – English
+                              <textarea rows={3} maxLength={2000} value={editDescriptionEn} onChange={(e) => setEditDescriptionEn(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" />
+                            </label>
+                            <label className="block text-sm font-semibold">Description – Hindi
+                              <textarea rows={3} maxLength={2000} value={editDescriptionHi} onChange={(e) => setEditDescriptionHi(e.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" />
+                            </label>
+                            <div className="flex flex-wrap gap-2">
+                              <button type="button" disabled={savingCaptions} onClick={() => void saveCaptions(post)} className="rounded-md bg-[var(--color-maroon)] px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">{savingCaptions ? "Saving..." : "Save captions"}</button>
+                              <button type="button" onClick={() => setEditingPostId(null)} className="rounded-md border border-gray-300 px-3 py-2 text-sm font-semibold">Cancel</button>
+                            </div>
+                          </div>
+                        ) : (
+                          <button type="button" onClick={() => beginEditCaptions(post)} className="mt-3 rounded-md border border-[var(--color-maroon)] px-3 py-1.5 text-sm font-semibold text-[var(--color-maroon)]">Edit English / Hindi captions</button>
+                        )}
                         <button type="button" onClick={() => void handleDelete(post)} className="mt-3 rounded-md border border-red-200 px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50">Delete post</button>
                       </div>
                     </article>

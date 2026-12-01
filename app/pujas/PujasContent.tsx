@@ -73,7 +73,7 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
                 <h3 className="text-2xl sm:text-3xl">{puja[lang].name}</h3>
                 <p className="mt-3 flex-1 text-lg leading-relaxed text-ink-soft">{puja[lang].desc}</p>
                 <Link href={bookHref(puja.id)} className="mt-6 inline-flex min-h-13 items-center justify-center rounded-full bg-kumkum px-6 text-lg font-bold text-page hover:bg-kumkum-deep">
-                  {t.bookThisPuja}
+                  {puja.id === "jyotish" ? t.bookAppointment : t.bookThisPuja}
                 </Link>
               </div>
             </article>

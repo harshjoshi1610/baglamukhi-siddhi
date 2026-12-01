@@ -114,7 +114,7 @@ export default function HomeContent({ hero }: { hero: ReactNode }) {
             <h3 className="mt-4 text-3xl">{t.service2Title}</h3>
             <p className="mt-3 flex-1 text-lg text-ink-soft">{t.service2Desc}</p>
             <Link href="/contact?puja=jyotish" className="mt-6 inline-flex min-h-13 items-center justify-center self-start rounded-full bg-kumkum px-7 text-lg font-bold text-page hover:bg-kumkum-deep">
-              {t.bookThisPuja}
+              {t.bookAppointment}
             </Link>
           </article>
         </div>

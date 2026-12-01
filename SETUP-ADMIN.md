@@ -4,17 +4,20 @@ This setup needs access to your own Supabase project and hosting account. Never 
 
 ## A. Environment variables
 
-Set these in `.env.local` (local) and in your hosting settings (Vercel → Project → Settings → Environment Variables):
+Use the repository's single `env.example` file as the variable-name reference. For local development, copy it to `.env.local` and fill in the values you obtained from Supabase. In Vercel, add the required values under Project → Settings → Environment Variables. The WhatsApp Cloud API values are optional unless the inbound Daily Darshan webhook is being enabled.
+
+Required for the main site, admin dashboard and booking enquiries:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
 PANDIT_ADMIN_EMAIL=your-admin-email@example.com
-SUPABASE_SERVICE_ROLE_KEY=your-service-role -key
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
 ```
 
 - `PANDIT_ADMIN_EMAIL` and `SUPABASE_SERVICE_ROLE_KEY` are **server-only**. Never put them in a `NEXT_PUBLIC_` variable.
-- `NEXT_PUBLIC_PANDIT_ADMIN_EMAIL` is **no longer used**. Delete it from your hosting settings so the admin email is not published in the website code.
+- `NEXT_PUBLIC_PANDIT_ADMIN_EMAIL` is **not used**. Do not add it to local or hosting settings.
+- The optional WhatsApp webhook variables are listed in `env.example` and must remain server-side.
 - After changing variables on Vercel, redeploy.
 
 ## B. Create the single admin
@@ -33,7 +36,7 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role -key
    - `gallery_posts`, `daily_darshan`, `client_reviews`: anyone can read, only the admin can write.
    - `havan_bookings` (devotees' names and phone numbers): **no public access at all**. Only the website server reads and writes it using the service role key. Adds a `status` column (new / contacted / booked / closed).
    - The `gallery` storage bucket: images open by public URL; only the admin can list, upload or delete.
-4. Check: run the two `select` lines at the bottom of the file. All four tables must show `relrowsecurity = true`, and `havan_bookings` must have no policies.
+4. Check: run the two `select` lines at the bottom of the file. All five application tables must show `relrowsecurity = true`; `havan_bookings` must have no policies.
 
 ## D. Test end-to-end
 
@@ -59,4 +62,4 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role -key
 
 ## F. Deployment
 
-Vercel or any host that supports the Next.js Node.js runtime and server routes (static-only hosting is not enough). Configure the environment variables from section A, deploy, then repeat section D on the live site.
+Vercel or any host that supports the Next.js Node.js runtime and server routes (static-only hosting is not enough). Configure the environment variables from `env.example`, deploy, then repeat section D on the live site.
