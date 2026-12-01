@@ -273,7 +273,7 @@ const hi: Translation = {
   formNamePlaceholder: "उदाहरण: रमेश शर्मा",
   formPhone: "फोन / WhatsApp नंबर",
   formPhonePlaceholder: "+91 98765 43210 या +1 202 555 0123",
-  formPhoneHint: "भारत में 10 अंकों का मोबाइल नंबर लिखें। दूसरे देशों के लिए + और देश कोड लगाएँ।
+  formPhoneHint: "भारत में 10 अंकों का मोबाइल नंबर लिखें। दूसरे देशों के लिए + और देश कोड लगाएँ।",
   formPuja: "आप कौन सी पूजा करवाना चाहते हैं?",
   formPujaPlaceholder: "पूजा चुनने के लिए यहाँ दबाएँ",
   formPujaGroupMain: "मुख्य पूजाएं",
