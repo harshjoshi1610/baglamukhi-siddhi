@@ -44,12 +44,12 @@ export const PAGE_SEO: Record<string, Record<Lang, SeoText>> = {
   "/baglamukhi-hawan": {
     en: {
       title: "Maa Baglamukhi Hawan in Nalkheda | Book Your Hawan",
-      description: "Baglamukhi Hawan in Nalkheda: Mirchi Hawan, Shatru Nashak Hawan, Anushthan and online hawan. Process, samagri, participation and booking with Acharya Aashutosh Joshi.",
+      description: "Maa Baglamukhi (Maa Pitambara) Hawan in Nalkheda: Mirchi Hawan, Shatru Nashak Hawan, Anushthan and online participation. Learn the process and enquire about an in-person appointment with Acharya Aashutosh Joshi.",
       keywords: [...CORE_KEYWORDS_EN, "Baglamukhi Mirchi Hawan", "Baglamukhi Anushthan", "online Baglamukhi Hawan"],
     },
     hi: {
       title: "नलखेड़ा में माँ बगलामुखी हवन | हवन बुक करें",
-      description: "नलखेड़ा में बगलामुखी हवन: मिर्ची हवन, शत्रु नाशक हवन, अनुष्ठान और ऑनलाइन हवन। विधि, सामग्री, भागीदारी और आचार्य आशुतोष जोशी से बुकिंग।",
+      description: "नलखेड़ा में माँ बगलामुखी (माँ पीताम्बरा) का मिर्ची हवन, शत्रु नाशक हवन, अनुष्ठान और ऑनलाइन भागीदारी। विधि जानें और आचार्य आशुतोष जोशी से स्वयं उपस्थित होकर हवन के लिए अपॉइंटमेंट पूछें।",
       keywords: [...CORE_KEYWORDS_HI, "बगलामुखी मिर्ची हवन", "बगलामुखी अनुष्ठान"],
     },
   },
