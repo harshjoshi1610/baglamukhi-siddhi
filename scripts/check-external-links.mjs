@@ -59,7 +59,7 @@ const files = roots.flatMap(collectFiles);
 for (const file of files) {
   const source = readFileSync(file, "utf8");
   for (const match of source.matchAll(urlPattern)) {
-    const rawHost = match[1].split(/[/:?#]/, 1)[0].replace(/^\*\./, "").toLowerCase();
+    const rawHost = match[1].split(/[/:?#{$]/, 1)[0].replace(/^\*\./, "").toLowerCase();
     const host = rawHost.replace(/\.$/, "");
     const approved = allowedHosts.some((domain) => host === domain || host.endsWith(`.${domain}`));
 
