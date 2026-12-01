@@ -12,6 +12,7 @@ export const BLOG_PATH = "/blog";
 /** The practice's own social profiles (shown in the footer and in structured data). */
 export const INSTAGRAM_URL = "https://www.instagram.com/baglarchn";
 export const FACEBOOK_URL = "https://www.facebook.com/share/19Gvq3CiVv/?mibextid=wwXIfr";
+export const GOOGLE_BUSINESS_PROFILE_URL = "https://www.google.com/maps?cid=10472423648562541700";
 export const SOCIAL_LINKS = [INSTAGRAM_URL, FACEBOOK_URL];
 
 /**
