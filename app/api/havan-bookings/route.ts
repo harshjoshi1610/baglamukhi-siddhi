@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminUser, serviceRest } from "../../../lib/supabase/admin";
-import { normalizeIndianMobile } from "../../../lib/phone";
+import { normalizePhoneNumber } from "../../../lib/phone";
 import { findMode, findPuja, OTHER_PUJA_ID } from "../../../lib/pujas";
 import { loadPujas } from "../../../lib/pujas-server";
 import { isIsoDate, MAX_BOOKING_DAYS_AHEAD, todayInIndia } from "../../../lib/dates";
@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
     }
 
     const name = clean(body.name);
-    const phone = normalizeIndianMobile(clean(body.phone));
+    const phone = normalizePhoneNumber(clean(body.phone));
     const puja = findPuja(clean(body.pujaId), await loadPujas());
     const otherPuja = clean(body.otherPuja);
     const description = clean(body.description, true);

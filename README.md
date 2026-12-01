@@ -35,7 +35,7 @@ Use the names and descriptions in `env.example` as the source of truth. Add loca
 
 ## Booking and enquiries
 
-The booking form saves an enquiry for Pandit Ji's dashboard and opens WhatsApp with a prepared message. The devotee reviews and sends the message in WhatsApp. This is a WhatsApp chat link, not an automated WhatsApp Business API message.
+The booking form saves an enquiry for Pandit Ji's dashboard and opens WhatsApp with a prepared message. The devotee reviews and sends the message in WhatsApp. This is a WhatsApp chat link, not an automated WhatsApp Business API message. Indian mobile numbers can be entered in the existing 10-digit format (with optional +91/91/leading 0); international numbers must include `+` and their country calling code, with any domestic trunk prefix (such as a leading `0`) omitted after the country code. For example, enter `+61 412 345 678`, not `+61 (0) 412 345 678`. The form and server normalise accepted numbers to an E.164-style value before saving. Format validation does not confirm that a number is assigned or reachable.
 
 ## Vercel deployment
 
