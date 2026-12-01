@@ -1,7 +1,9 @@
 import { metaFor } from "../../../lib/seo-pages";
-import Page from "../../pujas/page";
+import PujasPageView from "../../pujas/PujasPageView";
 
 export const dynamic = "force-dynamic";
 export const metadata = metaFor("/pujas", "hi");
 
-export default Page;
+export default function HindiPujasPage() {
+  return <PujasPageView lang="hi" />;
+}
