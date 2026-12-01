@@ -52,7 +52,7 @@ const nextConfig: NextConfig = {
   images: {
     // Prefer AVIF for smaller transfers, with WebP for compatible fallback.
     formats: ["image/avif", "image/webp"],
-    qualities: [65, 75],
+    qualities: [55, 65, 75],
     remotePatterns: [publicGalleryPattern()].filter((pattern) => pattern !== undefined),
   },
   async headers() {
