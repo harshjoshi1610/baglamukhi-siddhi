@@ -41,7 +41,7 @@ The booking form saves an enquiry for Pandit Ji's dashboard and opens WhatsApp w
 
 This project is hosted on Vercel and uses Next.js server features, so deploy it as a Next.js project rather than as a static export.
 
-1. Open the project in the Vercel dashboard and confirm that the connected Git repository is `harshjoshi1610/baglamukhi-siddhi).
+1. Open the project in the Vercel dashboard and confirm that the connected Git repository is `harshjoshi1610/baglamukhi-siddhi`.
 2. In **Settings → Environments → Production → Branch Tracking**, confirm the configured Production Branch. The repository currently has `main` as its default branch and also contains `deploy-main`; do not assume which one Vercel uses until this setting is checked.
 3. Add the production environment variables from `env.example` in **Settings → Environment Variables**. Keep Preview and Development values separate where appropriate.
 4. Confirm the Framework Preset is Next.js, the Root Directory points to the folder containing `package.json`, and the build command is `npm run build`.
