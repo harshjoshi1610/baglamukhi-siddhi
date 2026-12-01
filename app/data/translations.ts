@@ -22,7 +22,7 @@ const en = {
   heroInvocation: "॥ जय माँ बगलामुखी ॥",
   heroTitle: "Maa Baglamukhi Hawan & Puja in Nalkheda",
   heroDesc:
-    "Book Maa Baglamukhi Hawan, Mirchi Hawan, Anushthan, Puja or Jyotish consultation with Acharya Aashutosh Joshi in Nalkheda, home of Baglamukhi Mata Mandir. Attend in person or join online.",
+    "Maa Baglamukhi, also revered as Maa Pitambara, is worshipped at the Nalkheda temple. Book Hawan, Mirchi Hawan, Anushthan, Puja or Jyotish consultation with Acharya Aashutosh Joshi. Attend in person or join online.",
   hawanDetails: "Explore Baglamukhi Hawan",
   heroCall: "Call Pandit Ji",
   heroImageAlt: "Maa Baglamukhi shrine adorned in yellow",
@@ -46,7 +46,7 @@ const en = {
     "A devotional fire offering to Maa Baglamukhi. Discuss your sankalp, attendance and practical arrangements with the Acharya.",
   service2Title: "Jyotish Consultation",
   service2Desc:
-    "Personalized astrology guidance to understand your challenges and choose the right remedy.",
+    "Personalized astrology guidance to discuss your questions, understand challenges and explore suitable guidance.",
   seeAllPujas: "See all pujas",
 
   ctaTitle: "Not sure which puja you need?",
@@ -64,7 +64,7 @@ const en = {
   aboutTitle: "Meet Acharya Aashutosh Joshi in Nalkheda",
   aboutHistoryTitle: "Temple history",
   aboutHistoryDesc:
-    "Maa Baglamukhi Temple is located in Nalkheda, Agar-Malwa district, Madhya Pradesh, on the banks of the Lakhundar River, about 98 km from Ujjain. According to temple tradition, the temple is associated with the Pandava era and is described as more than 500 years old. The central shrine is dedicated to Maa Baglamukhi, with Maa Mahalakshmi and Maa Saraswati also worshipped in the temple.",
+    "Maa Baglamukhi, also revered by devotees as Maa Pitambara, is worshipped at the temple in Nalkheda, Agar-Malwa district, Madhya Pradesh, on the banks of the Lakhundar River, about 98 km from Ujjain. According to temple tradition, the temple is associated with the Pandava era and is described as more than 500 years old. The central shrine is dedicated to Maa Baglamukhi, with Maa Mahalakshmi and Maa Saraswati also worshipped in the temple.",
   aboutAcharyaTitle: "About Acharya Aashutosh Joshi",
   acharyaImageAlt: "Acharya Aashutosh Joshi, seated on the right in a white kurta and dhoti",
   aboutAcharyaDesc:
@@ -81,6 +81,7 @@ const en = {
   pujasPurposeTitle: "Puja for a specific wish",
   pujasPurposeDesc: "Tell Pandit Ji your wish. He will suggest the right ritual for it.",
   bookThisPuja: "Book this puja",
+  bookAppointment: "Book appointment",
   bookShort: "Book",
   notSureTitle: "Not sure which puja is right for you?",
   notSureDesc: "Speak directly with Pandit Aashutosh Joshi for personal guidance.",
@@ -197,7 +198,7 @@ const hi: Translation = {
   heroInvocation: "॥ जय माँ बगलामुखी ॥",
   heroTitle: "नलखेड़ा में माँ बगलामुखी हवन एवं पूजा",
   heroDesc:
-    "माँ बगलामुखी मंदिर की नगरी नलखेड़ा में आचार्य आशुतोष जोशी से माँ बगलामुखी हवन, मिर्ची हवन, अनुष्ठान, पूजा या ज्योतिष परामर्श बुक करें। स्वयं आएं या ऑनलाइन जुड़ें।",
+    "नलखेड़ा में माँ बगलामुखी, जिन्हें भक्त माँ पीताम्बरा के नाम से भी पूजते हैं, के दर्शन और अनुष्ठान करें। आचार्य आशुतोष जोशी से हवन, मिर्ची हवन, पूजा, अनुष्ठान या ज्योतिष परामर्श के लिए संपर्क करें। स्वयं आएं या ऑनलाइन जुड़ें।",
   hawanDetails: "बगलामुखी हवन के बारे में जानें",
   heroCall: "पंडित जी को कॉल करें",
   heroImageAlt: "पीले वस्त्रों में सुसज्जित माँ बगलामुखी का स्वरूप",
@@ -238,7 +239,7 @@ const hi: Translation = {
   aboutTitle: "नलखेड़ा में आचार्य आशुतोष जोशी से परिचय",
   aboutHistoryTitle: "मंदिर का इतिहास",
   aboutHistoryDesc:
-    "माँ बगलामुखी मंदिर मध्य प्रदेश के आगर-मालवा जिले के नलखेड़ा में लखुंदर नदी के तट पर स्थित है और उज्जैन से लगभग 98 किलोमीटर दूर है। मंदिर की परंपरा के अनुसार, मंदिर का संबंध पांडव काल से बताया गया है और इसे 500 वर्ष से अधिक पुराना वर्णित किया गया है। मंदिर में मध्य में माँ बगलामुखी तथा उनके साथ माँ महालक्ष्मी और माँ सरस्वती की पूजा की जाती है।",
+    "माँ बगलामुखी, जिन्हें भक्त माँ पीताम्बरा के नाम से भी पूजते हैं, का मंदिर मध्य प्रदेश के आगर-मालवा जिले के नलखेड़ा में लखुंदर नदी के तट पर स्थित है और उज्जैन से लगभग 98 किलोमीटर दूर है। मंदिर की परंपरा के अनुसार, मंदिर का संबंध पांडव काल से बताया गया है और इसे 500 वर्ष से अधिक पुराना वर्णित किया गया है। मंदिर में मध्य में माँ बगलामुखी तथा उनके साथ माँ महालक्ष्मी और माँ सरस्वती की पूजा की जाती है।",
   aboutAcharyaTitle: "आचार्य आशुतोष जोशी के बारे में",
   acharyaImageAlt: "आचार्य आशुतोष जोशी, दाईं ओर सफेद कुर्ता-धोती में बैठे हुए",
   aboutAcharyaDesc:
@@ -255,6 +256,7 @@ const hi: Translation = {
   pujasPurposeTitle: "विशेष मनोकामना हेतु पूजा",
   pujasPurposeDesc: "पंडित जी को अपनी मनोकामना बताएं। वे उसके लिए सही अनुष्ठान बताएंगे।",
   bookThisPuja: "यह पूजा बुक करें",
+  bookAppointment: "अपॉइंटमेंट बुक करें",
   bookShort: "बुक करें",
   notSureTitle: "समझ नहीं आ रहा कौन सी पूजा सही है?",
   notSureDesc: "व्यक्तिगत मार्गदर्शन हेतु सीधे पंडित आशुतोष जोशी से बात करें।",
