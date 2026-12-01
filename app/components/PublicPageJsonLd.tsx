@@ -1,7 +1,6 @@
 import JsonLd from "./JsonLd";
-import { localePath, type Lang } from "../../lib/i18n";
+import type { Lang } from "../../lib/i18n";
 import { PAGE_SEO } from "../../lib/seo-pages";
-import { siteUrl } from "../../lib/site-url";
 import { breadcrumb, graph, siteGraph, webPage } from "../../lib/structured-data";
 import { translations } from "../data/translations";
 
@@ -48,7 +47,6 @@ export default function PublicPageJsonLd({
 }) {
   const seo = PAGE_SEO[path][lang];
   const language = lang === "hi" ? "hi-IN" : "en-IN";
-  const pageUrl = siteUrl(localePath(path, lang));
   const page = webPage({
     path,
     lang,
