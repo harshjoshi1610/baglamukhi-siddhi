@@ -97,8 +97,11 @@ export default function GalleryContent({ posts, error, loading = false }: {
           <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
             {posts.map((post) => {
               const title = (lang === "hi" ? post.title_hi : post.title_en)?.trim() || post.title_hi?.trim() || post.title;
-              const description = (lang === "hi" ? post.description_hi : post.description_en)?.trim()
-                || (lang === "hi" ? post.description : post.description_hi || post.description);
+              // Keep each locale's description in its own language. Hindi may
+              // fall back to the legacy Hindi caption; English never shows Hindi.
+              const description = lang === "hi"
+                ? post.description_hi?.trim() || post.description?.trim()
+                : post.description_en?.trim();
               return (
                 <figure key={post.id} className="mb-7 break-inside-avoid overflow-hidden rounded-2xl border border-haldi-deep/35 bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg">
                   <GalleryPhoto post={post} alt={title || t.galleryTitle} viewLabel={t.galleryViewFull} />
