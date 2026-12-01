@@ -3,6 +3,5 @@ node_modules/
 out/
 .env
 .env.*
-!.env.example
-*.logtsconfig.tsbuildinfo
+*.log
 tsconfig.tsbuildinfo
