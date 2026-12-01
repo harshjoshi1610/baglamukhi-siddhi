@@ -50,6 +50,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
   images: {
+    // Prefer AVIF for smaller transfers, with WebP for compatible fallback.
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [publicGalleryPattern()].filter((pattern) => pattern !== undefined),
   },
   async headers() {
