@@ -62,6 +62,16 @@ Verify these public endpoints and pages on the production domain:
 
 Submit the sitemap in Google Search Console after confirming it loads successfully. Use URL Inspection for important URLs when necessary; sitemap submission does not guarantee indexing or rankings.
 
+## Gallery bilingual captions
+
+Gallery photos store separate English and Hindi titles and descriptions in `gallery_posts`. Existing `title` and `description` columns are retained as legacy fields; the migration backfills their current values into the Hindi columns without changing image URLs or storage paths.
+
+For an existing Supabase project, apply `supabase/migrations/20261201_add_bilingual_gallery_captions.sql` in the Supabase SQL Editor before using the new bilingual Gallery editor. The migration is additive and safe to rerun: it adds missing columns, preserves existing Hindi captions, and fills English captions only for the three existing posts whose exact Hindi titles are in the migration. Other existing posts can be translated from **Pandit Dashboard → Publish a gallery photo → Published posts → Edit English / Hindi captions**.
+
+For a fresh Supabase project, the bilingual columns are already included in `supabase/schema.sql`.
+
+New Gallery uploads require both English and Hindi titles. Descriptions can be entered in both languages. Existing images and captions are never replaced by the migration.
+
 ## Daily Darshan
 
 Daily Darshan photos are published by Pandit Ji from the dashboard. The public page reads the latest available published records from Supabase. Bookings open WhatsApp with a ready message; no WhatsApp API or Meta account is needed.
