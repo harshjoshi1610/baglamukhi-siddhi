@@ -3,7 +3,7 @@
 // answers, in the language of the page.
 
 import { localePath, type Lang } from "./i18n";
-import { GOOGLE_BUSINESS_PROFILE_URL, PHONE_TEL, PRACTITIONER_NAME, SOCIAL_LINKS } from "./site";
+import { PHONE_TEL, PRACTITIONER_NAME, SOCIAL_LINKS } from "./site";
 import { SITE_NAME, siteUrl } from "./site-url";
 import { TEMPLE_ADDRESS, TEMPLE_GEO } from "./temple";
 
@@ -55,7 +55,7 @@ export function siteGraph(lang: Lang) {
       ],
       knowsLanguage: ["hi", "en"],
       founder: { "@id": practitionerId },
-      sameAs: [...SOCIAL_LINKS, GOOGLE_BUSINESS_PROFILE_URL],
+      sameAs: SOCIAL_LINKS,
     },
     {
       "@type": "Person",
