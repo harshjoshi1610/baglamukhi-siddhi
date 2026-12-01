@@ -14,6 +14,8 @@ const CORE_KEYWORDS_EN = [
   "Maa Baglamukhi Mandir Nalkheda",
   "Baglamukhi Mata Nalkheda",
   "Baglamukhi Puja Nalkheda",
+  "Maa Pitambara Nalkheda",
+  "Pitambara Devi",
   "Acharya Aashutosh Joshi",
 ];
 const CORE_KEYWORDS_HI = [
@@ -21,6 +23,8 @@ const CORE_KEYWORDS_HI = [
   "माँ बगलामुखी हवन",
   "बगलामुखी मंदिर नलखेड़ा",
   "बगलामुखी माता नलखेड़ा",
+  "माँ पीताम्बरा नलखेड़ा",
+  "पीताम्बरा देवी",
   "आचार्य आशुतोष जोशी",
 ];
 
@@ -28,12 +32,12 @@ export const PAGE_SEO: Record<string, Record<Lang, SeoText>> = {
   "/": {
     en: {
       title: "Baglamukhi Hawan in Nalkheda | Acharya Aashutosh Joshi",
-      description: "Book Maa Baglamukhi Hawan, Puja and Anushthan in Nalkheda, home of Baglamukhi Mata Mandir, with Acharya Aashutosh Joshi. Attend in person or online.",
+      description: "Book Maa Baglamukhi (Maa Pitambara) Hawan, Puja and Anushthan in Nalkheda with Acharya Aashutosh Joshi. Attend in person or online.",
       keywords: CORE_KEYWORDS_EN,
     },
     hi: {
       title: "नलखेड़ा में बगलामुखी हवन | आचार्य आशुतोष जोशी",
-      description: "माँ बगलामुखी मंदिर की नगरी नलखेड़ा में आचार्य आशुतोष जोशी से बगलामुखी हवन, पूजा और अनुष्ठान बुक करें। स्वयं आकर या ऑनलाइन जुड़ें।",
+      description: "नलखेड़ा में माँ बगलामुखी (माँ पीताम्बरा) का हवन, पूजा और अनुष्ठान आचार्य आशुतोष जोशी से बुक करें। स्वयं आएं या ऑनलाइन जुड़ें।",
       keywords: CORE_KEYWORDS_HI,
     },
   },
@@ -64,12 +68,12 @@ export const PAGE_SEO: Record<string, Record<Lang, SeoText>> = {
   "/about": {
     en: {
       title: "Acharya Aashutosh Joshi, Nalkheda | Baglamukhi Hawan Guruji",
-      description: "Meet Acharya Aashutosh Joshi of Nalkheda, who conducts Maa Baglamukhi Hawan and Puja. Temple history, darshan and aarti timings, and address of Baglamukhi Mandir.",
+      description: "Meet Acharya Aashutosh Joshi of Nalkheda, who conducts Maa Baglamukhi (Maa Pitambara) Hawan and Puja. Find temple history, darshan and aarti timings, and the mandir address.",
       keywords: ["Acharya Aashutosh Joshi Nalkheda", "Aashutosh Joshi Nalkheda", "Acharya Joshi Nalkheda", ...CORE_KEYWORDS_EN],
     },
     hi: {
       title: "आचार्य आशुतोष जोशी, नलखेड़ा | बगलामुखी हवन गुरुजी",
-      description: "नलखेड़ा के आचार्य आशुतोष जोशी से मिलिए, जो माँ बगलामुखी हवन और पूजा कराते हैं। मंदिर का इतिहास, दर्शन व आरती का समय और बगलामुखी मंदिर का पता।",
+      description: "नलखेड़ा के आचार्य आशुतोष जोशी से मिलिए, जो माँ बगलामुखी (माँ पीताम्बरा) का हवन और पूजा कराते हैं। मंदिर का इतिहास, दर्शन व आरती का समय और पता जानें।",
       keywords: ["आचार्य आशुतोष जोशी नलखेड़ा", ...CORE_KEYWORDS_HI],
     },
   },
