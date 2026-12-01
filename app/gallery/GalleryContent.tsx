@@ -27,7 +27,7 @@ function GalleryPhoto({ post, alt, viewLabel }: { post: GalleryPost; alt: string
       href={post.image_url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`View full-size photo: ${alt}`}
+      aria-label={`${viewLabel}: ${alt}`}
       className="group relative block overflow-hidden bg-[#241b18] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-kumkum"
       style={{ aspectRatio }}
     >
