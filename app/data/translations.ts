@@ -144,6 +144,7 @@ const en = {
 
   galleryTitle: "Temple gallery",
   gallerySubtitle: "Darshan and devotional photos shared by the practice in Nalkheda.",
+  galleryViewFull: "View full-size photo",
   galleryLoading: "Loading photos…",
   galleryEmptyTitle: "Photos coming soon",
   galleryEmpty: "Photos published by Pandit Ji will appear here.",
@@ -317,6 +318,7 @@ const hi: Translation = {
 
   galleryTitle: "मंदिर गैलरी",
   gallerySubtitle: "नलखेड़ा से साझा की गई दर्शन और भक्ति की तस्वीरें।",
+  galleryViewFull: "पूरी तस्वीर देखें",
   galleryLoading: "तस्वीरें लोड हो रही हैं…",
   galleryEmptyTitle: "तस्वीरें जल्द आ रही हैं",
   galleryEmpty: "पंडित जी द्वारा प्रकाशित तस्वीरें यहाँ दिखाई देंगी।",
