@@ -28,6 +28,7 @@ const allowedHosts = [
   "support.google.com",         // Privacy-policy reference for Google Analytics
   "schema.org",                 // JSON-LD vocabulary identifier; not a user navigation link
   "supabase.co",                // Supabase project/API host
+  "localhost",                  // Local development-only services in Next.js configuration
 ];
 
 const sourceExtensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs"]);
