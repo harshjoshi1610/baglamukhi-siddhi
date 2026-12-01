@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import "@fontsource/mukta/400.css";
-import "@fontsource/mukta/700.css";
-import "@fontsource/tiro-devanagari-hindi/400.css";
+import "@fontsource/mukta/latin-400.css";
+import "@fontsource/mukta/devanagari-400.css";
+import "@fontsource/mukta/latin-700.css";
+import "@fontsource/mukta/devanagari-700.css";
+import "@fontsource/tiro-devanagari-hindi/devanagari-400.css";
 import "./globals.css";
 import { LanguageProvider } from "./context/LanguageContext";
 import NavbarFooter from "./components/NavbarFooter";
