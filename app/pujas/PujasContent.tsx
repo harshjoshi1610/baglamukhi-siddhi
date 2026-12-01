@@ -60,7 +60,7 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
           {mainPujas.slice(1).map((puja) => {
             const detailsHref = detailHref(puja.id);
             return (
-            <article id={`puja-${puja.id}`} key={puja.id} className="flex basis-full flex-col overflow-hidden rounded-2xl border-2 border-haldi-deep/45 bg-white md:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]">
+              <article id={`puja-${puja.id}`} key={puja.id} className="flex basis-full flex-col overflow-hidden rounded-2xl border-2 border-haldi-deep/45 bg-white md:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]">
               {!puja.imageUrl && anyCardPhoto && (
                 <div className="flex aspect-[4/3] items-center justify-center border-b-2 border-haldi-deep/45 bg-haldi-soft" aria-hidden="true">
                   <span className="flex h-20 w-20 items-center justify-center rounded-full bg-kumkum text-haldi">
@@ -94,7 +94,7 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
                   </Link>
                 </div>
               </div>
-            </article>
+              </article>
             );
           })}
         </div>
@@ -110,7 +110,7 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
             {purposePujas.map((puja) => {
               const detailsHref = detailHref(puja.id);
               return (
-              <li id={`puja-${puja.id}`} key={puja.id} className="flex flex-col items-start justify-between gap-3 border-b-2 border-haldi-deep/25 py-5 sm:flex-row sm:items-center sm:gap-4">
+                <li id={`puja-${puja.id}`} key={puja.id} className="flex flex-col items-start justify-between gap-3 border-b-2 border-haldi-deep/25 py-5 sm:flex-row sm:items-center sm:gap-4">
                 <div>
                   <h3 className="text-2xl">{puja[lang].name}</h3>
                   <p className="mt-1 text-base text-ink-soft">{puja[lang].desc}</p>
@@ -129,7 +129,7 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
                     {t.bookShort}
                   </Link>
                 </div>
-              </li>
+                </li>
               );
             })}
           </ul>
