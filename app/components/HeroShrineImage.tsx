@@ -44,7 +44,7 @@ export default function HeroShrineImage({ darshan }: { darshan: Darshan | null }
           fill
           loading="eager"
           fetchPriority="high"
-          quality={65}
+          quality={55}
           unoptimized={Boolean(darshan?.image_url && !isOptimizableGalleryImage(darshan.image_url))}
           sizes="(min-width: 768px) 24rem, (min-width: 640px) 20rem, 17rem"
           className="object-cover object-[50%_30%]"
