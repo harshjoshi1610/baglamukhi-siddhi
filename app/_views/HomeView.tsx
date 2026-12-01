@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { Suspense } from "react";
 import HeroShrineImage, { type Darshan } from "../components/HeroShrineImage";
 import JsonLd from "../components/JsonLd";
@@ -8,10 +9,13 @@ import { PAGE_SEO } from "../../lib/seo-pages";
 import { faqPage, graph, siteGraph, webPage } from "../../lib/structured-data";
 import { createPublicContentClient } from "../../lib/supabase/public-content";
 
-async function latestDarshan(): Promise<Darshan | null> {
-  try {
+// The public homepage can reuse this read between visitors. Keep the cache
+// tagged so the authenticated Pandit publishing action can expire it instantly.
+const getCachedLatestDarshan = unstable_cache(
+  async (): Promise<Darshan | null> => {
     const supabase = createPublicContentClient();
     if (!supabase) return null;
+
     const { data, error } = await supabase
       .from("daily_darshan")
       .select("image_url,title,caption,darshan_date")
@@ -19,14 +23,22 @@ async function latestDarshan(): Promise<Darshan | null> {
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
-    return error ? null : data;
-  } catch {
-    return null;
-  }
-}
+
+    if (error) {
+      // Do not cache transient database failures; the caller renders the
+      // existing local fallback image for this request.
+      throw new Error(`Unable to load latest darshan: ${error.message}`);
+    }
+
+    return data;
+  },
+  ["homepage-latest-darshan-v1"],
+  { revalidate: 300, tags: ["daily-darshan"] },
+);
 
 async function DarshanPhoto() {
-  return <HeroShrineImage darshan={await latestDarshan()} />;
+  const darshan = await getCachedLatestDarshan().catch(() => null);
+  return <HeroShrineImage darshan={darshan} />;
 }
 
 export default function HomeView({ lang }: { lang: Lang }) {
