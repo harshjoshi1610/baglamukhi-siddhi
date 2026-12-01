@@ -9,6 +9,7 @@ import { languageAlternates, siteUrl } from "../lib/site-url";
  * Keep this date aligned with the actual date of the last substantive content
  * change. Do not use new Date() for pages that are merely rendered dynamically.
  */
+// Confirmed with the business owner: substantive static-page content was updated on this date.
 const CONTENT_UPDATED = "2026-11-30";
 
 type Entry = {
