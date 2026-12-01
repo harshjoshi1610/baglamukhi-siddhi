@@ -64,13 +64,18 @@ Submit the sitemap in Google Search Console after confirming it loads successful
 
 ## Gallery bilingual captions
 
-Gallery photos store separate English and Hindi titles and descriptions in `gallery_posts`. Existing `title` and `description` columns are retained as legacy fields; the migration backfills their current values into the Hindi columns without changing image URLs or storage paths.
+Gallery photos store separate English and Hindi titles and descriptions in `gallery_posts`. Existing `title` and `description` columns are retained as legacy fields; the first migration backfills their current values into the Hindi columns without changing image URLs or storage paths.
 
-For an existing Supabase project, apply `supabase/migrations/20261201_add_bilingual_gallery_captions.sql` in the Supabase SQL Editor before using the new bilingual Gallery editor. The migration is additive and safe to rerun: it adds missing columns, preserves existing Hindi captions, and fills English captions only for the three existing posts whose exact Hindi titles are in the migration. Other existing posts can be translated from **Pandit Dashboard → Publish a gallery photo → Published posts → Edit English / Hindi captions**.
+For an existing Supabase project, run these SQL files in the Supabase SQL Editor, in this order:
 
-For a fresh Supabase project, the bilingual columns are already included in `supabase/schema.sql`.
+1. `supabase/migrations/20261201_add_bilingual_gallery_captions.sql` — adds the four bilingual columns, preserves the existing Hindi captions, and fills English captions only for the three existing posts whose exact Hindi titles are in the migration.
+2. `supabase/migrations/20261201_add_gallery_caption_length_constraints.sql` — applies and validates the same title (120-character) and description (2,000-character) limits used by the fresh-project schema. It does not rewrite caption content.
 
-New Gallery uploads require both English and Hindi titles. Descriptions can be entered in both languages. Existing images and captions are never replaced by the migration.
+Both migrations are additive and safe to rerun. Other existing posts can be translated from **Pandit Dashboard → Publish a gallery photo → Published posts → Edit English / Hindi captions**.
+
+For a fresh Supabase project, the bilingual columns and matching length constraints are already included in `supabase/schema.sql`.
+
+New Gallery uploads require both English and Hindi titles. Descriptions can be entered in both languages. Existing images and captions are never replaced by these migrations.
 
 ## Daily Darshan
 
