@@ -8,6 +8,14 @@ import { translations } from "../data/translations";
 import type { Puja } from "../../lib/pujas";
 import { isOptimizableGalleryImage } from "../../lib/public-images";
 import { HAWAN_PATH, PHONE_TEL } from "../../lib/site";
+import { hawanTypePath } from "../../lib/hawan-types";
+
+const DETAIL_PATH_BY_PUJA_ID: Record<string, string> = {
+  anushthan: hawanTypePath("anushthan"),
+  "shatru-vijay": hawanTypePath("shatru-nashak-hawan"),
+  "court-case": hawanTypePath("court-case-hawan"),
+  "vyapar-vriddhi": hawanTypePath("vyapar-vriddhi-hawan"),
+};
 
 export default function PujasContent({ pujas }: { pujas: Puja[] }) {
   const { lang } = useLanguage();
@@ -20,6 +28,7 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
   // panel so every card in a row lines up.
   const anyCardPhoto = mainPujas.slice(1).some((p) => p.imageUrl);
   const bookHref = (id: string) => `/contact?puja=${encodeURIComponent(id)}`;
+  const detailHref = (id: string) => DETAIL_PATH_BY_PUJA_ID[id];
 
   return (
     <div>
@@ -36,7 +45,7 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
         <div className="toran mt-3 w-40" aria-hidden="true" />
         {/* Give the featured Hawan its own information and booking links. */}
         {mainPujas.slice(0, 1).map((puja) => (
-          <article key={puja.id} className="mt-8 flex flex-col gap-6 rounded-2xl bg-kumkum p-7 text-page sm:p-9 md:flex-row md:items-center md:justify-between">
+          <article id={`puja-${puja.id}`} key={puja.id} className="mt-8 flex flex-col gap-6 rounded-2xl bg-kumkum p-7 text-page sm:p-9 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <h3 className="text-3xl text-haldi sm:text-4xl">{puja[lang].name}</h3>
               <p className="mt-3 text-lg leading-relaxed text-page/90">{puja[lang].desc}</p>
@@ -49,7 +58,7 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
         ))}
         <div className="mt-6 flex flex-wrap justify-center gap-6">
           {mainPujas.slice(1).map((puja) => (
-            <article key={puja.id} className="flex basis-full flex-col overflow-hidden rounded-2xl border-2 border-haldi-deep/45 bg-white md:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]">
+            <article id={`puja-${puja.id}`} key={puja.id} className="flex basis-full flex-col overflow-hidden rounded-2xl border-2 border-haldi-deep/45 bg-white md:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]">
               {!puja.imageUrl && anyCardPhoto && (
                 <div className="flex aspect-[4/3] items-center justify-center border-b-2 border-haldi-deep/45 bg-haldi-soft" aria-hidden="true">
                   <span className="flex h-20 w-20 items-center justify-center rounded-full bg-kumkum text-haldi">
@@ -72,9 +81,16 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
               <div className="flex flex-1 flex-col p-7">
                 <h3 className="text-2xl sm:text-3xl">{puja[lang].name}</h3>
                 <p className="mt-3 flex-1 text-lg leading-relaxed text-ink-soft">{puja[lang].desc}</p>
-                <Link href={bookHref(puja.id)} className="mt-6 inline-flex min-h-13 items-center justify-center rounded-full bg-kumkum px-6 text-lg font-bold text-page hover:bg-kumkum-deep">
-                  {puja.id === "jyotish" ? t.bookAppointment : t.bookThisPuja}
-                </Link>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {detailHref(puja.id) && (
+                    <Link href={detailHref(puja.id)} className="inline-flex min-h-11 items-center font-semibold text-kumkum underline underline-offset-4 hover:text-kumkum-deep">
+                      {t.viewDetails}
+                    </Link>
+                  )}
+                  <Link href={bookHref(puja.id)} className="inline-flex min-h-13 items-center justify-center rounded-full bg-kumkum px-6 text-lg font-bold text-page hover:bg-kumkum-deep">
+                    {puja.id === "jyotish" ? t.bookAppointment : t.bookThisPuja}
+                  </Link>
+                </div>
               </div>
             </article>
           ))}
@@ -89,18 +105,25 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
           <p className="mt-4 max-w-2xl text-lg text-ink-soft">{t.pujasPurposeDesc}</p>
           <ul className="mt-8 grid gap-x-8 md:grid-cols-2">
             {purposePujas.map((puja) => (
-              <li key={puja.id} className="flex items-center justify-between gap-4 border-b-2 border-haldi-deep/25 py-5">
+              <li id={`puja-${puja.id}`} key={puja.id} className="flex flex-col items-start justify-between gap-3 border-b-2 border-haldi-deep/25 py-5 sm:flex-row sm:items-center sm:gap-4">
                 <div>
                   <h3 className="text-2xl">{puja[lang].name}</h3>
                   <p className="mt-1 text-base text-ink-soft">{puja[lang].desc}</p>
                 </div>
-                <Link
-                  href={bookHref(puja.id)}
-                  aria-label={`${t.bookShort}: ${puja[lang].name}`}
-                  className="inline-flex min-h-12 shrink-0 items-center rounded-full border-2 border-kumkum px-5 text-base font-bold text-kumkum hover:bg-kumkum hover:text-page"
-                >
-                  {t.bookShort}
-                </Link>
+                <div className="flex shrink-0 flex-wrap items-center gap-3">
+                  {detailHref(puja.id) && (
+                    <Link href={detailHref(puja.id)} className="inline-flex min-h-11 items-center font-semibold text-kumkum underline underline-offset-4 hover:text-kumkum-deep">
+                      {t.viewDetails}
+                    </Link>
+                  )}
+                  <Link
+                    href={bookHref(puja.id)}
+                    aria-label={`${t.bookShort}: ${puja[lang].name}`}
+                    className="inline-flex min-h-12 shrink-0 items-center rounded-full border-2 border-kumkum px-5 text-base font-bold text-kumkum hover:bg-kumkum hover:text-page"
+                  >
+                    {t.bookShort}
+                  </Link>
+                </div>
               </li>
             ))}
           </ul>
