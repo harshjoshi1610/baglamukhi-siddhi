@@ -5,7 +5,7 @@ import type { FormEvent, ReactNode } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
 import { OTHER_PUJA_ID, PUJA_MODES, findPuja, findMode, type Puja, type PujaModeId } from "../../lib/pujas";
-import { normalizeIndianMobile } from "../../lib/phone";
+import { normalizePhoneNumber } from "../../lib/phone";
 import { MAX_BOOKING_DAYS_AHEAD, isIsoDate, todayInIndia } from "../../lib/dates";
 
 function isValidPreferredDate(value: string): boolean {
@@ -85,7 +85,7 @@ export default function BookingForm({ pujas, initialPujaId = "" }: { pujas: Puja
   function validate(): Field[] {
     const invalid: Field[] = [];
     if (!name.trim()) invalid.push("name");
-    if (!normalizeIndianMobile(phone)) invalid.push("phone");
+    if (!normalizePhoneNumber(phone)) invalid.push("phone");
     if (!findPuja(pujaId, pujas)) invalid.push("puja");
     if (pujaId === OTHER_PUJA_ID && !otherPuja.trim()) invalid.push("other");
     if (whenMode === "date" && !isValidPreferredDate(preferredDate)) invalid.push("date");
@@ -128,7 +128,7 @@ export default function BookingForm({ pujas, initialPujaId = "" }: { pujas: Puja
 
     const puja = findPuja(pujaId, pujas)!;
     const cleanName = name.trim();
-    const cleanPhone = normalizeIndianMobile(phone)!;
+    const cleanPhone = normalizePhoneNumber(phone)!;
     const cleanCity = city.trim();
     const cleanDesc = desc.trim();
     const dateValue = whenMode === "date" ? preferredDate : "";
@@ -245,7 +245,7 @@ export default function BookingForm({ pujas, initialPujaId = "" }: { pujas: Puja
           inputMode="tel"
           autoComplete="tel"
           required
-          maxLength={20}
+          maxLength={25}
           value={phone}
           onChange={(e) => { setPhone(e.target.value); clearError("phone"); }}
           aria-invalid={!!errors.phone}
