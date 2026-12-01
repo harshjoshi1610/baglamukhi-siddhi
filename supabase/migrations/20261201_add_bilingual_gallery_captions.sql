@@ -8,18 +8,19 @@ alter table public.gallery_posts
   add column if not exists description_en text not null default '',
   add column if not exists description_hi text not null default '';
 
--- Preserve existing captions as Hindi originals. English fields remain empty
--- until a human-approved translation is entered in the Pandit dashboard.
+-- Preserve existing captions as Hindi originals. English fields are left
+-- empty by the backfill; reviewed translations for the three current public
+-- posts are added below. Other posts can be translated in the admin dashboard.
 update public.gallery_posts
 set
   title_hi = case when btrim(title_hi) = '' then title else title_hi end,
   description_hi = case when btrim(description_hi) = '' then description else description_hi end
 where btrim(title_hi) = '' or btrim(description_hi) = '';
 
-comment on column public.gallery_posts.title_en is 'Human-reviewed English photo title';
-comment on column public.gallery_posts.title_hi is 'Human-reviewed Hindi photo title; existing legacy title is backfilled here';
-comment on column public.gallery_posts.description_en is 'Human-reviewed English photo description';
-comment on column public.gallery_posts.description_hi is 'Human-reviewed Hindi photo description; existing legacy description is backfilled here';
+comment on column public.gallery_posts.title_en is 'English photo title';
+comment on column public.gallery_posts.title_hi is 'Hindi photo title; existing legacy title is backfilled here';
+comment on column public.gallery_posts.description_en is 'English photo description';
+comment on column public.gallery_posts.description_hi is 'Hindi photo description; existing legacy description is backfilled here';
 
 -- Translate the three captions visible in the current public Gallery. The
 -- WHERE clauses match exact existing Hindi titles, so unrelated rows are not
