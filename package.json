@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run check:external-links && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:external-links": "node scripts/check-external-links.mjs"
   },
   "dependencies": {
     "@fontsource/mukta": "^5.3.0",
