@@ -57,7 +57,9 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
           </article>
         ))}
         <div className="mt-6 flex flex-wrap justify-center gap-6">
-          {mainPujas.slice(1).map((puja) => (
+          {mainPujas.slice(1).map((puja) => {
+            const detailsHref = detailHref(puja.id);
+            return (
             <article id={`puja-${puja.id}`} key={puja.id} className="flex basis-full flex-col overflow-hidden rounded-2xl border-2 border-haldi-deep/45 bg-white md:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]">
               {!puja.imageUrl && anyCardPhoto && (
                 <div className="flex aspect-[4/3] items-center justify-center border-b-2 border-haldi-deep/45 bg-haldi-soft" aria-hidden="true">
@@ -82,8 +84,8 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
                 <h3 className="text-2xl sm:text-3xl">{puja[lang].name}</h3>
                 <p className="mt-3 flex-1 text-lg leading-relaxed text-ink-soft">{puja[lang].desc}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  {detailHref(puja.id) && (
-                    <Link href={detailHref(puja.id)} className="inline-flex min-h-11 items-center font-semibold text-kumkum underline underline-offset-4 hover:text-kumkum-deep">
+                  {detailsHref && (
+                    <Link href={detailsHref} className="inline-flex min-h-11 items-center font-semibold text-kumkum underline underline-offset-4 hover:text-kumkum-deep">
                       {t.viewDetails}
                     </Link>
                   )}
@@ -93,7 +95,8 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -104,15 +107,17 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
           <div className="toran mt-3 w-40" aria-hidden="true" />
           <p className="mt-4 max-w-2xl text-lg text-ink-soft">{t.pujasPurposeDesc}</p>
           <ul className="mt-8 grid gap-x-8 md:grid-cols-2">
-            {purposePujas.map((puja) => (
+            {purposePujas.map((puja) => {
+              const detailsHref = detailHref(puja.id);
+              return (
               <li id={`puja-${puja.id}`} key={puja.id} className="flex flex-col items-start justify-between gap-3 border-b-2 border-haldi-deep/25 py-5 sm:flex-row sm:items-center sm:gap-4">
                 <div>
                   <h3 className="text-2xl">{puja[lang].name}</h3>
                   <p className="mt-1 text-base text-ink-soft">{puja[lang].desc}</p>
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-3">
-                  {detailHref(puja.id) && (
-                    <Link href={detailHref(puja.id)} className="inline-flex min-h-11 items-center font-semibold text-kumkum underline underline-offset-4 hover:text-kumkum-deep">
+                  {detailsHref && (
+                    <Link href={detailsHref} className="inline-flex min-h-11 items-center font-semibold text-kumkum underline underline-offset-4 hover:text-kumkum-deep">
                       {t.viewDetails}
                     </Link>
                   )}
@@ -125,7 +130,8 @@ export default function PujasContent({ pujas }: { pujas: Puja[] }) {
                   </Link>
                 </div>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
       </section>
