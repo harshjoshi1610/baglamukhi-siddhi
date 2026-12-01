@@ -273,7 +273,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
       if (insertError) {
         // Avoid an orphaned image if the database insert is rejected.
         await supabase.storage.from("gallery").remove([storagePath]);
-        setError(`Post save nahi hua: ${insertError.message}. Database RLS policy check karein.`);
+        setError(`Post save nahi hua: ${insertError.message}. Bilingual Gallery SQL migration apply hui hai, ye check karein.`);
         return;
       }
 
