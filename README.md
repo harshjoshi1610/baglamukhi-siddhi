@@ -65,3 +65,9 @@ Submit the sitemap in Google Search Console after confirming it loads successful
 ## Daily Darshan
 
 Daily Darshan photos are published by Pandit Ji from the dashboard. The public page reads the latest available published records from Supabase. Bookings open WhatsApp with a ready message; no WhatsApp API or Meta account is needed.
+
+## External-link policy
+
+The public website should link only to its own pages and explicitly reviewed service destinations. Do not add links or redirects to other temples' websites. The build runs `npm run check:external-links`, which scans application and library source for literal external URL hosts and rejects hosts that are not on the reviewed allowlist in `scripts/check-external-links.mjs`. The allowlist currently covers this site's own domain, its official social profiles, WhatsApp, Google Analytics/its help reference, Schema.org, Supabase, and Meta endpoints used by the WhatsApp integration.
+
+This source check does not crawl third-party pages or inspect arbitrary content stored outside the repository. Any future feature that renders clickable URLs from Supabase or user input must validate destinations against the same policy before rendering them.
