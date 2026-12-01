@@ -3,7 +3,7 @@ import { translations } from "../data/translations";
 import PujasContent from "./PujasContent";
 import { loadPujas } from "../../lib/pujas-server";
 import { localePath, type Lang } from "../../lib/i18n";
-import { SITE_NAME, siteUrl } from "../../lib/site-url";
+import { siteUrl } from "../../lib/site-url";
 import { breadcrumb, graph, siteGraph, webPage } from "../../lib/structured-data";
 
 export default async function PujasPageView({ lang }: { lang: Lang }) {
@@ -17,7 +17,7 @@ export default async function PujasPageView({ lang }: { lang: Lang }) {
   // matching card or list row on this page, so structured data and visible
   // content stay aligned even when the dashboard-managed pujas change.
   const serviceNodes = pujas
-    .filter((puja) => puja.id !== "other")
+    .filter((puja) => puja.id !== "other" && puja[lang].name.trim() && puja[lang].desc.trim())
     .map((puja) => {
       const itemUrl = `${pageUrl}#puja-${puja.id}`;
       return {
