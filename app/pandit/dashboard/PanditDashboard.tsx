@@ -427,12 +427,13 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
     const supabase = createClient();
     const { error: rowError } = await supabase.from("daily_darshan").delete().eq("id", post.id);
     if (rowError) { setDarshanError(`Delete fail hua: ${rowError.message}`); return; }
+
+    // The DB row is gone, so invalidate even if the separate storage cleanup fails.
+    const cacheRefreshed = await refreshDailyDarshanCache();
     const { error: storageError } = await supabase.storage.from("gallery").remove([post.storage_path]);
     if (storageError) {
       setDarshanError(`Darshan delete ho gaya, lekin image storage se remove nahi hui: ${storageError.message}`);
     } else {
-      // Refresh the public homepage cache after deleting a Darshan row.
-      const cacheRefreshed = await refreshDailyDarshanCache();
       setDarshanMessage(
         cacheRefreshed
           ? "Darshan update delete ho gaya."
