@@ -11,6 +11,7 @@ import { createClient } from "../../../lib/supabase/client";
 import { phoneToWhatsAppDigits } from "../../../lib/phone";
 import { formatIndianDate, todayInIndia } from "../../../lib/dates";
 import { findMode } from "../../../lib/pujas";
+import { refreshDailyDarshanCache } from "../../actions/darshan";
 
 type Inquiry = {
   id: string;
@@ -404,7 +405,13 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
       setDarshanFile(null);
       const input = document.getElementById("darshan-image") as HTMLInputElement | null;
       if (input) input.value = "";
-      setDarshanMessage("Aaj ke darshan homepage par publish ho gaye.");
+      // Refresh the public homepage cache immediately after the DB insert.
+      const cacheRefreshed = await refreshDailyDarshanCache();
+      setDarshanMessage(
+        cacheRefreshed
+          ? "Aaj ke darshan homepage par publish ho gaye."
+          : "Darshan publish ho gaye. Homepage cache will refresh automatically within 5 minutes.",
+      );
       await reloadDarshan();
     } catch {
       setDarshanError("Kuch galat ho gaya. Internet connection check karke dobara koshish karein.");
@@ -421,8 +428,17 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
     const { error: rowError } = await supabase.from("daily_darshan").delete().eq("id", post.id);
     if (rowError) { setDarshanError(`Delete fail hua: ${rowError.message}`); return; }
     const { error: storageError } = await supabase.storage.from("gallery").remove([post.storage_path]);
-    if (storageError) setDarshanError(`Darshan delete ho gaya, lekin image storage se remove nahi hui: ${storageError.message}`);
-    else setDarshanMessage("Darshan update delete ho gaya.");
+    if (storageError) {
+      setDarshanError(`Darshan delete ho gaya, lekin image storage se remove nahi hui: ${storageError.message}`);
+    } else {
+      // Refresh the public homepage cache after deleting a Darshan row.
+      const cacheRefreshed = await refreshDailyDarshanCache();
+      setDarshanMessage(
+        cacheRefreshed
+          ? "Darshan update delete ho gaya."
+          : "Darshan delete ho gaya. Homepage cache will refresh automatically within 5 minutes.",
+      );
+    }
     await reloadDarshan();
   }
 
