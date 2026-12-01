@@ -233,7 +233,7 @@ export function findPuja(id: string | null | undefined, pujas: Puja[]): Puja | u
 
 // How the devotee wants the puja done (optional on the booking form).
 export const PUJA_MODES = [
-  { id: "temple", en: "In person in Nalkheda", hi: "नलखेड़ा में स्वयं उपस्थित होकर" },
+  { id: "temple", en: "In person in Nalkheda (by appointment)", hi: "नलखेड़ा में स्वयं उपस्थित होकर (पहले से अपॉइंटमेंट लेकर)" },
   { id: "online", en: "Enquire about online participation", hi: "ऑनलाइन भागीदारी की पूछताछ" },
   { id: "unsure", en: "Not sure yet", hi: "अभी तय नहीं" },
 ] as const;
