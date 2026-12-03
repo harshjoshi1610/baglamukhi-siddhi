@@ -1,17 +1,14 @@
-"use client";
-
 import Image from "next/image";
 import Link from "../components/LocaleLink";
 import { HAWAN_BOOKING_PATH, MANDIR_PATH, PHONE_DISPLAY, PHONE_TEL } from "../../lib/site";
 import { HAWAN_TYPES, hawanTypePath } from "../../lib/hawan-types";
 import { HAWAN_PAGE } from "../data/hawan-page";
-import { useLanguage } from "../context/LanguageContext";
+import type { Lang } from "../../lib/i18n";
 import { translations } from "../data/translations";
 import FaqChevron from "../components/FaqChevron";
 
 
-export default function HawanContent() {
-  const { lang } = useLanguage();
+export default function HawanContent({ lang }: { lang: Lang }) {
   const t = translations[lang];
   const copy = HAWAN_PAGE[lang];
 

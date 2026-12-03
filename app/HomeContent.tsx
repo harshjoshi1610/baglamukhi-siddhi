@@ -1,17 +1,14 @@
-"use client";
-
 import Link from "./components/LocaleLink";
 import type { ReactNode } from "react";
 import { Flame, Phone, Sparkles, Video, Package, Landmark } from "lucide-react";
-import { useLanguage } from "./context/LanguageContext";
+import type { Lang } from "../lib/i18n";
 import { translations } from "./data/translations";
 import FaqSection from "./components/FaqSection";
 import WhatsAppIcon from "./components/WhatsAppIcon";
 import { DARSHAN_PATH, HAWAN_BOOKING_PATH, HAWAN_PATH, MANDIR_PATH, PHONE_TEL } from "../lib/site";
 import { HAWAN_TYPES, hawanTypePath } from "../lib/hawan-types";
 
-export default function HomeContent({ hero }: { hero: ReactNode }) {
-  const { lang } = useLanguage();
+export default function HomeContent({ hero, lang }: { hero: ReactNode; lang: Lang }) {
   const t = translations[lang];
 
   const badges = [
@@ -142,7 +139,7 @@ export default function HomeContent({ hero }: { hero: ReactNode }) {
       </section>
 
       {/* Frequently asked questions (SEO) */}
-      <FaqSection />
+      <FaqSection lang={lang} />
 
       {/* Talk to Pandit Ji */}
       <section className="bg-haldi-soft">

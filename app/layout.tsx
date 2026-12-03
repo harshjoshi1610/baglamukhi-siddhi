@@ -9,6 +9,13 @@ import { LanguageProvider } from "./context/LanguageContext";
 import NavbarFooter from "./components/NavbarFooter";
 import Script from "next/script";
 import { SITE_NAME, SITE_URL } from "../lib/site-url";
+import { HAWAN_TYPES, hawanTypePath } from "../lib/hawan-types";
+
+const hawanLinks = HAWAN_TYPES.map(({ slug, en, hi }) => ({
+  href: hawanTypePath(slug),
+  en: en.name,
+  hi: hi.name,
+}));
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -45,7 +52,7 @@ export default async function RootLayout({
           `}
         </Script>
         <LanguageProvider>
-          <NavbarFooter>{children}</NavbarFooter>
+          <NavbarFooter hawanLinks={hawanLinks}>{children}</NavbarFooter>
         </LanguageProvider>
       </body>
     </html>
