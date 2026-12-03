@@ -55,7 +55,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
       <JsonLd data={jsonLd} />
       <HomeContent
         hero={(
-          <Suspense fallback={<HeroShrineImage darshan={null} />}>
+          <Suspense fallback={<div className="mandir-arch aspect-[4/5]" aria-hidden="true" />}>
             <DarshanPhoto />
           </Suspense>
         )}
