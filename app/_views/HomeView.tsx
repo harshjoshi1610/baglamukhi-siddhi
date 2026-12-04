@@ -1,5 +1,4 @@
 import { unstable_cache } from "next/cache";
-import { Suspense } from "react";
 import HeroShrineImage, { type Darshan } from "../components/HeroShrineImage";
 import JsonLd from "../components/JsonLd";
 import HomeContent from "../HomeContent";
@@ -36,12 +35,10 @@ const getCachedLatestDarshan = unstable_cache(
   { revalidate: 300, tags: ["daily-darshan"] },
 );
 
-async function DarshanPhoto() {
+export default async function HomeView({ lang }: { lang: Lang }) {
+  // Resolve the tagged read before flushing the page so the HTML parser can
+  // discover the final responsive image without a streamed placeholder.
   const darshan = await getCachedLatestDarshan().catch(() => null);
-  return <HeroShrineImage darshan={darshan} />;
-}
-
-export default function HomeView({ lang }: { lang: Lang }) {
   const seo = PAGE_SEO["/"][lang];
   const faqs = HOME_FAQ[lang].items.map(({ q, a }) => [q, a] as [string, string]);
   const jsonLd = graph(
@@ -53,14 +50,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <HomeContent
-        lang={lang}
-        hero={(
-          <Suspense fallback={<div className="mandir-arch aspect-[4/5]" aria-hidden="true" />}>
-            <DarshanPhoto />
-          </Suspense>
-        )}
-      />
+      <HomeContent lang={lang} hero={<HeroShrineImage darshan={darshan} />} />
     </>
   );
 }
