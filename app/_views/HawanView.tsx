@@ -21,7 +21,7 @@ export default function HawanView({ lang }: { lang: Lang }) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <HawanContent />
+      <HawanContent lang={lang} />
     </>
   );
 }

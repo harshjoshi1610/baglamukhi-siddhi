@@ -1,12 +1,9 @@
-"use client";
-
-import { useLanguage } from "../context/LanguageContext";
+import type { Lang } from "../../lib/i18n";
 import { HOME_FAQ } from "../data/faqs";
 import FaqChevron from "./FaqChevron";
 
-export default function FaqSection() {
-  const { lang } = useLanguage();
-  const content = HOME_FAQ[lang] || HOME_FAQ.en;
+export default function FaqSection({ lang }: { lang: Lang }) {
+  const content = HOME_FAQ[lang];
 
   return (
     <section className="bg-haldi-soft">

@@ -101,6 +101,7 @@ export default async function DarshanView({ lang }: { lang: Lang }) {
                 fill
                 loading="eager"
                 fetchPriority="high"
+                quality={55}
                 unoptimized={Boolean(latest?.image_url && !isOptimizableGalleryImage(latest.image_url))}
                 sizes="22rem"
                 className="object-cover object-[50%_30%]"

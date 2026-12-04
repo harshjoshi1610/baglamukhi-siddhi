@@ -2,7 +2,7 @@
 
 import ClientReviewsAdmin from "./ClientReviewsAdmin";
 import PujasAdmin from "./PujasAdmin";
-import { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import { ChangeEvent, FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Phone } from "lucide-react";
@@ -11,6 +11,7 @@ import { createClient } from "../../../lib/supabase/client";
 import { phoneToWhatsAppDigits } from "../../../lib/phone";
 import { formatIndianDate, todayInIndia } from "../../../lib/dates";
 import { findMode } from "../../../lib/pujas";
+import { refreshDailyDarshanCache } from "../../actions/darshan";
 
 type Inquiry = {
   id: string;
@@ -102,6 +103,34 @@ async function fetchDarshan() {
   return { posts: (data ?? []) as DarshanPost[], error: error ? `Darshan load nahi hue: ${error.message}` : "" };
 }
 
+function usePostList<T>(fetchList: () => Promise<{ posts: T[]; error: string }>) {
+  const [posts, setPosts] = useState<T[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const latestRead = useRef(0);
+
+  const reload = useCallback(() => {
+    const read = ++latestRead.current;
+    return fetchList().catch(() => ({
+      posts: [],
+      error: "Photos load nahi hui. Internet connection check karein.",
+    })).then((result) => {
+      // A refresh after a write supersedes any older snapshot or read error.
+      if (read !== latestRead.current) return;
+      if (!result.error) setPosts(result.posts);
+      setLoadError(result.error);
+      setLoading(false);
+    });
+  }, [fetchList]);
+
+  useEffect(() => {
+    void reload();
+    return () => { latestRead.current += 1; };
+  }, [reload]);
+
+  return { posts, loading, loadError, reload };
+}
+
 async function fetchInquiries() {
   try {
     const response = await fetch("/api/havan-bookings", { cache: "no-store" });
@@ -127,7 +156,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
   const [inquiriesLoading, setInquiriesLoading] = useState(true);
   const [inquiriesError, setInquiriesError] = useState("");
 
-  const [posts, setPosts] = useState<GalleryPost[]>([]);
+  const { posts, loading, loadError, reload: reloadPosts } = usePostList(fetchPosts);
   const [titleEn, setTitleEn] = useState("");
   const [titleHi, setTitleHi] = useState("");
   const [descriptionEn, setDescriptionEn] = useState("");
@@ -139,7 +168,6 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
   const [editDescriptionHi, setEditDescriptionHi] = useState("");
   const [savingCaptions, setSavingCaptions] = useState(false);
   const [file, setFile] = useState<File | null>(null);
-  const [loading, setLoading] = useState(true);
   const [publishing, setPublishing] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -150,19 +178,13 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
   const [darshanBusy, setDarshanBusy] = useState(false);
   const [darshanMessage, setDarshanMessage] = useState("");
   const [darshanError, setDarshanError] = useState("");
-  const [darshanPosts, setDarshanPosts] = useState<DarshanPost[]>([]);
+  const { posts: darshanPosts, loadError: darshanLoadError, reload: reloadDarshan } = usePostList(fetchDarshan);
 
-  // Initial load of everything on the dashboard.
   useEffect(() => {
     let active = true;
     (async () => {
-      const [gallery, darshan, inquiryResult] = await Promise.all([fetchPosts(), fetchDarshan(), fetchInquiries()]);
+      const inquiryResult = await fetchInquiries();
       if (!active) return;
-      setPosts(gallery.posts);
-      if (gallery.error) setError(gallery.error);
-      setLoading(false);
-      setDarshanPosts(darshan.posts);
-      if (darshan.error) setDarshanError(darshan.error);
       setInquiries(inquiryResult.inquiries);
       setInquiriesError(inquiryResult.error);
       setInquiriesLoading(false);
@@ -171,18 +193,6 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
       active = false;
     };
   }, []);
-
-  async function reloadPosts() {
-    const result = await fetchPosts();
-    setPosts(result.posts);
-    if (result.error) setError(result.error);
-  }
-
-  async function reloadDarshan() {
-    const result = await fetchDarshan();
-    setDarshanPosts(result.posts);
-    if (result.error) setDarshanError(result.error);
-  }
 
   async function reloadInquiries() {
     setInquiriesLoading(true);
@@ -404,7 +414,13 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
       setDarshanFile(null);
       const input = document.getElementById("darshan-image") as HTMLInputElement | null;
       if (input) input.value = "";
-      setDarshanMessage("Aaj ke darshan homepage par publish ho gaye.");
+      // Refresh the public homepage cache immediately after the DB insert.
+      const cacheRefreshed = await refreshDailyDarshanCache();
+      setDarshanMessage(
+        cacheRefreshed
+          ? "Aaj ke darshan homepage par publish ho gaye."
+          : "Darshan publish ho gaye. Homepage cache will refresh automatically within 5 minutes.",
+      );
       await reloadDarshan();
     } catch {
       setDarshanError("Kuch galat ho gaya. Internet connection check karke dobara koshish karein.");
@@ -420,9 +436,19 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
     const supabase = createClient();
     const { error: rowError } = await supabase.from("daily_darshan").delete().eq("id", post.id);
     if (rowError) { setDarshanError(`Delete fail hua: ${rowError.message}`); return; }
+
+    // The DB row is gone, so invalidate even if the separate storage cleanup fails.
+    const cacheRefreshed = await refreshDailyDarshanCache();
     const { error: storageError } = await supabase.storage.from("gallery").remove([post.storage_path]);
-    if (storageError) setDarshanError(`Darshan delete ho gaya, lekin image storage se remove nahi hui: ${storageError.message}`);
-    else setDarshanMessage("Darshan update delete ho gaya.");
+    if (storageError) {
+      setDarshanError(`Darshan delete ho gaya, lekin image storage se remove nahi hui: ${storageError.message}`);
+    } else {
+      setDarshanMessage(
+        cacheRefreshed
+          ? "Darshan update delete ho gaya."
+          : "Darshan delete ho gaya. Homepage cache will refresh automatically within 5 minutes.",
+      );
+    }
     await reloadDarshan();
   }
 
@@ -528,7 +554,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
                   <input id="gallery-image" required type="file" accept="image/jpeg,image/png,image/webp" onChange={onFileChange} className="mt-1 block w-full rounded-lg border border-gray-300 p-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-[var(--color-cream)] file:px-3 file:py-2" />
                 </label>
                 {file && <p className="text-sm text-gray-600">Selected: {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)</p>}
-                {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+                {(error || loadError) && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error || loadError}</p>}
                 {message && <p role="status" className="rounded-lg bg-green-50 p-3 text-sm text-green-800">{message}</p>}
                 <button disabled={publishing} className="rounded-lg bg-[var(--color-maroon)] px-5 py-3 font-semibold text-white hover:bg-[var(--color-maroon-dark)] disabled:opacity-60">{publishing ? "Publishing..." : "Publish to Gallery"}</button>
               </form>
@@ -605,7 +631,7 @@ export default function PanditDashboard({ adminEmail }: { adminEmail: string }) 
                 <input id="darshan-image" required type="file" accept="image/jpeg,image/png,image/webp" onChange={onDarshanFileChange} className="mt-1 block w-full rounded-lg border border-gray-300 p-2 text-sm" />
               </label>
               {darshanFile && <p className="text-sm text-gray-600">Selected: {darshanFile.name} ({(darshanFile.size / 1024 / 1024).toFixed(2)} MB)</p>}
-              {darshanError && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{darshanError}</p>}
+              {(darshanError || darshanLoadError) && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{darshanError || darshanLoadError}</p>}
               {darshanMessage && <p role="status" className="rounded-lg bg-green-50 p-3 text-sm text-green-800">{darshanMessage}</p>}
               <button disabled={darshanBusy} className="rounded-lg bg-[var(--color-maroon)] px-5 py-3 font-semibold text-white disabled:opacity-60">{darshanBusy ? "Publishing..." : "Publish Aaj Ke Darshan"}</button>
             </form>

@@ -52,6 +52,9 @@ const nextConfig: NextConfig = {
   images: {
     // Prefer AVIF for smaller transfers, with WebP for compatible fallback.
     formats: ["image/avif", "image/webp"],
+    qualities: [55, 65, 75],
+    // A 17rem mobile shrine needs 476px at 1.75x and 544px at 2x.
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 480, 560],
     remotePatterns: [publicGalleryPattern()].filter((pattern) => pattern !== undefined),
   },
   async headers() {

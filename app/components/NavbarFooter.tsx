@@ -8,12 +8,13 @@ import { Menu, Phone, X, MapPin } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
 import { BLOG_PATH, DARSHAN_PATH, FACEBOOK_URL, HAWAN_BOOKING_PATH, HAWAN_PATH, INSTAGRAM_URL, MANDIR_PATH, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "../../lib/site";
-import { HAWAN_TYPES, hawanTypePath } from "../../lib/hawan-types";
 import { stripLocale } from "../../lib/i18n";
 import { SITE_NAME } from "../../lib/site-url";
 import WhatsAppIcon from "./WhatsAppIcon";
 
-export default function NavbarFooter({ children }: { children: ReactNode }) {
+type HawanLink = { href: string; en: string; hi: string };
+
+export default function NavbarFooter({ children, hawanLinks }: { children: ReactNode; hawanLinks: HawanLink[] }) {
   const fullPathname = usePathname() || "/";
   // Same page path for both languages ("/hi/about" → "/about").
   const pathname = stripLocale(fullPathname);
@@ -36,7 +37,7 @@ export default function NavbarFooter({ children }: { children: ReactNode }) {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const onContact = pathname.startsWith("/contact");
   const keywordLinks = [
-    ...HAWAN_TYPES.map((type) => ({ href: hawanTypePath(type.slug), label: type[lang].name })),
+    ...hawanLinks.map((link) => ({ href: link.href, label: link[lang] })),
     { href: MANDIR_PATH, label: t.footerMandir },
     { href: DARSHAN_PATH, label: t.darshanTitle },
     { href: BLOG_PATH, label: t.footerArticles },

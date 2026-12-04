@@ -1,7 +1,5 @@
 "use client";
 
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
 import { MapPin, Phone } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
@@ -11,13 +9,7 @@ import type { Puja } from "../../lib/pujas";
 import BookingForm from "./BookingForm";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 
-// Reads ?puja=hawan from links like "Book this puja" and pre-selects it.
-function BookingFormFromUrl({ pujas }: { pujas: Puja[] }) {
-  const pujaId = useSearchParams().get("puja") ?? "";
-  return <BookingForm key={pujaId} pujas={pujas} initialPujaId={pujaId} />;
-}
-
-export default function ContactContent({ pujas }: { pujas: Puja[] }) {
+export default function ContactContent({ pujas, initialPujaId }: { pujas: Puja[]; initialPujaId: string }) {
   const { lang } = useLanguage();
   const t = translations[lang];
 
@@ -43,9 +35,7 @@ export default function ContactContent({ pujas }: { pujas: Puja[] }) {
         <section className="relative rounded-3xl border-2 border-haldi-deep/50 bg-white p-5 shadow-[0_6px_0_var(--color-haldi-soft)] sm:p-9" aria-labelledby="booking-form-title">
           <h2 id="booking-form-title" className="text-3xl sm:text-4xl">{t.formTitle}</h2>
           <p className="mb-7 mt-2 text-lg text-ink-soft">{t.formSubtitle}</p>
-          <Suspense fallback={<BookingForm pujas={pujas} />}>
-            <BookingFormFromUrl pujas={pujas} />
-          </Suspense>
+          <BookingForm key={initialPujaId} pujas={pujas} initialPujaId={initialPujaId} />
         </section>
 
         <div className="mt-10 flex gap-3 rounded-2xl bg-haldi-soft p-6 text-lg">

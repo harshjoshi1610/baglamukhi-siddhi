@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { unstable_cache } from "next/cache";
 import HeroShrineImage, { type Darshan } from "../components/HeroShrineImage";
 import JsonLd from "../components/JsonLd";
 import HomeContent from "../HomeContent";
@@ -8,10 +8,13 @@ import { PAGE_SEO } from "../../lib/seo-pages";
 import { faqPage, graph, siteGraph, webPage } from "../../lib/structured-data";
 import { createPublicContentClient } from "../../lib/supabase/public-content";
 
-async function latestDarshan(): Promise<Darshan | null> {
-  try {
+// The public homepage can reuse this read between visitors. Keep the cache
+// tagged so the authenticated Pandit publishing action can expire it instantly.
+const getCachedLatestDarshan = unstable_cache(
+  async (): Promise<Darshan | null> => {
     const supabase = createPublicContentClient();
     if (!supabase) return null;
+
     const { data, error } = await supabase
       .from("daily_darshan")
       .select("image_url,title,caption,darshan_date")
@@ -19,17 +22,23 @@ async function latestDarshan(): Promise<Darshan | null> {
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
-    return error ? null : data;
-  } catch {
-    return null;
-  }
-}
 
-async function DarshanPhoto() {
-  return <HeroShrineImage darshan={await latestDarshan()} />;
-}
+    if (error) {
+      // Do not cache transient database failures; the caller renders the
+      // existing local fallback image for this request.
+      throw new Error(`Unable to load latest darshan: ${error.message}`);
+    }
 
-export default function HomeView({ lang }: { lang: Lang }) {
+    return data;
+  },
+  ["homepage-latest-darshan-v1"],
+  { revalidate: 300, tags: ["daily-darshan"] },
+);
+
+export default async function HomeView({ lang }: { lang: Lang }) {
+  // Resolve the tagged read before flushing the page so the HTML parser can
+  // discover the final responsive image without a streamed placeholder.
+  const darshan = await getCachedLatestDarshan().catch(() => null);
   const seo = PAGE_SEO["/"][lang];
   const faqs = HOME_FAQ[lang].items.map(({ q, a }) => [q, a] as [string, string]);
   const jsonLd = graph(
@@ -41,13 +50,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <HomeContent
-        hero={(
-          <Suspense fallback={<HeroShrineImage darshan={null} />}>
-            <DarshanPhoto />
-          </Suspense>
-        )}
-      />
+      <HomeContent lang={lang} hero={<HeroShrineImage darshan={darshan} />} />
     </>
   );
 }

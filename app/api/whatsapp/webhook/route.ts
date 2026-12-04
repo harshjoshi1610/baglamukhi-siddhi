@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 
 export const runtime = "nodejs";
 
@@ -112,6 +113,8 @@ export async function POST(request: NextRequest) {
       await fetch(`${supabaseUrl}/storage/v1/object/gallery/${storagePath}`, { method: "DELETE", headers: { Authorization: `Bearer ${serviceKey}`, apikey: serviceKey } });
       throw new Error(`Supabase Daily Darshan save failed (${dbResponse.status})`);
     }
+    // The database row is now readable by both language versions of the homepage.
+    revalidateTag("daily-darshan", { expire: 0 });
     return NextResponse.json({ received: true, published: true });
   } catch (error) {
     console.error("WhatsApp Daily Darshan processing failed:", error instanceof Error ? error.message : "unknown error");
